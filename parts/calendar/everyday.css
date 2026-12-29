@@ -557,6 +557,19 @@ label.cal-field {
   cursor: default;
 }
 
+/* Beside another card a week has no room for "Today" next to the date, nor for both ends of an event */
+@container (max-width: 1099px) {
+  .has-hours .cal-date span {
+    display: none;
+  }
+  .cal .is-timed .cal-long {
+    display: none;
+  }
+  .cal .is-timed .cal-short {
+    display: block;
+  }
+}
+
 /* Narrow: the name is worth more than the icon, so a small event is filled with its colour */
 @container (max-width: 900px) {
   .cal-bar {
@@ -591,12 +604,6 @@ label.cal-field {
   }
   .cal .cal-event.is-low {
     padding-block: 0;
-  }
-  .cal .is-timed .cal-long {
-    display: none;
-  }
-  .cal .is-timed .cal-short {
-    display: block;
   }
   .cal-date span {
     display: none;
