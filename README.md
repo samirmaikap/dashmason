@@ -10,12 +10,12 @@ npx skills add samirmaikap/dashmason
 
 Then ask your AI: *"Build a dashboard for my hotel with 40 rooms."*
 
-<p><a href="https://samirmaikap.github.io/dashmason/"><picture>
+<p><a href="https://samirmaikap.github.io/dashmason/vans/"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="pictures/one-vans.webp">
   <img src="pictures/top.webp" alt="One message is typed and a finished dashboard appears, four times: 12 delivery vans on their rounds, a hotel with its 40 rooms, a bike repair shop, and the usage of an AI writing app in the dark">
 </picture></a></p>
 
-**[Click through all four and change their colours](https://samirmaikap.github.io/dashmason/)**
+**[Click through all four and change their colours](https://samirmaikap.github.io/dashmason/vans/)**
 
 **214 dashboard designs, 62 parts. Free, MIT.** React 18 or 19, next to Tailwind or without it. Tried with Claude Code and Codex. It installs for Cursor too, but we have not tried it there yet.
 

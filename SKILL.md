@@ -7,7 +7,7 @@ description: Finished React designs for dashboards and admin pages, with typed p
 
 Do not draw a part yourself that is on the list below. You choose the parts and bring the data, the helper places the files.
 
-`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs no internet, or for `npx -y --allow-git=root github:samirmaikap/dashmason`. With an MCP server the tools have the same names.
+`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs no internet. With an MCP server the tools have the same names.
 
 **Is there a `dashboard.json` in the project?** Go on with "Extending a dashboard" below.
 
@@ -17,7 +17,7 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 2. **Find the lead.** What shape does the work of this business have? The table under "How the page is laid out" names the part that leads, and an order. Then pick 4 to 7 parts in all. `helper list calendar board` shows the designs of a part.
    Is there something only this business has, and no part shows it? See "A part of your own".
 3. **Have a project.** In an empty folder:
-   `npm create vite@latest start -- --template react-ts && mv start/* start/.[!.]* . && rmdir start && npm install lucide-react && npm pkg set name=dashboard && rm -r README.md public/icons.svg src/assets src/App.* src/index.css`
+   `npm create vite@9.4.2 start -- --template react-ts && mv start/* start/.[!.]* . && rmdir start && npm install lucide-react@1.96.0 && npm pkg set name=dashboard && rm -r README.md public/icons.svg src/assets src/App.* src/index.css`
    In `src/main.tsx` render `Dashboard` from `./dashboard` in place of `App`, and take out the line with `index.css`. Set title and language in `index.html`, and a sign of this business in `public/favicon.svg`.
 4. **Read the props:** `helper guide stat table line-chart`. All designs of a part take the same props.
 5. **Build the page** with your own mix and colour, and the props of every part under its name, a second table under `table-2`:

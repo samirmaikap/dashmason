@@ -84,7 +84,7 @@ export function rulesOf(text) {
   return out;
 }
 
-/** The text of look.css. Nothing when all of it is as the parts come. `more` holds what the paid designs in the project bring along: each rule with the file it belongs in and how many rules stand before it. */
+/** The text of look.css. Nothing when all of it is as the parts come. `more` holds what some designs bring along: each rule with the file it belongs in and how many rules stand before it. */
 export function lookCss({ colours, amount = 'full' }, more = []) {
   const added = {};
   for (const text of more) for (const [, name, at, rule] of text.matchAll(/\/\* ([\w-]+) (\d+) \*\/\n([^]*?)(?=\/\* [\w-]+ \d+ \*\/\n|$(?![^]))/g)) (((added[name] ??= {})[at] ??= new Set()).add(rule));

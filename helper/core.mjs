@@ -6,9 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { lookCss } from './look.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { address, command: called, key: KEY, parts } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
-export const command = called, keyName = KEY;
-export const shop = process.env.DASHBOARD_ADDRESS ?? address;
+const { command: called, parts } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
+export const command = called, shop = '';
 const ready = parts.map((part) => ({ ...part, designs: part.designs.filter(({ code }) => code) })).filter(({ designs }) => designs.length);
 
 /** A mistake of the caller. Its message says what to do. */
@@ -89,27 +88,8 @@ export function readMix(mix) {
 
 /* ---- Getting the files ---- */
 
-/** The files of a design. Free ones are in this package, paid ones come from the website and need a key. */
-export async function filesOf({ part, design }) {
-  if (design.free) return design.files.map((file) => ({ path: `${part.id}/${file}`, text: readFileSync(join(here, '../parts', part.id, file), 'utf8') }));
-
-  const name = short(part, design);
-  const key = process.env[KEY];
-  if (!key) throw new Wrong(`${name} is a paid design. Get it at ${shop}, then put your key into the environment variable ${KEY}. Free designs of this part: ${part.designs.filter((one) => one.free && one.code).map((one) => short(part, one)).join(', ')}.`);
-  if (!/^https:|^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(shop)) throw new Wrong(`The key is only sent over https, and ${shop} is not.`);
-
-  const url = `${shop.replace(/\/$/, '')}/api/design?${new URLSearchParams({ part: part.id, design: design.name })}`;
-  const answer = await fetch(url, { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20_000) }).catch(() => {
-    throw new Wrong(`${shop} did not answer, so ${name} could not be fetched. Some tools keep commands off the internet, Codex does: allow it for this command, or add the server from ${shop.replace(/\/$/, '')}/connect. Free designs work without it, but do not take one in place of a paid one without asking.`);
-  });
-  const body = await answer.json().catch(() => ({}));
-  if (!answer.ok) throw new Wrong(`${name}: ${body.error ?? `the website answered with ${answer.status}.`}${body.address ? ` ${body.address}` : ''}`);
-
-  const files = (body.files ?? []).filter(({ path }) => path !== 'theme.css');
-  const odd = files.find(({ path, text }) => !/^[a-z-]+\/[\w-]+\.(tsx?|css)$/.test(path) || typeof text !== 'string');
-  if (odd || !files.length) throw new Wrong(`The website sent something for ${name} that is not a design. Nothing was written.`);
-  return files;
-}
+/** The files of a design. */
+export const filesOf = async ({ part, design }) => design.files.map((file) => ({ path: `${part.id}/${file}`, text: readFileSync(join(here, '../parts', part.id, file), 'utf8') }));
 
 /* ---- Writing into a project ---- */
 
@@ -189,7 +169,7 @@ export async function build(designs, data, { brand, theme = 'light', icons = 'lu
   return report;
 }
 
-/** The file with the colours that were picked. It is read after theme.css. The paid designs in the project bring their own rules for it. */
+/** The file with the colours that were picked. It is read after theme.css. */
 export function lookFile(look, folder, fetched = []) {
   const parts = join(folder, 'parts'), rules = new Map((existsSync(parts) ? readdirSync(parts, { recursive: true }).map((path) => path.replaceAll('\\', '/')) : []).filter(isLook).map((path) => [path, readFileSync(join(parts, path), 'utf8')]));
   for (const { path, text } of fetched) if (isLook(path)) rules.set(path, text);
