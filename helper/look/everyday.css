@@ -1004,23 +1004,6 @@
 :root .bar-ranking-soft [aria-pressed='true'] .bar-ranking-bar {
   background: light-dark(color-mix(in oklab, var(--ui-c2) 62%, var(--ui-ice)), oklch(from color-mix(in oklab, var(--deep) 52%, var(--ui-ice)) min(l, 0.5) c h));
 }
-[data-theme='dark'] .versus-sheet .is-lit .is-now,
-[data-theme='dark'] .bar-goal-sheet .is-front,
-[data-theme='dark'] .bar-up-down-sheet .is-chosen,
-[data-theme='dark'] .bar-spread-sheet .is-on > .bar-spread-bar,
-[data-theme='dark'] .bar-many-sheet .bar-many-bar.is-on {
-  --deep: var(--ui-on-c2);
-  --ui-on-c1: var(--ui-c2);
-}
-[data-theme='dark'] .area-one-sheet .area-one-full {
-  fill: var(--ui-on-c2);
-}
-[data-theme='dark'] .line-several-everyday .is-1,
-[data-theme='dark'] .area-layers-daily [data-tone='1'],
-[data-theme='dark'] .made-everyday .is-1 {
-  --own: oklch(from var(--ui-lead) max(l, 0.545) c h);
-  --on-own: #fff;
-}
 :root .line-several-sheet .line-several-guide {
   --strip: var(--ui-ice);
 }

@@ -15,7 +15,7 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 
 1. **Know the business.** Who opens this page in the morning, and what do they decide with it? Write that down in one sentence. Use the data of the project if there is any.
 2. **Find the lead.** What shape does the work of this business have? The table under "How the page is laid out" names the part that leads, and an order. Then pick 4 to 7 parts in all. `helper list calendar board` shows the designs of a part.
-   Is there one thing that only this business has, and no part shows it? Build it yourself, see "A part of your own".
+   Is there something only this business has, and no part shows it? See "A part of your own".
 3. **Have a project.** In an empty folder:
    `npm create vite@latest start -- --template react-ts && mv start/* start/.[!.]* . && rmdir start && npm install lucide-react && npm pkg set name=dashboard && rm -r README.md public/icons.svg src/assets src/App.* src/index.css`
    In `src/main.tsx` render `Dashboard` from `./dashboard` in place of `App`, and take out the line with `index.css`. Set title and language in `index.html`, and a sign of this business in `public/favicon.svg`.
@@ -34,13 +34,13 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 
 - **Read `dashboard.json` first.** It says which design each part has, the colours, the industry and the pages.
 - **A page more:** `helper page "Suppliers" "table, bar-chart"`. Parts without a design take the ones of this dashboard. It adds the page, its data and the line in the menu. A page that is there gets the parts added. `--data` brings the data of the project.
-- **Another look:** `helper change table/soft chart=bar-chart/soft`, `helper change --colours berry --theme dark --amount quiet`. Amounts: `white`, `quiet`, `soft`, `full`.
+- **Another look:** `helper change table/soft chart=bar-chart/soft`, `helper change --colours berry --theme dark --amount quiet`. Calm to bold: `white`, `quiet`, `soft`, `full`. Ready pairs: red `ake` `china`, orange `blaze` `tangerine`, pink `berry`, yellow `cheddar`, green `summer`, teal `youth`, blue `phthalo` `magnolia` `papaya`, plum `frills` `twilight`, purple `cabbage`. Orange or yellow alone turns brown, so take a pair.
 - **What the project has changed stays.** Where the helper leaves a file alone, it prints the lines that belong in it: put them in. `--force` throws the changes of the project away, so ask first.
-- **Stay in the set.** No second table design, no part from another library. If no part fits, draw one: `own/claims` keeps a place for it. Take its colours from `parts/theme.css`, and corners, spaces and headings from the card beside it.
+- **Stay in the set.** No second table design, no other library. If no part fits, draw one: `own/claims` keeps a place for it. Take its colours from `parts/theme.css`, and corners, spaces and headings from the card beside it.
 
 ## How the page is laid out
 
-Two businesses get two different pages, not one page in two colours. Take the row that fits, then change it for your sentence.
+Two businesses get two pages, not one page in two colours. Take the row that fits, then change it.
 
 | The work | Leads | Such as |
 | --- | --- | --- |
@@ -55,19 +55,19 @@ Two businesses get two different pages, not one page in two colours. Take the ro
 - **The lead stands first and largest.** Where people work through a day, a board or a map, the figures stand below it or only in the `header`. `stat` needs a row of its own.
 - **No holes.** Parts beside each other end at about the same height. Under a short one goes another with `+`.
 - **Choose the set for the people, not because it comes first.** Soft: round blocks with much air, for places that look after guests or members. Sheet: one calm surface with lines, for many records and long hours at the screen. Two-tone: blocks of strong colour, for a glance across a workshop or a wall. Stay in one set for the whole page.
-- **Let one part stand out,** best the lead. Take a design with a look of its own for it: `helper list <part>` tells the idea of each. Free ones of that kind are Nest of 26 parts and Drums of `stat` and `bar-chart`. One to three such parts on a page, not all.
+- **Let one part stand out,** best the lead. Take a design with a look of its own: `helper list <part>` tells the idea of each. Free ones of that kind are Nest of 26 parts and Drums of `stat` and `bar-chart`. One to three such parts on a page.
 - `side-menu` only when there are more pages, and then build the second one too. A single page needs only `header`.
 
 ### A part of your own
 
-A plan of the rooms, a stock that runs out: such a thing is often the best part of the page. `own/...` writes an empty card for it, with a heading. Give it the shapes of your set, the colours of `parts/theme.css`, real buttons, and a drawing that says it at a glance, not one more table.
+A plan of the rooms, a stock that runs out: often the best part of the page. `own/...` writes an empty card with a heading. Give it the shapes of your set, the colours of `parts/theme.css`, real buttons, and a drawing that says it at a glance, not one more table.
 
 ## What belongs on the page
 
-- Every part answers a question that somebody in this business asks, or it is not there.
-- A figure without a comparison says little. Give each a change, a target or a history, and say which way is good: `goodWhen: 'down'` for costs, waiting times, cancellations.
+- Every part answers a question of this business, or it is not there.
+- A figure alone says little. Give it a change, a target or a history, and say which way is good: `goodWhen: 'down'` for costs, waiting times, cancellations.
 - Work comes before statistics: what is late, open or missing stands higher than what went well.
-- Where something waits, the next step stands beside it, in the words of the people there: call back, confirm, order more.
+- Where something waits, the next step stands beside it: call back, confirm, order more.
 - A table needs about 150 px for each column, a button counts as one: four fit into the wide place, three into the narrow one, six into a row of its own.
 - The page has one heading that says what it is and for which day. `header` brings it, else write an `<h1>`.
 
@@ -104,15 +104,15 @@ For forms, windows and pages of their own: `breadcrumbs`, `page-numbers`, `accor
 
 ## Colours
 
-- Set one colour, `--ui-brand`, and nothing else. The parts work out their other colours from it. Take the colour of the company. If there is none, pick one that fits the business, not blue or purple out of habit. A brown that turns pink when it is pale needs more yellow.
+- Set one colour, `--ui-brand`, and nothing else. The parts work out their other colours from it. Take the company's, or one that fits the business, not blue or purple out of habit. A brown that turns pink when it is pale needs more yellow.
 - Dark is `data-theme="dark"` on `<html>`. To follow the reader's system, set the attribute from `matchMedia('(prefers-color-scheme: dark)')` in `index.html`.
 - Do not restyle parts from outside. Take another design of the same part.
 - For something of your own on the page use the names in `parts/theme.css`: `--ui-page` behind everything, `--ui-card` for surfaces, `--ui-text` and `--ui-muted` for words, `--ui-c1` for what is chosen or done, `--ui-c4` only for what needs a look.
-- Colour never says something alone, a word or sign says it too. Words need 4.5 to 1 against what is behind them.
+- Colour never speaks alone, a word or sign says it too. Words need 4.5 to 1 against what is behind them.
 
 ## Mistakes AI makes with dashboards
 
-- **Numbers that contradict each other.** The figure at the top, the end of the chart and the sum of the table have to agree. Work all of them out from one list.
+- **Numbers that contradict each other.** Work out the figure at the top, the end of the chart and the sum of the table from one list.
 - **Data from nowhere.** Example data looks like this business: real kinds of names, prices, times and units from its country, no "John Doe", no round numbers everywhere. Say in a comment that it is made up.
 - **Dates that do not fit.** All parts speak about the same day, and nothing finished lies in the future.
 - **Dead ends.** Every link and button leads somewhere or is not there. Rows of a table can be picked unless you set `selectable: false`: leave that on only when something happens with the picked ones.

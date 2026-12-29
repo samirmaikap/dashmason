@@ -41,6 +41,23 @@
 :root .table-drawn {
   --pale: light-dark(var(--ui-c3), oklch(from var(--ui-card-2) calc(l + 0.07) c h));
 }
+[data-theme='dark'] .versus-sheet .is-lit .is-now,
+[data-theme='dark'] .bar-goal-sheet .is-front,
+[data-theme='dark'] .bar-up-down-sheet .is-chosen,
+[data-theme='dark'] .bar-spread-sheet .is-on > .bar-spread-bar,
+[data-theme='dark'] .bar-many-sheet .bar-many-bar.is-on {
+  --deep: var(--ui-on-c2);
+  --ui-on-c1: var(--ui-c2);
+}
+[data-theme='dark'] .area-one-sheet .area-one-full {
+  fill: var(--ui-on-c2);
+}
+[data-theme='dark'] .line-several-everyday .is-1,
+[data-theme='dark'] .area-layers-daily [data-tone='1'],
+[data-theme='dark'] .made-everyday .is-1 {
+  --own: oklch(from var(--ui-lead) max(l, 0.545) c h);
+  --on-own: #fff;
+}
 /* The tones the parts mix, each as a step of its own colour. */
 :root .accordion-drawn .accordion-section[data-lighter] {
   --base: oklch(from var(--closed) calc(l - 0.05) c h);
