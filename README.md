@@ -86,7 +86,7 @@ Each time only what you name changes.
 
 Four messages, four different pages. The skill tells your AI to find out what the work is before it picks a design. A hotel has rooms, a repair shop has jobs that move from stage to stage, a delivery company has vans that run late. What no design can show, like the plan of the rooms or the bike, it draws itself in the same look.
 
-<sub>Claude Code built each page from the message under it, with this skill, in 7 to 11 minutes. We asked it to look at its page and mend what is wrong, and changed nothing afterwards. The names and numbers are its own examples.</sub>
+<sub>Claude Code built each page from the message under it, with this skill, in 7 to 11 minutes. We asked it to look at its page and fix what is wrong. Afterwards we fixed one fault in a design of ours, a number that was hard to read. The names and numbers are its own examples.</sub>
 
 ## What is inside
 

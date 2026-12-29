@@ -140,6 +140,10 @@ function Glass({ value, target, name, width }: { value: number | null; target: n
   const heightOf = (amount: number) => round(bottom - ((bottom - top) * amount) / (Math.max(reached, target) || 1));
   const level = heightOf(reached);
   const line = heightOf(target);
+  /** How far the water stands below the target. The name of the target is either in the water or clear of its edge. */
+  const under = reached > 0 ? level - line : bottom - top;
+  const inWater = under < 15;
+  const nameY = round(line + (inWater ? Math.max(5, under - 7) : Math.min(5, under - 24)));
   const wall = (from: number) => `M${left} ${from}V${bottom}a${half} 20 0 0 0 ${2 * half} 0V${from}Z`;
   const disc = { cx: middle, rx: half, ry: 20 };
 
@@ -164,7 +168,7 @@ function Glass({ value, target, name, width }: { value: number | null; target: n
         </g>
       )}
       <path className="stat-drums-shine" d={`M${left + 16} ${top + 34}V${bottom - 8}`} />
-      <text className="stat-drums-target" data-in-water={reached > target * 0.9 || undefined} x={middle} y={line + 5}>
+      <text className="stat-drums-target" data-in-water={inWater || undefined} x={middle} y={nameY}>
         {name}
       </text>
     </>
