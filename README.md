@@ -10,10 +10,12 @@ npx skills add samirmaikap/dashmason
 
 Then ask your AI: *"Build a dashboard for my hotel with 40 rooms."*
 
-<p><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="pictures/six.webp">
-  <img src="pictures/top.webp" alt="Seven dashboards built with Dashmason, one after the other: a hotel, an AI product, a video channel, a shop, a delivery service, a kitchen at night and a school">
-</picture></p>
+<p><a href="https://samirmaikap.github.io/dashmason/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="pictures/one-vans.webp">
+  <img src="pictures/top.webp" alt="One message is typed and a finished dashboard appears, four times: 12 delivery vans on their rounds, a hotel with its 40 rooms, a bike repair shop, and the usage of an AI writing app in the dark">
+</picture></a></p>
+
+**[Click through all four and change their colours](https://samirmaikap.github.io/dashmason/)**
 
 **214 dashboard designs, 62 parts. Free, MIT.** React 18 or 19, next to Tailwind or without it. Tried with Claude Code and Codex. It installs for Cursor too, but we have not tried it there yet.
 
@@ -69,13 +71,22 @@ Each time only what you name changes.
 
 **Did it save you from four more white cards?** Leave a star, so the next tired person finds it.
 
-## It starts with your business
+## One message, one dashboard
 
-![Six dashboards: a hotel, an AI product, a video channel, a delivery service, a shop and a school](pictures/six.webp)
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://samirmaikap.github.io/dashmason/vans/"><img src="pictures/one-vans.webp" alt="Twelve vans on their rounds, three of them late, and a list of what needs somebody now"></a><br>"Build a dashboard for my delivery company, we have 12 vans. Orange, please."</td>
+<td width="50%" valign="top"><a href="https://samirmaikap.github.io/dashmason/hotel/"><img src="pictures/one-hotel.webp" alt="All 40 rooms on four floors, who is in them, and what is to do before the next guests arrive"></a><br>"Build a dashboard for my hotel with 40 rooms."</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://samirmaikap.github.io/dashmason/repair/"><img src="pictures/one-repair.webp" alt="A board of 14 bikes, and a drawing of a bike with the parts that run short"></a><br>"Build a dashboard for my bike repair shop. Calm colours."</td>
+<td width="50%" valign="top"><a href="https://samirmaikap.github.io/dashmason/ai/"><img src="pictures/one-ai.webp" alt="Words written in 12 weeks, customers who run out of words, and how much of each text people keep"></a><br>"Build a usage dashboard for our AI writing app. Dark."</td>
+</tr>
+</table>
 
-A hotel has rooms that share a day. A repair shop has jobs that move from stage to stage. A delivery service has places on a map. Dashmason tells your AI to find out what the work is before it picks a design. The words of 49 industries come along, so a hotel starts with guests and bookings and not with "Item 1".
+Four messages, four different pages. The skill tells your AI to find out what the work is before it picks a design. A hotel has rooms, a repair shop has jobs that move from stage to stage, a delivery company has vans that run late. What no design can show, like the plan of the rooms or the bike, it draws itself in the same look.
 
-<sub>Every dashboard here is built from the designs in this project. Names and numbers are examples, and the same ones run through several pictures.</sub>
+<sub>Claude Code built each page from the message under it, with this skill, in 7 to 11 minutes. We asked it to look at its page and mend what is wrong, and changed nothing afterwards. The names and numbers are its own examples.</sub>
 
 ## What is inside
 
