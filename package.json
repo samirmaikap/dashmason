@@ -1,0 +1,14 @@
+{
+  "name": "dashmason",
+  "version": "0.1.0",
+  "description": "Dashboard designs for React, and a helper that lets your AI put them in.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "dashmason": "helper.mjs" },
+  "files": ["helper.mjs", "core.mjs", "whole.mjs", "pages.mjs", "example.mjs", "look.mjs", "look", "mcp.mjs", "catalogue.json", "packs.json", "dashboard.css", "parts", "SKILL.md", "NOTICES.md"],
+  "engines": { "node": ">=22" },
+  "repository": "github:samirmaikap/dashmason",
+  "homepage": "https://github.com/samirmaikap/dashmason#readme",
+  "keywords": ["dashboard", "react", "components", "admin", "mcp", "skill", "ai"],
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.0", "zod": "^4.0.0" }
+}
