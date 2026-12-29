@@ -71,7 +71,7 @@
   }
 }
 
-@container stat-many (min-width: 600px) {
+@container stat-many (min-width: 700px) {
   .stat-many-sheet [data-state='some'] {
     --over: 16px;
     margin: 8px 0 8px 8px;

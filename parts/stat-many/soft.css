@@ -55,7 +55,7 @@
   }
 }
 
-@container stat-many (min-width: 600px) {
+@container stat-many (min-width: 700px) {
   .stat-many-soft [data-state='some'] .stat-many-front .stat-many-icon {
     width: 64px;
     height: 64px;

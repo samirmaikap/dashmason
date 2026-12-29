@@ -162,7 +162,7 @@
 }
 
 /* With room enough the figure in front stands beside the tiles, and beside very many of them it stays in sight */
-@container stat-many (min-width: 600px) {
+@container stat-many (min-width: 700px) {
   .stat-many-card {
     --most: 84px;
     --room: 222px;

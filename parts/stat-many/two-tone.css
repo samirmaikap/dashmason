@@ -116,7 +116,7 @@
   }
 }
 
-@container stat-many (min-width: 600px) {
+@container stat-many (min-width: 700px) {
   .stat-many-two-tone [data-state='some'] .stat-many-front {
     grid-template-rows: 1fr auto;
   }
