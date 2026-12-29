@@ -4,10 +4,10 @@ You know the page. Four white cards, one purple line, a table. You ask your AI f
 
 **Maybe you should try Dashmason.** It is a free skill that hands your AI finished designs to build with: menus, charts, tables, forms and the rest of a dashboard. Your AI brings your business and your data. The good looks are already there.
 
-<picture>
+<p><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="pictures/six.webp">
   <img src="pictures/top.webp" alt="Seven dashboards built with Dashmason, one after the other: a hotel, an AI product, a video channel, a shop, a delivery service, a kitchen at night and a school">
-</picture>
+</picture></p>
 
 <sub>Every dashboard in these pictures is built from the designs in this project. All names and numbers are made up.</sub>
 
@@ -25,18 +25,37 @@ Then ask your AI: *"Build a dashboard for my hotel."*
 | --- | --- |
 | **Four white cards on every page** | 25 designs for figures alone: against a goal, right now, this week and last week, what a sum is made of |
 | **A line chart for everything** | 17 kinds of chart in 53 designs. Your AI picks the one that answers the question |
-| **AI slop purple** | 14 colour pairs, or your own brand colour. Light and dark |
-| **"Make it look better", ten times** | Name the part that bores you and take another design for it. The rest of the page stays |
+| **AI slop purple** | 14 colour pairs or your own colour, and you decide how deep it goes |
+| **One look, take it or leave it** | Swap any part for another design. The rest of the page stays |
 | **Pretty until real data comes in** | Long names, empty screens, loading and the keyboard are part of the design, not a job for later |
 | **Fighting a component library** | The code lands in your project and belongs to you. Nothing to depend on but React |
+
+## Make it yours
+
+<p><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="pictures/colours.webp">
+  <img src="pictures/choices.webp" alt="One hotel dashboard, changed by one sentence after the other: another chart, other figures, a stronger menu, other colours, less colour, dark">
+</picture></p>
+
+Say what you want changed. Everything else stays as it is.
+
+| You choose | From |
+| --- | --- |
+| **Each part on its own** | 3 or 4 designs for every part. Take the chart from one set and the table from another |
+| **The whole look** | Soft, Sheet or Two-tone, for a page that matches from the menu to the last button |
+| **The colours** | 14 ready pairs, or your own brand colour. All the other shades follow from it |
+| **How deep the colour is** | White, quiet, soft or full. From a calm page to a bold one, with the same colours |
+| **Light or dark** | Every design, in every colour |
+| **The pages** | As many as you need. A new page takes the look you already have |
+| **The words** | 49 industries, so a hotel starts with guests and bookings and not with "Item 1" |
+
+![One hotel dashboard in four depths of colour, from white to full, and in seven colour pairs and one own colour](pictures/colours.webp)
 
 ## Made for your business, not for every business
 
 ![Six dashboards: a hotel, an AI product, a video channel, a delivery service, a shop and a school](pictures/six.webp)
 
 A hotel has rooms that share a day. A repair shop has jobs that move from stage to stage. A delivery service has places on a map. Dashmason tells your AI to find out what the work is first, and to give that the largest place on the page. The figures come after it.
-
-It also brings example words for 49 industries, so the first page already speaks of bookings and guests, not of "Item 1".
 
 ## Try it in a minute
 
@@ -47,11 +66,11 @@ Build a dashboard for a hotel with 40 rooms.
 ```
 
 ```text
-Show me the other table designs and take the calmest one.
+Show me the other charts and take the boldest one.
 ```
 
 ```text
-Use the colours Cabbage, and make it dark.
+Use the colours Blaze, but quieter, and make it dark.
 ```
 
 ```text
@@ -75,7 +94,7 @@ Each time only what you name changes.
 | **Messages** | 23 | [popup](parts/popup/README.md), [tooltip](parts/tooltip/README.md), [alert](parts/alert/README.md), [empty screen](parts/empty/README.md), [loading](parts/loading/README.md), [comments and chat](parts/chat/README.md) |
 
 - **Three sets that match,** Soft, Sheet and Two-tone, for every part. 28 designs with a look of their own come on top: Nest for 26 parts and Drums for stat card and bar chart.
-- **One colour sets all others.** Give it `--ui-brand` and the rest follows, in light and in dark.
+- **One colour sets all others.** It is `--ui-brand` in your styles, in light and in dark.
 - **Your data, typed.** All designs of a part take the same props, so another design is another import and nothing more.
 
 ## Three ways to use it
