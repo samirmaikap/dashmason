@@ -1,17 +1,10 @@
 # Stat card
 
-Free, and in this project: Soft, Sheet, Two-tone and Drums.
+In this project: Soft, Sheet, Two-tone and Drums. A design with another name that this guide speaks of is not in it.
 
-Eleven designs for the figures at the top of a dashboard. All take the same props, so you change the design by changing one import.
+Four designs for the figures at the top of a dashboard. All take the same props, so you change the design by changing one import.
 
-- `StatCorner`: one block cut in four pieces. The first figure is the large piece and shows what it is made of.
-- `StatHorizon`: every card is a small landscape, and the icon is its sun.
 - `StatDrums`: coins for an area, parcels for bars, a road for a line, and a glass that is full at the target.
-- `StatNight`: one dark panel. The charts stand side by side like a skyline.
-- `StatSpines`: one figure lies open, the others stand beside it like books. A press opens another.
-- `StatIndex`: the figures stand in a column, and the open one grows into a wide chart. A press opens another.
-- `StatSlide`: big round cards, each lying on the next.
-- `StatFuse`: when the first figure is the second times the third, the three grow together and show the sum.
 - `StatSoft`: a round icon, one large figure, and its chart in a soft block.
 - `StatSheet`: all figures on one sheet, and the first one comes forward.
 - `StatTwoTone`: the name in a block of colour, the figure and its chart below it.
@@ -39,14 +32,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Corner | `corner.tsx`, `corner.css`, `charts.tsx`, `charts.css`, `shared.ts` |
-| Horizon | `horizon.tsx`, `horizon.css`, `charts.tsx`, `charts.css`, `shared.ts` |
 | Drums | `drums.tsx`, `drums.css`, `charts.tsx`, `charts.css`, `shared.ts` |
-| Night | `night.tsx`, `night.css`, `charts.tsx`, `charts.css`, `shared.ts` |
-| Spines | `spines.tsx`, `spines.css`, `charts.tsx`, `charts.css`, `shared.ts` |
-| Index | `index.tsx`, `index.css`, `charts.tsx`, `charts.css`, `shared.ts` |
-| Slide | `slide.tsx`, `slide.css`, `charts.tsx`, `charts.css`, `shared.ts` |
-| Fuse | `fuse.tsx`, `fuse.css`, `charts.tsx`, `charts.css`, `shared.ts` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `shared.ts` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `shared.ts` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `shared.ts` |

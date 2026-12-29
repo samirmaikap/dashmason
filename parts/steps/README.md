@@ -1,21 +1,9 @@
 # Steps
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Fifteen designs for a card that shows how far something is: what is done, what is now, what is to come. All take the same props, so you change the design by changing one import.
+Three designs for a card that shows how far something is: what is done, what is now, what is to come. All take the same props, so you change the design by changing one import.
 
-- `StepsDrum`: the steps stand around a drum. The one you look at faces you, and what is done has turned away.
-- `StepsFan`: blades that turn on one hub. The step you look at is spread wide, the ones before and after it are closed.
-- `StepsEclipse`: moons. What is done lies behind, what is now lies in front, what is to come is on its way round.
-- `StepsPocket`: the sheet is the step you are on. The others sit in its edge.
-- `StepsParcel`: a parcel. What is done is taped on the lid, what is now is written on the label.
-- `StepsFolders`: a file drawer. The step you are on is the folder that stands open.
-- `StepsWaves`: no boxes. Each step is a layer, and the one you are on swells.
-- `StepsShelf`: steps stand like book spines, in order. The one you are on is the open book.
-- `StepsStairs`: every step reaches further than the last. You stand on the light one.
-- `StepsRoad`: one road that turns twice. You are on the wide part.
-- `StepsClock`: it fills up like a clock. The middle belongs to the step you are on.
-- `StepsColumn`: a column that fills up. The step you are on opens to the side.
 - `StepsSoft`: every step is a soft block. The one you look at is outlined.
 - `StepsSheet`: one sheet. The step you look at comes forward.
 - `StepsTwoTone`: a block of colour for how far it is, joined to the words.
@@ -25,9 +13,9 @@ Fifteen designs for a card that shows how far something is: what is done, what i
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { StepsWaves } from './steps/waves';
+import { StepsSoft } from './steps/soft';
 
-<StepsWaves
+<StepsSoft
   title="Order #4827"
   defaultValue={2}
   onChange={(done) => save(done)}
@@ -46,9 +34,6 @@ What each design needs beside `theme.css`:
 | Design | Files |
 | --- | --- |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
-| Drum, Fan | its own `.tsx` and `.css`, `turning.tsx`, `turning.css`, `shapes.ts`, `shared.tsx` |
-| Folders, Waves, Shelf, Stairs, Road, Clock, Column | its own `.tsx` and `.css`, `drawn.tsx`, `drawn.css`, `words.ts`, `shapes.ts`, `shared.tsx` |
-| Eclipse, Pocket, Parcel | the same as Waves, and `round.ts` |
 
 ## Props
 
@@ -82,15 +67,7 @@ What each design needs beside `theme.css`:
 
 | Design | Narrowest card | Steps |
 | --- | --- | --- |
-| Waves, Stairs | 300 px | up to seven |
-| Folders | 320 px | up to seven |
 | Soft, Sheet, Two-tone | 340 px | any number |
-| Column | 420 px | up to seven |
-| Pocket | 420 px | up to five |
-| Fan | 460 px | up to seven |
-| Shelf, Road | 460 px | up to five |
-| Drum, Eclipse, Parcel | 480 px | up to five |
-| Clock | 480 px | up to six |
 
 Folders and Stairs are this narrow with short names. A name like "Passport checked" ends in dots there, and is whole from 420 px on.
 

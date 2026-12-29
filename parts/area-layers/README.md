@@ -1,16 +1,16 @@
 # Areas on each other
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-How parts build a whole over time: revenue by channel, guests by booking route, subscriptions by plan. Five designs with the same props, so you swap one for another by changing the import.
+How parts build a whole over time: revenue by channel, guests by booking route, subscriptions by plan. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { AreaLayersFall } from './fall'; // or AreaLayersLoaf, AreaLayersSoft, AreaLayersSheet, AreaLayersTwoTone
+import { AreaLayersSoft } from './soft';
 
-<AreaLayersFall
+<AreaLayersSoft
   title="Revenue by channel"
   format="money" currency="USD" locale="en-US"
   series={[
@@ -24,8 +24,6 @@ The first series is the lowest layer. Every `y` is the amount of that time alone
 
 | Design | What it is | Its files |
 | --- | --- | --- |
-| `AreaLayersFall` | The layers hang beside each other like curtains, with every time and its amount beside them. | `fall.tsx`, `fall.css`, `fall-shape.ts`, `layers.*`, `drawing.ts` |
-| `AreaLayersLoaf` | The whole time is one long round body. A pressed layer lies down on the floor alone. | `loaf.tsx`, `loaf.css`, `loaf-shape.ts`, `layers.*`, `drawing.ts` |
 | `AreaLayersSoft` | Soft waves with a ring at the time you are on, and a list of the layers. | `soft.tsx`, `soft.css`, `shared.*`, `bands.ts` |
 | `AreaLayersSheet` | One sheet, and the chosen time is a strip that comes forward. | `sheet.tsx`, `sheet.css`, `shared.*`, `bands.ts` |
 | `AreaLayersTwoTone` | The name of every layer in the colour of its area, joined to its amount. | `two-tone.tsx`, `two-tone.css`, `shared.*`, `bands.ts` |

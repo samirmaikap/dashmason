@@ -1,18 +1,11 @@
 # Who may do what
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Ten designs for the page where a business decides which person may do what. All ten take the same props, so you change the design by changing one import.
+Three designs for the page where a business decides which person may do what. All take the same props, so you change the design by changing one import.
 
 Seven are one large drawing of a person and an area:
 
-- `AccessRooms`: the areas are rooms on one hall. A door is as wide, and the person comes in as far, as the right allows.
-- `AccessKey`: the rights are the teeth of a key. Everybody has a small key below.
-- `AccessStream`: streams run from the person to the areas, and from the people to the area. The thicker, the more one may do.
-- `AccessPetals`: the areas stand round the person, and the picked one opens.
-- `AccessStairs`: the areas of a person climb from the left, the people of an area from the right.
-- `AccessShelf`: an area is a book, as tall as the number of people who get in.
-- `AccessCross`: the column of the person and the row of the area are one shape. Where they meet stands the answer.
 
 Three are a table with the areas on the left and the roles beside each other:
 
@@ -25,9 +18,9 @@ Three are a table with the areas on the left and the roles beside each other:
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { AccessRooms } from './access/rooms';
+import { AccessSoft } from './access/soft';
 
-<AccessRooms
+<AccessSoft
   areas={[
     { id: 'orders', name: 'Orders' },
     { id: 'payouts', name: 'Payouts', isRisky: true },
@@ -61,7 +54,6 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Rooms, Key, Stream, Petals, Stairs, Shelf, Cross | its own `.tsx` and `.css`, `board.tsx`, `board.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
 
 `icons.tsx` holds the icons of the demo. The files that begin with `demo` or `check` are not needed in your project.

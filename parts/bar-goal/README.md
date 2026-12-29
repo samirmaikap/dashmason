@@ -1,16 +1,16 @@
 # Days and a goal
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Which days reached the goal, and by how much? Revenue against a daily goal, rooms against a full house, subscriptions against a plan. Six designs with the same props, so you swap one for another by changing the import.
+Which days reached the goal, and by how much? Revenue against a daily goal, rooms against a full house, subscriptions against a plan. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BarGoalWall } from './wall'; // or BarGoalSoft from './soft', and so on
+import { BarGoalSoft } from './soft';
 
-<BarGoalWall
+<BarGoalSoft
   title="Days on goal"
   goal={15000}
   format="money" currency="USD" locale="en-US"
@@ -27,9 +27,6 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 
 | Design | Import | Files | Shows |
 | --- | --- | --- | --- |
-| Bloom | `BarGoalBloom` | `bloom.tsx`, `bloom.css` | the goal is a round plate, and a day that made it is a petal that grows over the edge |
-| Reach | `BarGoalReach` | `reach.tsx` | the goal is one body, and a day that made it grows into it |
-| Wall | `BarGoalWall` | `wall.tsx`, `wall.css` | the goal is a wall, and a day that made it comes out on the other side |
 | Soft | `BarGoalSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | the goal is a pale track that a day fills |
 | Sheet | `BarGoalSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | the goal is a line across all days, and the day you are on stands in front |
 | Two-tone | `BarGoalTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | every bar is parted at the goal, with the sum of all that is over and all that is missing |

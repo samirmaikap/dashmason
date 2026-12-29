@@ -1,16 +1,16 @@
 # Won and lost
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Which months made money, which ones lost it, and how much? Profit per month, rooms against last week, new subscriptions less cancelled ones. Six designs with the same props, so you swap one for another by changing the import.
+Which months made money, which ones lost it, and how much? Profit per month, rooms against last week, new subscriptions less cancelled ones. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BarUpDownDepth } from './depth'; // or BarUpDownSoft from './soft', and so on
+import { BarUpDownSoft } from './soft';
 
-<BarUpDownDepth
+<BarUpDownSoft
   title="Profit per month"
   format="money" currency="USD" locale="en-US"
   now="2026-12-28"
@@ -26,9 +26,6 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 
 | Design | Import | Files | Shows |
 | --- | --- | --- | --- |
-| Depth | `BarUpDownDepth` | `depth.tsx` | the card is cut at zero: won stands above, lost hangs below in the dark |
-| Orbit | `BarUpDownOrbit` | `orbit.tsx` | the year is a ring: won reaches out of it, lost reaches in |
-| Spine | `BarUpDownSpine` | `spine.tsx` | the months are one column: won grows to the right, lost to the left, and each one carries its amount |
 | Soft | `BarUpDownSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | a round button with an arrow on zero, and the bar grows out of it |
 | Sheet | `BarUpDownSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | one row for each month with its amount, and the month you are on stands in front |
 | Two-tone | `BarUpDownTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | the names stand on zero, with the sum of all that was won and all that was lost |

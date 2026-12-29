@@ -1,17 +1,12 @@
 # Menu
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Nine designs for the actions behind a button "More", or behind three dots in every row of a table or a list. All nine take the same props, so you change the design by changing one import.
+Four designs for the actions behind a button "More", or behind three dots in every row of a table or a list. All take the same props, so you change the design by changing one import.
 
 In six the menu and what it belongs to are one drawn block:
 
-- `MenuCorner`: a block cut into tiles. Every action is a large tile with its icon.
-- `MenuRail`: the icons stand on a rail, and the line you are on grows out of it.
-- `MenuFolders`: a folder, with the button as its tab.
-- `MenuWaves`: one block, cut once by a wave.
 - `MenuNest`: the actions lie inside a case.
-- `MenuFuse`: a neck holds the menu to what it belongs to.
 
 Three are a list under the button:
 
@@ -24,9 +19,9 @@ Three are a list under the button:
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { MenuWaves } from './menu/waves';
+import { MenuSoft } from './menu/soft';
 
-<MenuWaves
+<MenuSoft
   title="order #4827"
   items={[
     { label: 'Edit order', onSelect: () => openEditor() },
@@ -45,7 +40,7 @@ In a table or a list put the menu into the row and add `row`. The button is then
 <tr>
   <td>#4827</td>
   <td>Aiko Tanaka</td>
-  <td><MenuWaves row title="order #4827" items={items} /></td>
+  <td><MenuSoft row title="order #4827" items={items} /></td>
 </tr>
 ```
 
@@ -57,8 +52,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Corner, Rail, Folders, Nest, Fuse | its own `.tsx` and `.css`, `block.tsx`, `block.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
-| Waves | `waves.tsx`, `block.tsx`, `block.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
+| Nest | its own `.tsx` and `.css`, `block.tsx`, `block.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `list.tsx`, `list.css`, `shared.tsx`, `shared.css` |
 
 `icons.tsx` holds the icons of the demo. The files that begin with `demo` or `check` are not needed in your project.

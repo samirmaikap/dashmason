@@ -1,16 +1,16 @@
 # How a total is built
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-One total and the lines it comes from: an order, a hotel bill, an invoice, a team. Four designs with the same props, so you swap one for another by changing the import.
+One total and the lines it comes from: an order, a hotel bill, an invoice, a team. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BuildTwin } from './twin'; // or BuildSoft, BuildSheet, BuildTwoTone
+import { BuildSoft } from './soft';
 
-<BuildTwin
+<BuildSoft
   title="Order #4827"
   format="money" currency="USD" locale="en-US"
   lines={[
@@ -26,7 +26,6 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 
 | Design | What it is | Its files |
 | --- | --- | --- |
-| `BuildTwin` | Two halves on one scale. Left is the price before anything came off, right is what is paid. | `twin.*`, `measure.ts` |
 | `BuildSoft` | Columns that step up and down to the total, over the list. | `soft.*`, `everyday.*` |
 | `BuildSheet` | A bill with a thin bar in every line, from where the sum was to where it is. | `sheet.*`, `everyday.*` |
 | `BuildTwoTone` | Every line in its own colour, joined to the step it makes. | `two-tone.*`, `everyday.*`, `measure.ts` |

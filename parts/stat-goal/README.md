@@ -1,10 +1,9 @@
 # Against a goal
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Four designs for one figure against its goal: will the month make it? All take the same props, so you change the design by changing one import.
+Three designs for one figure against its goal: will the month make it? All take the same props, so you change the design by changing one import.
 
-- `StatGoalAhead`: the month is one plate of days, and every day is an equal part of the goal. What is in runs ahead of today, or stays behind it. Press a day to read what is due by then.
 - `StatGoalSoft`: one thick round bar is the month. Today lies on it as a round button, and the money runs past it.
 - `StatGoalSheet`: one sheet with a line round it. The bar goes from edge to edge, and today comes forward.
 - `StatGoalTwoTone`: money over time, block on block. The longer one leads.
@@ -14,9 +13,9 @@ Four designs for one figure against its goal: will the month make it? All take t
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { StatGoalAhead } from './stat-goal/ahead';
+import { StatGoalSoft } from './stat-goal/soft';
 
-<StatGoalAhead
+<StatGoalSoft
   label="December"
   value={301240}
   goal={380000}
@@ -33,7 +32,6 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Ahead | `ahead.tsx`, `ahead.css`, `plate.ts`, `shared.ts` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.ts` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.ts` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.ts` |

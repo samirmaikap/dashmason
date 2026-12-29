@@ -1,20 +1,13 @@
 # Tree
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Eleven designs for groups in groups: products, folders, rooms, pages. All eleven take the same props, so you change the design by changing one import.
+Four designs for groups in groups: products, folders, rooms, pages. All take the same props, so you change the design by changing one import.
 
 - `TreeSoft`: every group is one soft block with its entries inside.
 - `TreeSheet`: everything on one sheet. The entry you are on comes forward.
 - `TreeTwoTone`: the name in a block of colour, joined to how many are inside.
-- `TreeShelf`: groups stand like books, six at most. The entry you are on grows out of the back of its book. One book open at a time.
-- `TreeColumn`: the open group runs into the room beside it, straight to the entry you are on. One at a time.
-- `TreeHouse`: every group is a floor of one house. The entry you are on carries its floor, the others stand free.
-- `TreeWaves`: one piece with a wave for an edge. The further in, the further the edge runs in.
 - `TreeNest`: a box in a box.
-- `TreeFuse`: every row is as wide as its name, and what belongs together has melted into one piece.
-- `TreeCutout`: a group is one solid piece, and its entries lie in the openings cut into it.
-- `TreeTrail`: a light road runs from the top to where you are.
 
 ## Use it
 
@@ -44,8 +37,7 @@ What each design needs beside `theme.css`:
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
-| Shelf, Column, House | the two files with the name of the design, such as `shelf.tsx` and `shelf.css`, and `rooms.tsx`, `rooms.css`, `shared.tsx`, `shared.css` |
-| Waves, Nest, Fuse, Cut-out, Trail | the two files with the name of the design, such as `waves.tsx` and `waves.css`, and `shared.tsx`, `shared.css` |
+| Nest | the two files with the name of the design, such as `waves.tsx` and `waves.css`, and `shared.tsx`, `shared.css` |
 
 ## Props
 
@@ -104,8 +96,6 @@ An empty group asks first: one press says what to do, the second one adds. A dou
 
 ## What it cannot do
 
-- Shelf: more than six main groups, and more than four in a card below 480 px.
-- Column: a word of more than ten letters in a main group's name may break in two, in cards up to about 480 px.
 - It is drawn for five levels. Deeper ones work, but there is little room left for their names.
 - Nothing can be dragged, renamed, deleted or marked with a tick, and only one entry is selected at a time.
 - Something new can be added from an empty group only. For the others put your own button beside the tree.

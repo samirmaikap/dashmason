@@ -1,16 +1,16 @@
 # Best sellers
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-A ranking: products by revenue, room types by nights, plans by subscribers. Five designs with the same props, so you swap one for another by changing the import.
+A ranking: products by revenue, room types by nights, plans by subscribers. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BarRankingGround } from './ground';
+import { BarRankingSoft } from './soft';
 
-<BarRankingGround
+<BarRankingSoft
   title="Best sellers this month"
   format="money" currency="USD" locale="en-US"
   series={{ name: 'Revenue', points: [{ x: 'Linen bed set', y: 42860 }, { x: 'Wool throw', y: 27940 }] }}
@@ -25,8 +25,6 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts`, and these:
 
 | Design | Import | Files | Good for |
 | --- | --- | --- | --- |
-| Ground | `BarRankingGround` | `ground.tsx`, `ground.css`, `drawing.ts` | One clear winner. It is the whole card, and the others lie on it. |
-| Lineup | `BarRankingLineup` | `lineup.tsx`, `lineup.css`, `drawing.ts` | Reading one in detail while the others stay in sight. |
 | Soft | `BarRankingSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | Every day. Bars in soft tracks. |
 | Sheet | `BarRankingSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | Every day. Long names, because each has a line of its own. |
 | Two-tone | `BarRankingTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | Every day. Names on one side, bars on the other. |

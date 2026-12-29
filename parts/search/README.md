@@ -1,16 +1,10 @@
 # Search and filters
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Ten designs for a search field with filters, and the rows it finds. All ten take the same props, so you change the design by changing one import.
+Four designs for a search field with filters, and the rows it finds. All take the same props, so you change the design by changing one import.
 
-- `SearchFolders`: a drawer with a tab for the search and one for every filter. The rows lie in it.
 - `SearchNest`: every filter is a wall round the rows it lets through.
-- `SearchFold`: a sheet of paper. What is on lies flat, what you can add is still folded, and rows that do not match are folded away.
-- `SearchFuse`: a filter melts into the search. What you can add is still a drop of its own.
-- `SearchLevel`: the field is lit as far as there are rows left.
-- `SearchColumn`: a filter stands on the column it filters. Switched on, it runs down through the rows.
-- `SearchHeadline`: you read the search as one line of large words.
 - `SearchSoft`: every filter that is on is a small block with a deep round icon.
 - `SearchSheet`: search line, filters and rows are one sheet.
 - `SearchTwoTone`: a filter is two joined blocks: what it is about, and what you chose.
@@ -20,9 +14,9 @@ Ten designs for a search field with filters, and the rows it finds. All ten take
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { SearchFolders } from './search/folders';
+import { SearchSoft } from './search/soft';
 
-<SearchFolders
+<SearchSoft
   title="Orders"
   label="Search orders"
   placeholder={['Name, number or city', 'Name or city', 'Name']}
@@ -44,13 +38,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Folders | `folders.tsx`, `folders.css`, `line.tsx`, `line.css`, `shapes.ts`, `shared.tsx` |
 | Nest | `nest.tsx`, `nest.css`, `line.tsx`, `line.css`, `shapes.ts`, `shared.tsx` |
-| Fold | `fold.tsx`, `fold.css`, `line.tsx`, `line.css`, `shapes.ts`, `shared.tsx` |
-| Fuse | `fuse.tsx`, `fuse.css`, `line.tsx`, `line.css`, `shapes.ts`, `shared.tsx` |
-| Level | `level.tsx`, `level.css`, `line.tsx`, `line.css`, `shapes.ts`, `shared.tsx` |
-| Column | `column.tsx`, `column.css`, `line.tsx`, `line.css`, `shapes.ts`, `shared.tsx` |
-| Headline | `headline.tsx`, `headline.css`, `line.tsx`, `line.css`, `shapes.ts`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `card.tsx`, `card.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `card.tsx`, `card.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `card.tsx`, `card.css`, `shared.tsx` |
@@ -82,7 +70,6 @@ What each design needs beside `theme.css`:
 
 Leave out `value`, `filters`, `selected` or `open` and the search keeps them itself.
 
-| `Column` | Type | What it does |
 | --- | --- | --- |
 | `key`, `title` | `string` | The name of the value in a row, and the name you read. |
 | `type` | `'text' \| 'number' \| 'money' \| 'date' \| 'status'` | How the value is written. Dates are ISO strings. Soft, Sheet and Two-tone show the `status`, and the first `money` or `number`. |

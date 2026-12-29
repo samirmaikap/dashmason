@@ -1,8 +1,8 @@
 # File upload
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Twelve designs to collect photos or other files, up to six. All of them take the same props, so you change the design by changing one import.
+Three designs to collect photos or other files, up to six. All of them take the same props, so you change the design by changing one import.
 
 ## Use it
 
@@ -36,15 +36,6 @@ Every design needs its own `.tsx` and `.css`, and these five: `shared.tsx`, `sha
 
 | Design | What it is | Files | Also needs |
 | --- | --- | --- | --- |
-| `UploadStage` | Every photo has its row. The one you pick opens into one shape with it, large, with its share and a bar. | `stage` | `art` |
-| `UploadArches` | Six arches. What is in stands on the base and is one piece with it. What is not in yet does not touch it. | `arches` | `art` |
-| `UploadWall` | What is in is wall. What is not is a loose brick, and a bar in it fills as the photo comes in. | `wall` | `art` |
-| `UploadShelf` | What is in is one piece with the shelf. What is too big sticks out over the others. The one that needs you is open. | `shelf` | `art` |
-| `UploadWaves` | Each photo is a layer. The calm water below is where you drop. | `waves` | `art`, `small.css` |
-| `UploadFold` | A map folded in six. Every photo lies on its own panel. | `fold` | `art`, `small.css` |
-| `UploadRibbon` | One ribbon. It fills from the start, and you drop on what is still pale. | `ribbon` | `art`, `small.css` |
-| `UploadFuse` | What is in grows together. A photo that failed stays loose. | `fuse` | `art`, `small.css` |
-| `UploadPile` | Photos land on the pile. The air above them is where you drop. | `pile` | `art`, `small.css` |
 | `UploadSoft` | Every photo is a soft tile. The round sign says: in, on its way, or too big. | `soft` | `everyday` |
 | `UploadSheet` | Everything on one sheet. The photo on its way comes forward. | `sheet` | `everyday` |
 | `UploadTwoTone` | The name in a block of colour, joined to its size in one line. | `two-tone` | `everyday` |

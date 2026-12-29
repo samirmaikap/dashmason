@@ -1,17 +1,10 @@
 # Alert message
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Eleven designs that tell what just happened, what is under way and what went wrong. Eight of them stand right where it happened: at the end of the row, or under the menu. The three everyday ones are a list. All take the same props, so you change the design by changing one import.
+Four designs that tell what just happened, what is under way and what went wrong. Eight of them stand right where it happened: at the end of the row, or under the menu. The three everyday ones are a list. All take the same props, so you change the design by changing one import.
 
-- `AlertCoin`: a coin with its sign, and the words slide out from behind it. The time for the button runs round the coin.
-- `AlertWaves`: the row is under water. The tide goes out, column by column, and what is still wet is your time for the button.
 - `AlertNest`: the row is a case with the message in it. The case draws in until only the message is left.
-- `AlertFold`: the words and the button are joined by a folded strip. One fold after the other closes.
-- `AlertFuse`: a drop that pinches in two. When the neck breaks, the button is gone.
-- `AlertSlide`: the button stands in an open door, and the door slides shut.
-- `AlertLevel`: the button stands beside a glass that empties.
-- `AlertPocket`: messages stand in a pocket under the menu. The card gets lower, and then it slips in.
 - `AlertSoft`: soft blocks, each with a round sign.
 - `AlertSheet`: all messages on one sheet. The newest comes forward.
 - `AlertTwoTone`: the sign in a block of colour, joined to the words.
@@ -33,10 +26,10 @@ import { AlertSoft } from './alert/soft';
 The other eight go around your page. Put `AlertPlace` in the last cell of every row, around what the cell shows, and `AlertRoom` under your menu. A message finds its place by `about`.
 
 ```tsx
-import { AlertCoin } from './alert/coin';
+import { AlertSoft } from './alert/soft';
 import { AlertPlace, AlertRoom } from './alert/page';
 
-<AlertCoin
+<AlertSoft
   items={[
     { id: 'label', about: '#4827', tone: 'done', text: 'Shipping label created', action: 'Undo' },
     { id: 'stock', about: 'Inventory', tone: 'open', text: '4 products are low on stock', action: 'See products' },
@@ -57,7 +50,7 @@ import { AlertPlace, AlertRoom } from './alert/page';
       </tr>
     </tbody>
   </table>
-</AlertCoin>;
+</AlertSoft>;
 ```
 
 Your own colour: set `--ui-brand` on `<html>`, or on any element that also has `data-theme`. Dark: `data-theme="dark"`.
@@ -66,14 +59,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Coin | `coin.tsx`, `coin.css`, `page.tsx`, `page.css`, `shapes.ts`, `shared.tsx` |
-| Waves | `waves.tsx`, `waves.css`, `page.tsx`, `page.css`, `shapes.ts`, `shared.tsx` |
 | Nest | `nest.tsx`, `nest.css`, `page.tsx`, `page.css`, `shapes.ts`, `shared.tsx` |
-| Fold | `fold.tsx`, `fold.css`, `page.tsx`, `page.css`, `shapes.ts`, `shared.tsx` |
-| Fuse | `fuse.tsx`, `fuse.css`, `page.tsx`, `page.css`, `shapes.ts`, `shared.tsx` |
-| Slide | `slide.tsx`, `slide.css`, `page.tsx`, `page.css`, `shapes.ts`, `shared.tsx` |
-| Level | `level.tsx`, `level.css`, `page.tsx`, `page.css`, `shapes.ts`, `shared.tsx` |
-| Pocket | `pocket.tsx`, `pocket.css`, `page.tsx`, `page.css`, `shapes.ts`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `shared.tsx` |

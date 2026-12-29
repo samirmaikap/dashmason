@@ -1,17 +1,10 @@
 # Table
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Eleven designs for a list of orders, bookings or accounts. All take the same props, so you change the design by changing one import.
+Four designs for a list of orders, bookings or accounts. All take the same props, so you change the design by changing one import.
 
-- `TableChapters`: the column you sort by cuts the rows into chapters. Each chapter has a block with its name, its count and its sum.
-- `TableFolders`: the headings are folder tabs. The one you sort by stands in front, and it is one piece with the rows.
-- `TableWaves`: no boxes. What is finished lies in deep waves, and the row you pick is a wave of its own.
 - `TableNest`: the headings are part of a frame that holds the sheet with the rows. A picked row lies on the sheet.
-- `TableShelf`: every column is a block of its own, and the one you sort by is deep. A picked row goes across all of them.
-- `TableCrossroads`: the headings and the column you sort by are one shape, like a T.
-- `TableJoined`: the row you pick opens to the side, and the two stay one piece. Pick more and they add up.
-- `TableThumbIndex`: the first column is a row of tabs. A deep tab is a finished row.
 - `TableSoft`: every row is a soft block, and its round icon shows how far it is.
 - `TableSheet`: one sheet with thin lines. A picked row comes forward.
 - `TableTwoTone`: the first column is a block of colour, and the colour shows how far the row is.
@@ -21,9 +14,9 @@ Eleven designs for a list of orders, bookings or accounts. All take the same pro
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { TableChapters } from './table/chapters';
+import { TableSoft } from './table/soft';
 
-<TableChapters
+<TableSoft
   title="Orders"
   rowKey="no"
   columns={[
@@ -43,14 +36,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Chapters | `chapters.tsx`, `chapters.css`, `find-chapters.ts`, `shared.tsx` |
-| Folders | `folders.tsx`, `folders.css`, `drawn.tsx`, `drawn.css`, `shared.tsx` |
-| Waves | `waves.tsx`, `waves.css`, `drawn.tsx`, `drawn.css`, `shared.tsx` |
 | Nest | `nest.tsx`, `nest.css`, `drawn.tsx`, `drawn.css`, `shared.tsx` |
-| Shelf | `shelf.tsx`, `shelf.css`, `drawn.tsx`, `drawn.css`, `shared.tsx` |
-| Crossroads | `crossroads.tsx`, `crossroads.css`, `drawn.tsx`, `drawn.css`, `shared.tsx` |
-| Joined | `joined.tsx`, `joined.css`, `drawn.tsx`, `drawn.css`, `shared.tsx` |
-| Thumb index | `thumb-index.tsx`, `thumb-index.css`, `drawn.tsx`, `drawn.css`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `shared.tsx` |

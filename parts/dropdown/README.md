@@ -1,18 +1,10 @@
 # Dropdown
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Twelve designs for a field in which you choose one thing from a list. All twelve take the same props, so you change the design by changing one import.
+Four designs for a field in which you choose one thing from a list. All take the same props, so you change the design by changing one import.
 
-- `DropdownFolders`: a drawer with a tab for every choice. Yours is the deep one.
-- `DropdownWaves`: no boxes. Every choice is a layer with an edge like a wave.
 - `DropdownNest`: a box in a box. Your choice is part of the box itself.
-- `DropdownFold`: a paper leaflet. Closed it is folded flat, open it folds out.
-- `DropdownStack`: a pile of sheets with your choice on top. The others slide out from behind it.
-- `DropdownBeside`: the list opens next to the field, and your choice stays joined to it.
-- `DropdownTiles`: one block cut into pieces. Every choice is one short move away.
-- `DropdownRiver`: one band runs through every choice.
-- `DropdownHeadline`: the choice is one large word. There is no box until you open it.
 - `DropdownSoft`: the list opens inside the outline of the field. Every choice has a round icon.
 - `DropdownSheet`: the field comes forward in light colour, and the list hangs under it.
 - `DropdownTwoTone`: name and choice are two joined blocks, and so are icon and word.
@@ -22,9 +14,9 @@ Twelve designs for a field in which you choose one thing from a list. All twelve
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { DropdownFolders } from './dropdown/folders';
+import { DropdownSoft } from './dropdown/soft';
 
-<DropdownFolders
+<DropdownSoft
   label="Fulfilment"
   placeholder="Choose a status"
   items={['Unfulfilled', 'Packed', 'Shipped', 'Delivered']}
@@ -41,15 +33,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Folders | `folders.tsx`, `folders.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
-| Waves | `waves.tsx`, `waves.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
 | Nest | `nest.tsx`, `nest.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
-| Fold | `fold.tsx`, `fold.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
-| Stack | `stack.tsx`, `stack.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
-| Beside | `beside.tsx`, `beside.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
-| Tiles | `tiles.tsx`, `tiles.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
-| River | `river.tsx`, `river.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
-| Headline | `headline.tsx`, `headline.css`, `piece.tsx`, `piece.css`, `shapes.ts`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `card.tsx`, `card.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `card.tsx`, `card.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `card.tsx`, `card.css`, `shared.tsx` |

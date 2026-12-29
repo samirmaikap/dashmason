@@ -1,25 +1,17 @@
 # Breadcrumbs
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Eleven designs for the path that shows where a page is. All of them take the same props, so you change the design by changing one import.
+Three designs for the path that shows where a page is. All of them take the same props, so you change the design by changing one import.
 
 Two are a page header that also holds the pages before and after this one:
 
-- `BreadcrumbsGrip`: the page holds everything you can press: the one before, the one after, the way back, and the next thing to do.
-- `BreadcrumbsNarrow`: the long list above runs together into the part you are working on, and opens into this page.
 
 Four are a whole page header: the path and the title in one drawing, with room for a button.
 
-- `BreadcrumbsSunrise`: the first page is the sun on the ground. Every page is one bow above it.
-- `BreadcrumbsSlide`: every page slides out from under the one before.
-- `BreadcrumbsBend`: one round block, cut in pieces.
-- `BreadcrumbsShelf`: the pages above stand like books on a shelf. Good for tight places.
 
 Two are a small coloured path:
 
-- `BreadcrumbsWindow`: the pages before and after this one look in from the sides.
-- `BreadcrumbsDrawers`: every page above opens and shows the pages beside it.
 
 Three are quiet:
 
@@ -32,9 +24,9 @@ Three are quiet:
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { BreadcrumbsBend } from './breadcrumbs/bend';
+import { BreadcrumbsSoft } from './breadcrumbs/soft';
 
-<BreadcrumbsBend
+<BreadcrumbsSoft
   items={[
     { label: 'Home', href: '/', icon: <HomeIcon /> },
     { label: 'Orders', href: '/orders', icon: <OrdersIcon />, count: 142 },
@@ -44,7 +36,7 @@ import { BreadcrumbsBend } from './breadcrumbs/bend';
   note="Aiko Tanaka, $312.40"
 >
   <button>Create shipping label</button>
-</BreadcrumbsBend>;
+</BreadcrumbsSoft>;
 ```
 
 The path is as wide as the element around it. Pages that have no room go behind a button such as "3 more"; the open page and the one above it always stay.
@@ -56,9 +48,9 @@ Your own colour: set `--ui-brand` on `<html>`, or on any element that also has `
 Grip and Narrow show more of the page. Give them its neighbours, a value and a few facts:
 
 ```tsx
-import { BreadcrumbsGrip } from './breadcrumbs/grip';
+import { BreadcrumbsSoft } from './breadcrumbs/soft';
 
-<BreadcrumbsGrip
+<BreadcrumbsSoft
   items={[{ label: 'Home', href: '/', icon: <HomeIcon /> }, { label: 'Orders', href: '/orders', count: 142 }, { label: 'To fulfil', href: '/orders?state=open', count: 23 }, { label: '#4827', href: '/orders/4827' }]}
   title="Order #4827"
   note="Aiko Tanaka"
@@ -68,7 +60,7 @@ import { BreadcrumbsGrip } from './breadcrumbs/grip';
   after={{ label: '#4828', href: '/orders/4828', note: 'Tomás Reyes', value: '$249.00' }}
 >
   <button>Create shipping label</button>
-</BreadcrumbsGrip>;
+</BreadcrumbsSoft>;
 ```
 
 A plain `button` in them gets the dark round look with the arrow. Give it a class of its own, and it keeps the look you gave it.
@@ -77,10 +69,6 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Grip, Narrow | its own `.tsx` and `.css`, `hold.tsx`, `hold.css`, `header.tsx`, `header.css`, `shared.tsx`, `shared.css` |
-| Sunrise, Slide | its own `.tsx` and `.css`, `header.tsx`, `header.css`, `shared.tsx`, `shared.css` |
-| Bend, Shelf | its own `.tsx`, `header.tsx`, `header.css`, `shared.tsx`, `shared.css` |
-| Window, Drawers | its own `.tsx` and `.css`, `pieces.css`, `line.tsx`, `line.css`, `shared.tsx`, `shared.css` |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `everyday.css`, `line.tsx`, `line.css`, `shared.tsx`, `shared.css` |
 
 `icons.tsx` holds the icons of the demo: `lineIcons` for the page headers, `boldIcons` for Soft, Sheet and Two-tone. The files that begin with `demo` or `check` are not needed in your project.

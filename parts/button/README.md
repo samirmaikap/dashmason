@@ -1,20 +1,13 @@
 # Button
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Eleven designs for the buttons of a card: one main action, up to three others beside it. All of them take the same props, so you change the design by changing one import.
+Four designs for the buttons of a card: one main action, up to three others beside it. All of them take the same props, so you change the design by changing one import.
 
 - `ButtonSoft`: every button has a round icon.
 - `ButtonSheet`: the other actions share one frame, and the main one stands in front.
 - `ButtonTwoTone`: the icon in a block of colour, joined to the word.
-- `ButtonCorner`: one block, cut in four. The main action is the large piece.
-- `ButtonHorizon`: layers of land at the foot of the card.
-- `ButtonArc`: a quarter of a dial in the corner of the card.
-- `ButtonFuse`: pills grown together.
-- `ButtonHook`: the main button bends round the others.
 - `ButtonNest`: every button lies inside the one before it.
-- `ButtonPocket`: the big ones make room for a round one where they meet.
-- `ButtonWaves`: one bar, cut by waves.
 
 In the last eight a light runs through the main button while it works, and its last bit comes off and becomes Undo or Try again.
 
@@ -23,9 +16,9 @@ In the last eight a light runs through the main button while it works, and its l
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { ButtonWaves } from './button/waves';
+import { ButtonSoft } from './button/soft';
 
-<ButtonWaves
+<ButtonSoft
   label="Order #4827"
   labels={{ working: 'Creating label', done: 'Label created', failed: 'Label not created' }}
   onUndo={() => deleteLabel()}
@@ -49,14 +42,7 @@ What each design needs beside `theme.css`:
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `shared.ts` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `shared.ts` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `shared.ts` |
-| Corner | `corner.tsx`, `corner.css`, `set.tsx`, `set.css`, `shapes.ts`, `shared.ts` |
-| Horizon | `horizon.tsx`, `horizon.css`, `set.tsx`, `set.css`, `shapes.ts`, `shared.ts` |
-| Arc | `arc.tsx`, `arc.css`, `set.tsx`, `set.css`, `shapes.ts`, `shared.ts` |
-| Fuse | `fuse.tsx`, `set.tsx`, `set.css`, `shapes.ts`, `sizes.ts`, `slices.ts`, `shared.ts` |
-| Hook | `hook.tsx`, `set.tsx`, `set.css`, `shapes.ts`, `sizes.ts`, `shared.ts` |
 | Nest | `nest.tsx`, `nest.css`, `set.tsx`, `set.css`, `shapes.ts`, `sizes.ts`, `shared.ts` |
-| Pocket | `pocket.tsx`, `pocket.css`, `set.tsx`, `set.css`, `shapes.ts`, `sizes.ts`, `shared.ts` |
-| Waves | `waves.tsx`, `set.tsx`, `set.css`, `shapes.ts`, `sizes.ts`, `slices.ts`, `shared.ts` |
 
 ## Props of the set
 
@@ -102,7 +88,6 @@ What each design needs beside `theme.css`:
 - A promise that is rejected shows `failed`. The error itself is not passed on, so write it down in your `onClick`.
 - A double click runs once, and Undo hears nothing for the first 0.6 seconds.
 - Where the place is too narrow, words end in dots and the whole name stays for a screen reader. The bar of Fuse, Nest and Waves needs about 420 px for words as long as in the example, Hook and Pocket need 300 px.
-- `ButtonHook` and `ButtonPocket` are drawn for four buttons, or for one alone. With two or three they write a warning in the console while you develop.
 - With reduced motion nothing runs or turns.
 - All designs are client components and are drawn on the server too. The server guesses the width of the words, and the browser measures them at once.
 

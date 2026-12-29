@@ -1,14 +1,14 @@
 # Calendar
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-A month and its weeks, with events that can be added, changed and moved: deliveries, bookings, releases. Ten designs with the same props, so you swap one for another by changing the import.
+A month and its weeks, with events that can be added, changed and moved: deliveries, bookings, releases. Four designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { CalendarSoft } from './soft'; // or CalendarSheet, CalendarTwoTone, CalendarDesk, …
+import { CalendarSoft } from './soft';
 
 <CalendarSoft
   kinds={[{ id: 'delivery', label: 'Delivery', icon: <Truck /> }, { id: 'team', label: 'Team' }]}
@@ -24,12 +24,6 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 | `CalendarSoft` | A month and a week to switch between, every event a soft block. | `soft.*`, `everyday.*` |
 | `CalendarSheet` | The same on one sheet with thin lines. | `sheet.*`, `everyday.*` |
 | `CalendarTwoTone` | The same with the name of an event in the colour of its kind. | `two-tone.*`, `everyday.*` |
-| `CalendarBowls` | Every day is a round bowl. The day you press opens as a large one beside the month. | `bowls.tsx`, the drawing |
-| `CalendarFill` | Seven glasses for the week. The empty part is the room you still have. | `fill.tsx`, the drawing |
-| `CalendarMosaic` | One plate, cut in days and events. The area is the time. | `mosaic.tsx`, the drawing |
-| `CalendarDesk` | The month on the left. The day you press grows into the panel with its hours. | `desk.tsx`, the drawing |
-| `CalendarClock` | The day you are on is a large clock, the six others are small ones. | `clock.tsx`, the drawing |
-| `CalendarShelf` | The weeks stand like books, the one you are in is open. | `shelf.tsx`, the drawing |
 | `CalendarNest` | The month is a deep plate, the week you are in lies in it, large. | `nest.tsx`, the drawing |
 
 `name.*` is a `.tsx` and a `.css`. "The drawing" is `drawn.tsx`, `drawn.css`, `pen.tsx`, `pieces.tsx`, `plan.ts` and `shapes.ts`. Take the icons from a package of your choice.

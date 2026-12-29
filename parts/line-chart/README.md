@@ -1,14 +1,14 @@
 # Line chart
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-One line, or two to compare: today and yesterday, this year and last year. Thirteen designs with the same props, so you swap one for another by changing the import.
+One line, or two to compare: today and yesterday, this year and last year. Four designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { LineSoft } from './soft'; // or LineSheet, LineTwoTone, LineNight, …
+import { LineSoft } from './soft';
 
 <LineSoft
   title="Revenue today"
@@ -25,16 +25,7 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 | `LineSoft` | A thick round line on a soft block. | `soft.tsx`, `soft.css` |
 | `LineSheet` | Two lines on one sheet, the chosen time is a strip. | `sheet.tsx`, `sheet.css` |
 | `LineTwoTone` | Each line is a block of colour. | `two-tone.tsx`, `two-tone.css` |
-| `LineNight` | A dark window with hills and a lamp. | `night.tsx`, `night.css`, `plain.*` |
-| `LineContours` | Land in layers, one for each of its `parts`. | `contours.tsx`, `contours.css`, `plain.*` |
-| `LineTube` | Two round tubes, the main one open where it is now. | `tube.tsx`, `tube.css`, `plain.*` |
-| `LineHorn` | Two horns, one in the other. Their width is the number. | `horn.tsx`, `horn.css`, `plain.*` |
-| `LineFolders` | The lines are the tabs of a folder with the numbers on it. | `folders.tsx`, `folders.css`, `plain.*`, `sheets.*` |
 | `LineNest` | Two shapes around one middle line. | `nest.tsx`, `nest.css`, `plain.*`, `sheets.*` |
-| `LineCorner` | The drawing fills the card, the words stand in the free corner. | `corner.tsx`, `corner.css`, `plain.*`, `sheets.*` |
-| `LineLake` | The main line above the times, the other one hangs below. | `lake.tsx`, `lake.css`, `plain.*`, `sheets.*` |
-| `LineCurtain` | The main line is a curtain in front of the other one. | `curtain.tsx`, `plain.*`, `sheets.*` |
-| `LineStairs` | Each line is a pile of steps. | `stairs.tsx`, `stairs.css`, `plain.*`, `sheets.*` |
 
 `plain.*` and `sheets.*` are a `.tsx` and a `.css` each.
 

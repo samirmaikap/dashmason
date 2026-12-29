@@ -1,16 +1,10 @@
 # Tooltip
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Ten designs that explain a word where it stands. Move onto the word, tab to it or press on it, and its note opens. All take the same props, so you change the design by changing one import.
+Four designs that explain a word where it stands. Move onto the word, tab to it or press on it, and its note opens. All take the same props, so you change the design by changing one import.
 
-- `TooltipReadon`: the word is the start of the sentence. The rest follows on the same line.
-- `TooltipPoint`: the word is an arrow, and it points into its note.
-- `TooltipMarker`: no box at all. Only the words are marked, line by line.
-- `TooltipFolders`: a folder. The word is its tab, and the note is the sheet in it.
-- `TooltipWaves`: the word runs out in a wave, and the note floats on it.
 - `TooltipNest`: a box in a box. The word lies inside its own note.
-- `TooltipFold`: a paper leaflet that folds up out of the word, one leaf for every line.
 - `TooltipSoft`: a block with a deep outline, held to its word by a short stem.
 - `TooltipSheet`: word and note are one piece in one colour.
 - `TooltipTwoTone`: the word is a block that turns deep, and its note stands on it.
@@ -20,10 +14,10 @@ Ten designs that explain a word where it stands. Move onto the word, tab to it o
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { TooltipFolders } from './tooltip/folders';
+import { TooltipSoft } from './tooltip/soft';
 
 <div className="card">
-  <TooltipFolders note="Returned orders divided by all orders, exchanges not counted">Return rate</TooltipFolders>
+  <TooltipSoft note="Returned orders divided by all orders, exchanges not counted">Return rate</TooltipSoft>
   <strong data-tooltip-keep>2.1%</strong>
 </div>;
 ```
@@ -33,11 +27,11 @@ The word takes the font and the colour of the text around it. `data-tooltip-keep
 A button that has only an icon gets its name this way:
 
 ```tsx
-<TooltipFolders kind="button" note="Export orders" onClick={exportOrders}>
+<TooltipSoft kind="button" note="Export orders" onClick={exportOrders}>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <path d="M12 3v12M7 8l5-5 5 5M5 15v4h14v-4" />
   </svg>
-</TooltipFolders>
+</TooltipSoft>
 ```
 
 Your own colour: set `--ui-brand` on `<html>`, or on any element that also has `data-theme`. Dark: `data-theme="dark"`.
@@ -46,13 +40,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Read on | `readon.tsx`, `readon.css`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
-| Point | `point.tsx`, `point.css`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
-| Marker | `marker.tsx`, `marker.css`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
-| Folders | `folders.tsx`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
-| Waves | `waves.tsx`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
 | Nest | `nest.tsx`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
-| Fold | `fold.tsx`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `shared.tsx` |

@@ -1,14 +1,14 @@
 # Bar chart
 
-Free, and in this project: Soft, Sheet, Two-tone and Drums.
+In this project: Soft, Sheet, Two-tone and Drums. A design with another name that this guide speaks of is not in it.
 
-Revenue per day, rooms per night, subscriptions per month. Sixteen designs with the same props, so you swap one for another by changing the import.
+Revenue per day, rooms per night, subscriptions per month. Four designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BarSoft } from './soft'; // or BarDrums from './drums', and so on
+import { BarSoft } from './soft';
 
 <BarSoft
   title="Revenue per day"
@@ -30,18 +30,6 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | Sheet | `BarSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | the sum |
 | Two-tone | `BarTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | the first series, and the others together |
 | Drums | `BarDrums` | `drums.tsx`, `drums.css`, `round.tsx`, `round.css` | up to five series |
-| Vials | `BarVials` | `vials.tsx`, `vials.css`, `round.tsx`, `round.css` | the sum |
-| Rainbow | `BarRainbow` | `rainbow.tsx`, `rainbow.css` | the sum |
-| Seeds | `BarSeeds` | `seeds.tsx`, `seeds.css` | up to five series |
-| Core | `BarCore` | `core.tsx`, `core.css`, `round.tsx`, `round.css` | the sum |
-| Level | `BarLevel` | `level.tsx`, `level.css` | the sum |
-| Crown | `BarCrown` | `crown.tsx` | the sum |
-| Grow | `BarGrow` | `grow.tsx`, `grow.css` | the sum |
-| Fan | `BarFan` | `fan.tsx`, `fan.css`, `pressed.tsx`, `pressed.css`, `solid.ts` | the sum |
-| Spool | `BarSpool` | `spool.tsx`, `spool.css`, `pressed.tsx`, `pressed.css`, `solid.ts` | the sum |
-| Carousel | `BarCarousel` | `carousel.tsx`, `carousel.css`, `pressed.tsx`, `pressed.css`, `solid.ts` | the sum |
-| Arena | `BarArena` | `arena.tsx`, `arena.css`, `pressed.tsx`, `pressed.css`, `solid.ts` | the sum |
-| Sweep | `BarSweep` | `sweep.tsx`, `sweep.css`, `pressed.tsx`, `pressed.css`, `solid.ts` | the sum |
 
 ## Props
 

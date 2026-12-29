@@ -1,16 +1,16 @@
 # What comes next
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-What happened so far, and what is expected after it: a likely amount for each month, week, day or hour to come, between the least and the most it can become. Four designs with the same props, so you swap one for another by changing the import.
+What happened so far, and what is expected after it: a likely amount for each month, week, day or hour to come, between the least and the most it can become. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { LineNextSlots } from './slots'; // or LineNextSoft, LineNextSheet, LineNextTwoTone
+import { LineNextSoft } from './soft';
 
-<LineNextSlots
+<LineNextSoft
   title="What comes next"
   format="money" currency="USD" locale="en-US"
   series={{ name: 'Revenue', points: [{ x: '2026-10', y: 341600 }, { x: '2026-11', y: 398500 }] }}
@@ -22,7 +22,6 @@ At rest the card shows the first time to come. Copy the files of the design you 
 
 | Design | What it is | Its files |
 | --- | --- | --- |
-| `LineNextSlots` | What happened is one solid line. Every time to come is a slot with a ball that can still end anywhere in it. | `slots.tsx`, `slots.css`, `slots-shape.ts` |
 | `LineNextSoft` | A line, then a dotted one in a soft band, with a ring on the time you are on. | `soft.tsx`, `soft.css`, `shared.*`, `drawing.ts` |
 | `LineNextSheet` | One sheet of lines, and the chosen time is a strip that comes forward. | `sheet.tsx`, `sheet.css`, `shared.*`, `drawing.ts` |
 | `LineNextTwoTone` | What is known is an area in one colour, what is not in the other. | `two-tone.tsx`, `two-tone.css`, `shared.*`, `drawing.ts` |

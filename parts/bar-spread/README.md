@@ -1,16 +1,16 @@
 # What is usual
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-How often each size comes up: orders by amount, nights by price, answers by waiting time. Six designs with the same props, so you swap one for another by changing the import.
+How often each size comes up: orders by amount, nights by price, answers by waiting time. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BarSpreadDeck } from './deck'; // or BarSpreadSoft from './soft', and so on
+import { BarSpreadSoft } from './soft';
 
-<BarSpreadDeck
+<BarSpreadSoft
   title="Orders by size, today"
   format="money" currency="USD" locale="en-US"
   series={{ name: 'orders', points: [{ x: 25, y: 6 }, { x: 50, y: 17 }, { x: 75, y: 28 }, { x: 100, y: 31 }, { x: null, y: 60 }] }}
@@ -28,9 +28,6 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | Soft | `BarSpreadSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | the height of a column |
 | Sheet | `BarSpreadSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | the height of a column |
 | Two-tone | `BarSpreadTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | the length of a bar |
-| Cocoon | `BarSpreadCocoon` | `cocoon.tsx` | the height of a body |
-| Deck | `BarSpreadDeck` | `deck.tsx` | the width of a sheet, as far as you see it |
-| Swathe | `BarSpreadSwathe` | `swathe.tsx` | the height in the middle of a slab |
 
 ## Props
 

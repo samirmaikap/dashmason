@@ -1,21 +1,10 @@
 # Accordion
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Fifteen designs for a card with sections, where one section is open. All take the same props, so you change the design by changing one import.
+Four designs for a card with sections, where one section is open. All take the same props, so you change the design by changing one import.
 
-- `AccordionBall`: the open section is the large sheet, and the closed ones wait as one ball in its corner. The one you press changes places with the sheet.
-- `AccordionBarrel`: one round column of slabs. The one you press grows, and those above it lift off.
-- `AccordionSwirl`: blades round one point. Press one, and the swirl turns until it is the wide one.
-- `AccordionArch`: stones make one arch over one room. The stone you press opens into the room and puts its answer there.
-- `AccordionGallery`: every answer hangs on the wall in large letters. The one you press grows into the panel beside it.
-- `AccordionFolders`: a file drawer. The folder you open comes to the front of its tab.
-- `AccordionWaves`: no boxes. Each section is a layer, and the open one swells.
 - `AccordionNest`: each section sits inside the one before it. Opening makes room between two walls.
-- `AccordionShelf`: closed sections stand like book spines. The open one is the book in your hands.
-- `AccordionPocket`: each edge dips to hold its own button, so you always see where to press.
-- `AccordionStack`: a pile of sheets with the open one in front. The further away, the further back.
-- `AccordionCorner`: four corners of one square. The open one takes the room, the others stay readable.
 - `AccordionSoft`: every section is a soft block. The open one is outlined.
 - `AccordionSheet`: one sheet. The open section comes forward with its text.
 - `AccordionTwoTone`: the name in a block of colour, joined to its answer and its text.
@@ -25,9 +14,9 @@ Fifteen designs for a card with sections, where one section is open. All take th
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { AccordionWaves } from './accordion/waves';
+import { AccordionSoft } from './accordion/soft';
 
-<AccordionWaves
+<AccordionSoft
   title="Order #4827"
   note="Aiko Tanaka"
   items={[
@@ -45,9 +34,6 @@ What each design needs beside `theme.css`:
 | Design | Files |
 | --- | --- |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
-| Ball, Barrel, Swirl | its own `.tsx` and `.css`, `gliding.tsx`, `gliding.css`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
-| Waves | its own `.tsx` and `.css`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
-| the eight others | the same as Waves |
 
 ## Props
 
@@ -80,14 +66,8 @@ The text of a section is `message`, `rows`, `content` and `action`, in this orde
 
 | Design | Narrowest card | Sections |
 | --- | --- | --- |
-| Barrel | 300 px | three or more |
-| Gallery | 300 px | three to six |
 | Soft, Sheet, Two-tone | 340 px | any number |
-| Folders, Waves, Nest, Pocket, Stack | 380 px | up to six |
-| Ball, Swirl | 440 px | three to five |
-| Arch | 440 px | three to six |
-| Corner | 440 px | made for four. Two, three, five and six work too |
-| Shelf | 480 px, with five sections 540, with six 600 | up to six |
+| Nest | 380 px | up to six |
 
 ## Good to know
 

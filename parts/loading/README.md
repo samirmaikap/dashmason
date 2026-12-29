@@ -1,18 +1,11 @@
 # Loading
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Ten designs for a table or a row of figures that is not here yet. What has arrived is already in its place, what is still to come has a place, and nothing jumps when it comes. All ten take the same props, so you change the design by changing one import.
+Three designs for a table or a row of figures that is not here yet. What has arrived is already in its place, what is still to come has a place, and nothing jumps when it comes. All take the same props, so you change the design by changing one import.
 
 Seven show the way the rows come in, for a table and for a row of figures:
 
-- `LoadingColumns`: the columns are already there. The rows fill them from the top.
-- `LoadingQueue`: the rows to come stand in line, one behind the other, and step forward.
-- `LoadingFolders`: the rows to come are still in the folder in front. Each one that comes out lies above it.
-- `LoadingWaves`: a tide comes in. Deep water is here, the wave is on its way, the pale shore still waits.
-- `LoadingSlide`: the rows come in from the side. What is still to come only shows its edge.
-- `LoadingHeadline`: the empty place says in one large number how many are still to come.
-- `LoadingRoll`: a rolled-up sheet. The roll moves on and leaves the rows behind it.
 
 Three are for every day, for a table:
 
@@ -25,9 +18,9 @@ Three are for every day, for a table:
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { LoadingWaves } from './loading/waves';
+import { LoadingSoft } from './loading/soft';
 
-<LoadingWaves
+<LoadingSoft
   title="Orders"
   columns={[
     { key: 'no', title: 'Order' },
@@ -49,7 +42,7 @@ Hand in the rows as they come: all at once, or one after the other. `loading` go
 A row of figures, in the seven drawn ones: hand in all of them from the start, and leave out the `value` of each that is not here yet.
 
 ```tsx
-<LoadingWaves
+<LoadingSoft
   title="Today"
   figures={[{ label: 'Revenue', value: 18420.5, format: 'money', note: 'Up 6.2%' }, { label: 'Orders' }, { label: 'Return rate', format: 'percent' }]}
   loading
@@ -63,7 +56,6 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Columns, Queue, Folders, Waves, Slide, Headline, Roll | its own `.tsx` and `.css`, `frame.tsx`, `frame.css`, `shared.ts` |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `everyday.tsx`, `everyday.css`, `shared.ts` |
 
 ## What happens when

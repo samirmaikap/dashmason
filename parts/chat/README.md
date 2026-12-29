@@ -1,17 +1,10 @@
 # Chat
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Eleven designs for the talk about an order, a stay or a ticket. The client and the team write in one place, and you always see who can read what you write. All of them take the same props, so you change the design by changing one import.
+Four designs for the talk about an order, a stay or a ticket. The client and the team write in one place, and you always see who can read what you write. All of them take the same props, so you change the design by changing one import.
 
-- `ChatShores`: the client's words stand on one shore, those of the team on the other. The coast turns wherever the talk changes sides, and you write on the shore of those who read it.
-- `ChatRooms`: two rooms beside each other. The client stands in one, the team in the other, and the larger one is where you write.
 - `ChatNest`: every answer lies in the message it answers.
-- `ChatStem`: the things of the order stand as words in the middle, and every message grows out of the one it is about. The client's stand at the left, those of the team at the right.
-- `ChatSlide`: two sheets lie on each other. The one you write on comes to the front.
-- `ChatFuse`: what belongs together has grown into one piece.
-- `ChatShelf`: what you talk about stands like books. The open one is where you write.
-- `ChatZip`: the talk with the client in large words, the notes of the team beside it.
 - `ChatSoft`: soft bubbles. What stays in the team lies in a soft tray.
 - `ChatSheet`: the talk on one sheet, with a line between the messages. What waits for you reaches over its edge.
 - `ChatTwoTone`: who can read it stands in a block of colour, joined to the messages.
@@ -21,9 +14,9 @@ Eleven designs for the talk about an order, a stay or a ticket. The client and t
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { ChatShores } from './chat/shores';
+import { ChatSoft } from './chat/soft';
 
-<ChatShores
+<ChatSoft
   title="Order #4827"
   people={[
     { id: 'mira', name: 'Mira Okafor', picture: <img src="/mira.png" alt="" /> },
@@ -47,7 +40,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Shores, Rooms, Nest, Stem, Slide, Fuse, Shelf, Zip | `<design>.tsx`, `<design>.css`, `card.tsx`, `card.css`, `data.ts`, `hooks.ts`, `use-chat.ts` |
+| Nest | `<design>.tsx`, `<design>.css`, `card.tsx`, `card.css`, `data.ts`, `hooks.ts`, `use-chat.ts` |
 | Soft, Sheet, Two-tone | `<design>.tsx`, `<design>.css`, `everyday.tsx`, `everyday.css`, `everyday-message.tsx`, `everyday-writing.tsx`, `everyday-icon.tsx`, `data.ts`, `hooks.ts`, `use-chat.ts` |
 
 The narrowest card is 720 px for all of them. The files that begin with `demo` or `check` are not needed in your project.

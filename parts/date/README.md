@@ -1,8 +1,8 @@
 # Date and time
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Eleven designs to choose a first day, a last day and a time, or one single day. All of them take the same props, so you change the design by changing one import.
+Four designs to choose a first day, a last day and a time, or one single day. All of them take the same props, so you change the design by changing one import.
 
 ## Use it
 
@@ -28,14 +28,7 @@ Every design needs its own `.tsx` and `.css`, and these six: `shared.tsx`, `shar
 
 | Design | What it is | Files | Narrowest card |
 | --- | --- | --- | --- |
-| `DateShelf` | Every week is a book. The one you are in stands open, with its days written out. | `shelf` | 348 px |
-| `DateLift` | The weeks you choose come forward and get large. They stand out by 12 px on both sides. | `lift` | 348 px |
-| `DateCorner` | A square cut in four. The part you fill in takes the room. | `corner` | 348 px |
-| `DateWaves` | No boxes. Every week is a wave, and the days you choose are deep water. | `waves` | 348 px |
 | `DateNest` | A box in a box. The field holds the month, the month holds your days. | `nest` | 348 px |
-| `DateJoined` | The part you fill in runs down into its own page. | `joined` | 348 px |
-| `DatePad` | A pad of months. The one before looks out at the top, the one after at the bottom. | `pad` | 348 px |
-| `DateFuse` | Every week is a pill. The days you choose run together into one. | `fuse` | 348 px |
 | `DateSoft` | The calendar is always there. The days you choose are one round band. | `soft` | 340 px |
 | `DateSheet` | The calendar is always there. The days you choose come forward over the edges of the sheet. | `sheet` | 340 px |
 | `DateTwoTone` | The calendar is always there. Fields, month and time are blocks joined into one piece. | `two-tone` | 340 px |

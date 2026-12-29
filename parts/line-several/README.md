@@ -1,14 +1,14 @@
 # Several lines
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-How a few things run side by side over time: revenue by channel, nights by room, money won and lost by plan. Five designs with the same props, so you swap one for another by changing the import.
+How a few things run side by side over time: revenue by channel, nights by room, money won and lost by plan. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { LineSeveralSoft } from './soft'; // or LineSeveralSheet, LineSeveralTwoTone, LineSeveralMarbles, LineSeveralSleeve
+import { LineSeveralSoft } from './soft';
 
 <LineSeveralSoft
   title="Revenue by channel"
@@ -27,8 +27,6 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 | `LineSeveralSoft` | All lines on one scale, each one ends in its icon. The one you choose is thick. | `soft.*`, `everyday.*` |
 | `LineSeveralSheet` | The series you choose comes forward, and so does the time you point at. | `sheet.*`, `everyday.*` |
 | `LineSeveralTwoTone` | Each series is a block in its own colour, joined to its amount. | `two-tone.*`, `everyday.*` |
-| `LineSeveralMarbles` | Every series is a ball as large as its last number, and its line runs through it. | `marbles.*`, `packing.ts` |
-| `LineSeveralSleeve` | All lines on one scale. The chosen one is so thick that its numbers stand in it. | `sleeve.*` |
 
 `name.*` is a `.tsx` and a `.css`. Use any icon that takes its colour from `currentColor`.
 

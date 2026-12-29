@@ -1,16 +1,16 @@
 # Many days
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-A whole season day by day: revenue, rooms sold, sign-ups. Six designs with the same props, so you swap one for another by changing the import.
+A whole season day by day: revenue, rooms sold, sign-ups. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BarManySwell } from './swell'; // or BarManySoft from './soft', and so on
+import { BarManySoft } from './soft';
 
-<BarManySwell
+<BarManySoft
   title="Revenue per day"
   format="money" currency="USD" locale="en-US"
   now="2026-12-19"
@@ -29,9 +29,6 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | Soft | `BarManySoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | a day | all days |
 | Sheet | `BarManySheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | a day | all days |
 | Two-tone | `BarManyTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | a day, and its week opens below | all days |
-| Flare | `BarManyFlare` | `flare.tsx`, `flare.css` | a week | that week |
-| Swell | `BarManySwell` | `swell.tsx`, `swell.css` | a day | all days |
-| Weeks | `BarManyWeeks` | `weeks.tsx`, `weeks.css` | a week | that week |
 
 ## Props
 

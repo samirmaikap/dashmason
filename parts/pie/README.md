@@ -1,14 +1,14 @@
 # Pie chart
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-What a whole is made of: sales by channel, rooms by booking way, revenue by plan. Eighteen designs with the same props, so you swap one for another by changing the import.
+What a whole is made of: sales by channel, rooms by booking way, revenue by plan. Three designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { PieSoft } from './soft'; // or PieSheet, PieTwoTone, PieScut, …
+import { PieSoft } from './soft';
 
 <PieSoft
   title="Sales by channel"
@@ -25,21 +25,6 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 | `PieSoft` | A round ring with the figure in the middle, every part a soft block. | `soft.*`, `everyday.*` |
 | `PieSheet` | A full pie. The part you are on and its line come forward together. | `sheet.*`, `everyday.*` |
 | `PieTwoTone` | The name of every part in its own colour, joined to its share. | `two-tone.*`, `everyday.*` |
-| `PieScut` | A circle cut by waves in place of straight lines. | `scut.tsx`, `shape.*` |
-| `PieTwist` | The same slices, stirred. Every cut is a curve. | `twist.tsx`, `shape.*` |
-| `PieBowls` | Bowls inside bowls, all resting on one point. | `bowls.tsx`, `shape.*` |
-| `PieHorizon` | A round window: sky, hills and water are the parts. | `horizon.*`, `layers.ts`, `shape.*` |
-| `PieCells` | Living cells pressed into one skin. | `cells.tsx`, `shape.*` |
-| `PieMoons` | Each part is a moon. All the light together makes one full moon. | `moons.*`, `shape.*` |
-| `PiePrism` | One beam goes in and splits into its parts. | `prism.*`, `shape.*` |
-| `PieRelay` | Each part starts where the last one stopped. Together they run one lap. | `relay.*`, `shape.*` |
-| `PieCoil` | One roll, cut into its parts and curled up. | `coil.tsx`, `shape.*` |
-| `PieStack` | The pie on its side, stacked into a drum. The thickness is the share. | `stack.*`, `shape.*` |
-| `PieMobile` | Discs that hang in balance. The area of a disc is its share. | `mobile.*`, `shape.*` |
-| `PieCairn` | Balanced stones, the biggest at the bottom. | `cairn.tsx`, `shape.*` |
-| `PieSeeds` | A sunflower head with 100 seeds, one for each percent. | `seeds.tsx`, `shape.*` |
-| `PieCushion` | The normal pie with soft corners. | `cushion.tsx`, `shape.*` |
-| `PieMelt` | Each colour drips into the one below. | `melt.tsx`, `layers.ts`, `shape.*` |
 
 `name.*` is a `.tsx` and a `.css`. Take the icons from a package of your choice.
 

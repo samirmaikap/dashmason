@@ -1,17 +1,12 @@
 # Side menu
 
-Free, and in this project: Soft, Sheet, Two-tone and Nest.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
 
-Nine designs for the menu at the side of a dashboard. All nine take the same props, so you change the design by changing one import.
+Four designs for the menu at the side of a dashboard. All take the same props, so you change the design by changing one import.
 
 In six of them menu and page are one drawing: the open page and its row in the menu are one light shape.
 
-- `SideMenuFolders`: a folder for each group. The open page is pulled out of its folder.
-- `SideMenuWaves`: no boxes. The water runs into the name of the open page.
 - `SideMenuNest`: one case with everything inside. A group shares a compartment.
-- `SideMenuFuse`: loose pills, each as wide as its name. The open one reaches its page.
-- `SideMenuSplit`: two blocks, and the page runs between them.
-- `SideMenuSlide`: the icons on a strip, the names on a leaf behind it.
 
 Three are a white card with the menu on the left and the page on the right:
 
@@ -51,7 +46,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Folders, Waves, Nest, Fuse, Split, Slide | its own `.tsx` and `.css`, `frame.tsx`, `frame.css`, `shared.tsx`, `shared.css` |
+| Nest | its own `.tsx` and `.css`, `frame.tsx`, `frame.css`, `shared.tsx`, `shared.css` |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
 
 `icons.tsx` holds the icons of the demo: `lineIcons` for the first six, `boldIcons` for the other three. The files that begin with `demo` or `check` are not needed in your project.

@@ -1,16 +1,9 @@
 # Avatar
 
-Free, and in this project: Soft, Sheet and Two-tone.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
 
-Ten designs that show who works on something: a team, one of them in front, and who is here, away or only invited. All ten take the same props, so you change the design by changing one import.
+Three designs that show who works on something: a team, one of them in front, and who is here, away or only invited. All take the same props, so you change the design by changing one import.
 
-- `AvatarArches`: a tall window for everybody. Yours is wide, and whoever is away sits lower.
-- `AvatarHand`: a hand of cards, one for everybody. Yours is in front.
-- `AvatarCrowd`: one picture of everybody. Whoever is here stands in front.
-- `AvatarArc`: everybody sits round the one you are on.
-- `AvatarCells`: one picture, cut up. The one you are on has the biggest piece.
-- `AvatarBend`: one long band. It turns round the one you are on.
-- `AvatarHills`: close by is here now, behind the hill is away.
 - `AvatarSoft`: round faces that overlap. The one you press stands large above them.
 - `AvatarSheet`: everybody on one sheet. The one you press comes forward.
 - `AvatarTwoTone`: faces side by side like tiles. The one you press is joined to the name.
@@ -20,9 +13,9 @@ Ten designs that show who works on something: a team, one of them in front, and 
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { AvatarArches } from './avatar/arches';
+import { AvatarSoft } from './avatar/soft';
 
-<AvatarArches
+<AvatarSoft
   title="Order #4824"
   items={[
     { value: 'mira', label: 'Mira Okafor', role: 'Owner', state: 'here', photo: '/people/mira.jpg' },
@@ -34,7 +27,7 @@ import { AvatarArches } from './avatar/arches';
 
 Without a photo you see the initials. For a drawn person: `import { faces } from './avatar/faces'` and `face: faces.mira`.
 
-In a table cell or beside a name: `<AvatarArches size="small" title="Order #4824" items={people} />`.
+In a table cell or beside a name: `<AvatarSoft size="small" title="Order #4824" items={people} />`.
 
 Your own colour: set `--ui-brand` on `<html>`, or on any element that also has `data-theme`. Dark: `data-theme="dark"`.
 
@@ -42,13 +35,6 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Arches | `arches.tsx`, `picture.tsx`, `picture.css`, `pieces.tsx`, `small.tsx`, `small.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
-| Hand | `hand.tsx`, `hand.css`, `picture.tsx`, `picture.css`, `pieces.tsx`, `small.tsx`, `small.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
-| Crowd | `crowd.tsx`, `crowd.css`, `picture.tsx`, `picture.css`, `pieces.tsx`, `small.tsx`, `small.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
-| Arc | `arc.tsx`, `arc.css`, `picture.tsx`, `picture.css`, `pieces.tsx`, `small.tsx`, `small.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
-| Cells | `cells.tsx`, `cells.css`, `picture.tsx`, `picture.css`, `pieces.tsx`, `small.tsx`, `small.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
-| Bend | `bend.tsx`, `bend.css`, `picture.tsx`, `picture.css`, `pieces.tsx`, `small.tsx`, `small.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
-| Hills | `hills.tsx`, `hills.css`, `picture.tsx`, `picture.css`, `pieces.tsx`, `small.tsx`, `small.css`, `shapes.ts`, `shared.tsx`, `shared.css` |
 | Soft | `soft.tsx`, `soft.css`, `round.css`, `card.tsx`, `card.css`, `shared.tsx`, `shared.css` |
 | Sheet | `sheet.tsx`, `sheet.css`, `round.css`, `card.tsx`, `card.css`, `shared.tsx`, `shared.css` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `card.tsx`, `card.css`, `shared.tsx`, `shared.css` |
