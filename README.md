@@ -1,24 +1,82 @@
-# Dashmason: a dashboard skill for Claude Code and Codex
+# Tired of looking at boring dashboards?
 
-**214 dashboard designs, 62 parts. Free.** Finished React designs that your AI builds dashboards and admin pages with, as a skill or as an MCP server.
+You know the page. Four white cards, one purple line, a table. You ask your AI for something else, and the purple line gets a gradient. Boring, no variation, AI slop.
+
+**Maybe you should try Dashmason.** It is a free skill that hands your AI finished designs to build with: menus, charts, tables, forms and the rest of a dashboard. Your AI brings your business and your data. The good looks are already there.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="pictures/six.webp">
+  <img src="pictures/top.webp" alt="Seven dashboards built with Dashmason, one after the other: a hotel, an AI product, a video channel, a shop, a delivery service, a kitchen at night and a school">
+</picture>
+
+<sub>Every dashboard in these pictures is built from the designs in this project. All names and numbers are made up.</sub>
+
+**214 dashboard designs, 62 parts. Free, for React.** For Claude Code, Codex and Cursor.
 
 ```bash
 npx skills add samirmaikap/dashmason
 ```
 
-Then ask your AI: *"Build a dashboard for a dental practice."* It picks the parts, places the files and fills in your data.
+Then ask your AI: *"Build a dashboard for my hotel."*
 
-![A dashboard for a driving school: the lessons of six cars, what to sort out today, the driving tests and the figures of the week](pictures/driving-school.webp)
+## What are you tired of?
 
-Claude Code made this page with this skill from one sentence: *"Build a dashboard for a driving school with six cars"*. The plan with the cars it drew itself, the rest are designs from here. All names and numbers are made up.
+| Tired of | With Dashmason |
+| --- | --- |
+| **Four white cards on every page** | 25 designs for figures alone: against a goal, right now, this week and last week, what a sum is made of |
+| **A line chart for everything** | 17 kinds of chart in 53 designs. Your AI picks the one that answers the question |
+| **AI slop purple** | 14 colour pairs, or your own brand colour. Light and dark |
+| **"Make it look better", ten times** | Name the part that bores you and take another design for it. The rest of the page stays |
+| **Pretty until real data comes in** | Long names, empty screens, loading and the keyboard are part of the design, not a job for later |
+| **Fighting a component library** | The code lands in your project and belongs to you. Nothing to depend on but React |
 
-## What you get
+## Made for your business, not for every business
 
-- **62 parts for React,** each with a page about all its props: [side menu](parts/side-menu/README.md), [header](parts/header/README.md), [breadcrumbs](parts/breadcrumbs/README.md), [tabs](parts/tabs/README.md), [steps](parts/steps/README.md), [page numbers](parts/page-numbers/README.md), [accordion](parts/accordion/README.md), [search and filters](parts/search/README.md), [filter bar](parts/filter-bar/README.md), [form fields](parts/form-fields/README.md), [dropdown](parts/dropdown/README.md), [date and time](parts/date/README.md), [checkbox and radio](parts/choice/README.md), [switch](parts/switch/README.md), [slider](parts/slider/README.md), [tags](parts/tags/README.md), [file upload](parts/upload/README.md), [who may do what](parts/access/README.md), [button](parts/button/README.md), [menu](parts/menu/README.md), [board](parts/board/README.md), [stat card](parts/stat/README.md), [one figure](parts/stat-one/README.md), [this week and last week](parts/stat-versus/README.md), [against a goal](parts/stat-goal/README.md), [right now](parts/stat-live/README.md), [what it is made of](parts/stat-made-of/README.md), [is all well](parts/stat-well/README.md), [many figures](parts/stat-many/README.md), [bar chart](parts/bar-chart/README.md), [days and a goal](parts/bar-goal/README.md), [two weeks](parts/bar-versus/README.md), [many days](parts/bar-many/README.md), [won and lost](parts/bar-up-down/README.md), [best sellers](parts/bar-ranking/README.md), [how a total is built](parts/bar-build/README.md), [what is usual](parts/bar-spread/README.md), [line chart](parts/line-chart/README.md), [several lines](parts/line-several/README.md), [a whole year](parts/line-year/README.md), [what comes next](parts/line-next/README.md), [one area](parts/area-one/README.md), [areas on each other](parts/area-layers/README.md), [shares](parts/area-share/README.md), [a line to reach](parts/area-goal/README.md), [pie chart](parts/pie/README.md), [progress](parts/progress/README.md), [status label](parts/status/README.md), [avatar](parts/avatar/README.md), [table](parts/table/README.md), [list](parts/list/README.md), [tree](parts/tree/README.md), [calendar](parts/calendar/README.md), [map](parts/map/README.md), [bill lines](parts/bill/README.md), [file viewer](parts/viewer/README.md), [popup](parts/popup/README.md), [tooltip](parts/tooltip/README.md), [alert](parts/alert/README.md), [empty screen](parts/empty/README.md), [loading](parts/loading/README.md), [comments and chat](parts/chat/README.md).
+![Six dashboards: a hotel, an AI product, a video channel, a delivery service, a shop and a school](pictures/six.webp)
+
+A hotel has rooms that share a day. A repair shop has jobs that move from stage to stage. A delivery service has places on a map. Dashmason tells your AI to find out what the work is first, and to give that the largest place on the page. The figures come after it.
+
+It also brings example words for 49 industries, so the first page already speaks of bookings and guests, not of "Item 1".
+
+## Try it in a minute
+
+Install it, then say these to your AI, one after another:
+
+```text
+Build a dashboard for a hotel with 40 rooms.
+```
+
+```text
+Show me the other table designs and take the calmest one.
+```
+
+```text
+Use the colours Cabbage, and make it dark.
+```
+
+```text
+Add a page for housekeeping.
+```
+
+Each time only what you name changes.
+
+## What is inside
+
+![Eleven designs from Dashmason: figures, charts and a list, in different colours](pictures/parts.webp)
+
+| | Designs | Parts |
+| --- | --- | --- |
+| **Figures** | 25 | [stat card](parts/stat/README.md), [one figure](parts/stat-one/README.md), [this week and last week](parts/stat-versus/README.md), [against a goal](parts/stat-goal/README.md), [right now](parts/stat-live/README.md), [what it is made of](parts/stat-made-of/README.md), [is all well](parts/stat-well/README.md), [many figures](parts/stat-many/README.md) |
+| **Charts** | 53 | [bar chart](parts/bar-chart/README.md), [days and a goal](parts/bar-goal/README.md), [two weeks](parts/bar-versus/README.md), [many days](parts/bar-many/README.md), [won and lost](parts/bar-up-down/README.md), [best sellers](parts/bar-ranking/README.md), [how a total is built](parts/bar-build/README.md), [what is usual](parts/bar-spread/README.md), [line chart](parts/line-chart/README.md), [several lines](parts/line-several/README.md), [a whole year](parts/line-year/README.md), [what comes next](parts/line-next/README.md), [one area](parts/area-one/README.md), [areas on each other](parts/area-layers/README.md), [shares](parts/area-share/README.md), [a line to reach](parts/area-goal/README.md), [pie chart](parts/pie/README.md) |
+| **Records** | 36 | [progress](parts/progress/README.md), [status label](parts/status/README.md), [avatar](parts/avatar/README.md), [table](parts/table/README.md), [list](parts/list/README.md), [tree](parts/tree/README.md), [calendar](parts/calendar/README.md), [map](parts/map/README.md), [bill lines](parts/bill/README.md), [file viewer](parts/viewer/README.md) |
+| **Getting around** | 26 | [side menu](parts/side-menu/README.md), [header](parts/header/README.md), [breadcrumbs](parts/breadcrumbs/README.md), [tabs](parts/tabs/README.md), [steps](parts/steps/README.md), [page numbers](parts/page-numbers/README.md), [accordion](parts/accordion/README.md) |
+| **Choosing and typing** | 40 | [search and filters](parts/search/README.md), [filter bar](parts/filter-bar/README.md), [form fields](parts/form-fields/README.md), [dropdown](parts/dropdown/README.md), [date and time](parts/date/README.md), [checkbox and radio](parts/choice/README.md), [switch](parts/switch/README.md), [slider](parts/slider/README.md), [tags](parts/tags/README.md), [file upload](parts/upload/README.md), [who may do what](parts/access/README.md) |
+| **Actions** | 11 | [button](parts/button/README.md), [menu](parts/menu/README.md), [board](parts/board/README.md) |
+| **Messages** | 23 | [popup](parts/popup/README.md), [tooltip](parts/tooltip/README.md), [alert](parts/alert/README.md), [empty screen](parts/empty/README.md), [loading](parts/loading/README.md), [comments and chat](parts/chat/README.md) |
+
 - **Three sets that match,** Soft, Sheet and Two-tone, for every part. 28 designs with a look of their own come on top: Nest for 26 parts and Drums for stat card and bar chart.
-- **One colour.** Set `--ui-brand` and every other colour follows, in light and in dark.
-- **Your data, typed.** All designs of a part take the same props, so you change a design by changing one import.
-- **No package to depend on.** The code lies in your project and belongs to you. It needs React 18 or 19 and nothing else.
+- **One colour sets all others.** Give it `--ui-brand` and the rest follows, in light and in dark.
+- **Your data, typed.** All designs of a part take the same props, so another design is another import and nothing more.
 
 ## Three ways to use it
 
@@ -34,7 +92,7 @@ npx skills add samirmaikap/dashmason
 { "mcpServers": { "dashmason": { "command": "npx", "args": ["-y","--allow-git=root","github:samirmaikap/dashmason","mcp"] } } }
 ```
 
-**By hand:**
+**By hand, without an AI:**
 
 ```bash
 npx -y --allow-git=root github:samirmaikap/dashmason list
@@ -50,12 +108,25 @@ import { StatSoft } from './parts/stat/soft';
 <StatSoft items={[{ label: 'Bookings', value: 142, change: 8.4 }]} />;
 ```
 
+## Fair questions
+
+**Why not just ask the AI?** You can, and a good model builds a decent page. But it draws every part from nothing, every time. Here the parts are drawn, they match, and you can swap one without starting again.
+
+**Is it really free?** Yes, under the MIT licence. Use it at work, change it, sell what you build with it.
+
+**Will my page look like the next one?** Not if you don't want it to. Every part has three or four designs, there are 14 colour pairs, and your own colour works too.
+
+**Can I use it in a project that is already there?** Yes. Take a single table or the whole page. It needs React 18 or 19.
+
 ## Good to know
 
 - It needs a browser from the second half of 2024 or later: Chrome 123, Safari 17.5, Firefox 128.
 - With TypeScript it needs `"lib": ["ES2023", "DOM", "DOM.Iterable"]` or newer in `tsconfig.json`. New projects of Vite and Next.js have that.
 - It is made for the web. Most parts work from 340 px wide. These need 720 px: who may do what, board, calendar, bill lines, file viewer and comments and chat. `list <part>` also names the designs that are not for a phone. All of them write from left to right only.
+- We tried it with Claude Code and Codex. Cursor reads the same skill, but we have not tried it there yet.
 
 ## Licence
 
-[MIT](LICENSE). Use it at work, change it, sell what you build with it. What others made stands in [NOTICES.md](NOTICES.md).
+[MIT](LICENSE). What others made stands in [NOTICES.md](NOTICES.md).
+
+**Did it save you from four more white cards?** Leave a star, so the next tired person finds it.
