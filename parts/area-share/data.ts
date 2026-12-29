@@ -109,7 +109,8 @@ function createCalendar(times: number[], isMonth: boolean, locale: string): (tim
           ? [isLong || step >= 7 * DAY ? { month: 'short', day: 'numeric' } : { weekday: 'short' }, { month: 'long', day: 'numeric', ...(step < 7 * DAY && { weekday: 'long' }) }]
           : [{ hour: 'numeric' }, { weekday: 'long', hour: 'numeric', minute: '2-digit' }];
   const [writeShort, writeSpoken] = [short, spoken].map((options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }));
-  return (time) => ({ short: writeShort!.format(time), spoken: writeSpoken!.format(time) });
+  // British English writes "Sept", all other months have three letters
+  return (time) => ({ short: writeShort!.format(time).replace(/\bSept\b(?!\.)/, 'Sep'), spoken: writeSpoken!.format(time) });
 }
 
 export const fill = (label: string, words: Record<string, string>) => label.replace(/\{(\w+)\}/g, (all, name: string) => words[name] ?? all);

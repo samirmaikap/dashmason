@@ -123,6 +123,16 @@
 :root .empty-two-tone .empty-everyday-way,
 :root .form-soft .form-field,
 :root .form-two-tone .form-field::before,
+:root .gauge-sheet,
+:root .gauge-sheet .gauge-usual:hover:enabled,
+:root .gauge-sheet .gauge-range:hover,
+:root .gauge-soft .gauge-title .gauge-sign,
+:root .gauge-soft .gauge-usual,
+:root .gauge-soft .gauge-note,
+:root .gauge-soft .gauge-range,
+:root .gauge-two-tone .gauge-figure,
+:root .gauge-two-tone .gauge-words,
+:root .gauge-two-tone .gauge-note,
 :root .header-sheet .header-card-piece:hover,
 :root .header-soft .header-card-piece,
 :root .header-two-tone .header-card-text,
@@ -150,6 +160,10 @@
 :root .map-soft :is(.map-everyday-row, .map-everyday-empty),
 :root .map-two-tone .map-everyday-row .map-everyday-body,
 :root .map-two-tone .map-everyday-empty > :last-child,
+:root .network-sheet .network-box:hover,
+:root .network-soft .network-box,
+:root .network-two-tone .network-value,
+:root .network-two-tone .network-box.is-off .network-label,
 :root .pie-none,
 :root .pie-soft .pie-item,
 :root .pie-two-tone .pie-value,
@@ -157,6 +171,16 @@
 :root .progress-soft .progress-job,
 :root .progress-soft .is-main .progress-bar,
 :root .progress-two-tone .progress-body,
+:root .rank-race-everyday .rank-race-happened,
+:root .rank-race-empty,
+:root .rank-race-soft .rank-race-field,
+:root .rank-race-two-tone .rank-race-tracks > i,
+:root .row-charts-switch button,
+:root .row-charts-sheet tbody tr:hover,
+:root .row-charts-soft tbody tr,
+:root .row-charts-two-tone tbody tr,
+:root .row-charts-two-tone tbody tr::before,
+:root .row-charts-two-tone tbody [data-column=change],
 :root .search-sheet .search-card-row:hover,
 :root .search-sheet .search-card-line:not([aria-disabled=true]):hover,
 :root .search-soft .search-card-field,
@@ -219,8 +243,18 @@
 :root .tabs-soft .tabs-tab,
 :root .tabs-two-tone,
 :root .tabs-two-tone .tabs-count,
+:root .time-plan-sheet button.time-plan-item:hover:not(.is-on),
+:root .time-plan-soft .time-plan-item,
+:root .time-plan-two-tone .time-plan-value,
 :root .tooltip-two-tone-word,
-:root .tooltip-two-tone[data-kind=figure] > .tooltip-two-tone-word {
+:root .tooltip-two-tone[data-kind=figure] > .tooltip-two-tone-word,
+:root .year-days-soft,
+:root .year-days-soft .year-days-front,
+:root .year-days-soft .year-days-month,
+:root .year-days-two-tone,
+:root .year-days-two-tone .year-days-front > div,
+:root .year-days-two-tone .year-days-squares,
+:root .year-days-two-tone .is-empty .year-days-name {
   --ui-card-2: var(--ui-mist);
 }
 :root .accordion-everyday,
@@ -257,6 +291,7 @@
 :root .bar-spread-everyday,
 :root .versus-everyday,
 :root .choice-everyday,
+:root .rank-race-everyday,
 :root .slider-everyday {
   --ui-card-2: var(--ui-mist);
   --edge: var(--ui-edge);
@@ -269,12 +304,21 @@
   --divider: var(--ui-hair);
   --blank-hair: var(--ui-edge);
 }
+:root .bar-average-everyday,
+:root .bar-goal-everyday,
+:root .bar-up-down-everyday,
+:root .funnel-everyday,
+:root .uptime-everyday {
+  --ui-card-2: var(--ui-mist);
+  --lift-shadow: var(--ui-up);
+}
 :root .build-everyday,
 :root .empty-sheet,
 :root .line-several-everyday,
 :root .line-year-everyday,
 :root .pie-everyday,
-:root .made-everyday {
+:root .made-everyday,
+:root .year-days-everyday {
   --up: var(--ui-up);
 }
 :root .build-sheet,
@@ -282,11 +326,6 @@
 :root .pie-sheet,
 :root .made-sheet {
   --edge: var(--ui-edge);
-}
-:root .bar-goal-everyday,
-:root .bar-up-down-everyday {
-  --ui-card-2: var(--ui-mist);
-  --lift-shadow: var(--ui-up);
 }
 :root .bill-everyday,
 :root .chat-everyday,
@@ -312,6 +351,12 @@
   --edge: var(--ui-edge);
   --hair: var(--ui-hair);
   --raised: var(--ui-up);
+}
+:root .busy-hours-everyday {
+  --ui-card-2: var(--ui-mist);
+  --edge: var(--ui-edge);
+  --thin: var(--ui-hair);
+  --lift-shadow: var(--ui-up);
 }
 :root .button-sheet,
 :root .tabs-everyday {
@@ -347,6 +392,7 @@
   --up: var(--ui-up);
 }
 :root .form-everyday,
+:root .gauge-everyday,
 :root .stat-goal-everyday {
   --ui-card-2: var(--ui-mist);
   --edge: var(--ui-edge);
@@ -359,13 +405,19 @@
   --lift: var(--ui-up);
   --mistake: var(--ui-bad-soft, color-mix(in oklab, var(--ui-c4) 14%, var(--ui-card)));
 }
+:root .network-everyday {
+  --edge: var(--ui-edge);
+  --up: var(--ui-up);
+  --stopped: var(--ui-bad-soft, color-mix(in oklab, var(--ui-c4) 15%, var(--ui-card)));
+}
 :root .page-numbers-everyday {
   --ui-card-2: var(--ui-mist);
   --edge: var(--ui-edge);
   --line: var(--ui-hair);
   --up: var(--ui-up);
 }
-:root .popup-everyday {
+:root .popup-everyday,
+:root .row-charts-everyday {
   --ui-card-2: var(--ui-mist);
   --edge: var(--ui-edge);
   --line: var(--ui-hair);
@@ -429,6 +481,10 @@
 :root .tree-sheet .tree-all {
   --line: var(--ui-hair);
 }
+:root .time-plan.time-plan-everyday {
+  --edge: var(--ui-edge);
+  --up: var(--ui-up);
+}
 :root .upload-everyday {
   --ui-card-2: var(--ui-mist);
   --edge: var(--ui-edge);
@@ -469,6 +525,10 @@
 :root .avatar-sheet,
 :root .avatar-soft,
 :root .avatar-two-tone,
+:root .bar-average-everyday,
+:root .bar-average-sheet,
+:root .bar-average-soft,
+:root .bar-average-two-tone,
 :root .bar-everyday,
 :root .bar-goal-everyday,
 :root .bar-goal-sheet,
@@ -509,6 +569,10 @@
 :root .build-sheet,
 :root .build-soft,
 :root .build-two-tone,
+:root .busy-hours-everyday,
+:root .busy-hours-sheet,
+:root .busy-hours-soft,
+:root .busy-hours-two-tone,
 :root .button-sheet,
 :root .button-soft,
 :root .button-two-tone,
@@ -543,6 +607,14 @@
 :root .form-sheet,
 :root .form-soft,
 :root .form-two-tone,
+:root .funnel-everyday,
+:root .funnel-sheet,
+:root .funnel-soft,
+:root .funnel-two-tone,
+:root .gauge-everyday,
+:root .gauge-sheet,
+:root .gauge-soft,
+:root .gauge-two-tone,
 :root .header-sheet,
 :root .header-soft,
 :root .header-two-tone,
@@ -580,6 +652,10 @@
 :root .menu-sheet,
 :root .menu-soft,
 :root .menu-two-tone,
+:root .network-everyday,
+:root .network-sheet,
+:root .network-soft,
+:root .network-two-tone,
 :root .page-numbers-everyday,
 :root .page-numbers-sheet,
 :root .page-numbers-soft,
@@ -596,6 +672,14 @@
 :root .progress-sheet,
 :root .progress-soft,
 :root .progress-two-tone,
+:root .rank-race-everyday,
+:root .rank-race-sheet,
+:root .rank-race-soft,
+:root .rank-race-two-tone,
+:root .row-charts-everyday,
+:root .row-charts-sheet,
+:root .row-charts-soft,
+:root .row-charts-two-tone,
 :root .search-sheet,
 :root .search-soft,
 :root .search-two-tone,
@@ -656,6 +740,10 @@
 :root .tags-sheet,
 :root .tags-soft,
 :root .tags-two-tone,
+:root .time-plan-everyday,
+:root .time-plan-sheet,
+:root .time-plan-soft,
+:root .time-plan-two-tone,
 :root .tooltip-sheet,
 :root .tooltip-soft,
 :root .tooltip-two-tone,
@@ -667,6 +755,10 @@
 :root .upload-sheet,
 :root .upload-soft,
 :root .upload-two-tone,
+:root .uptime-everyday,
+:root .uptime-sheet,
+:root .uptime-soft,
+:root .uptime-two-tone,
 :root .versus-everyday,
 :root .versus-sheet,
 :root .versus-soft,
@@ -674,7 +766,11 @@
 :root .viewer-everyday,
 :root .viewer-sheet,
 :root .viewer-soft,
-:root .viewer-two-tone {
+:root .viewer-two-tone,
+:root .year-days-everyday,
+:root .year-days-sheet,
+:root .year-days-soft,
+:root .year-days-two-tone {
   --ui-c1: var(--ui-accent);
   --ui-on-c1: var(--ui-on-accent);
 }
@@ -697,9 +793,12 @@
 :root .choice-everyday,
 :root .date-everyday,
 :root .form-everyday,
+:root .gauge-everyday,
 :root .line-next-daily,
 :root .map-everyday,
 :root .progress-everyday,
+:root .rank-race-everyday,
+:root .row-charts-everyday,
 :root .side-menu-everyday,
 :root .slider-everyday,
 :root .stat-goal-everyday,
@@ -714,8 +813,14 @@
 }
 :root .area-one-daily,
 :root .bar-goal-everyday,
-:root .bar-up-down-everyday {
+:root .bar-up-down-everyday,
+:root .busy-hours-everyday,
+:root .funnel-everyday,
+:root .uptime-everyday {
   --rest: var(--ui-ice);
+}
+:root .bar-average-everyday {
+  --calm: var(--ui-ice);
 }
 :root .versus-sheet .is-lit .versus-bar.is-before {
   --part: var(--ui-ice);
@@ -729,9 +834,11 @@
 :root .page-numbers-everyday,
 :root .popup-two-tone,
 :root .tags-everyday,
+:root .time-plan-two-tone .time-plan-card,
 :root .tree-everyday,
 :root .upload-everyday,
-:root .viewer-everyday {
+:root .viewer-everyday,
+:root .year-days-two-tone {
   --ice: var(--ui-ice);
 }
 :root .line-two-tone {
@@ -739,6 +846,9 @@
 }
 :root .loading-everyday {
   --blue: var(--ui-ice);
+}
+:root .network-two-tone {
+  --block: var(--ui-ice);
 }
 :root .stat-one-everyday {
   --bar: light-dark(var(--ui-ice), var(--ui-c5));
@@ -755,6 +865,9 @@
   --pale: var(--ui-ice);
   --area: light-dark(var(--ui-ice), color-mix(in oklab, var(--ui-c1) 44%, var(--ui-card)));
   --bar: light-dark(var(--ui-ice), var(--ui-c5));
+}
+:root .time-plan.time-plan-everyday {
+  --wait: var(--ui-ice);
 }
 :root .access-sheet,
 :root .access-soft,
@@ -796,6 +909,12 @@
 :root .area-share-two-tone {
   --edge: var(--ui-edge);
   --lift: var(--ui-up);
+}
+:root .bar-average-everyday,
+:root .bar-average-sheet,
+:root .bar-average-soft,
+:root .bar-average-two-tone {
+  --lift-shadow: var(--ui-up);
 }
 :root .build-everyday,
 :root .build-sheet,
@@ -844,6 +963,14 @@
   --edge: var(--ui-edge);
   --lift: var(--ui-up);
 }
+:root .busy-hours-everyday,
+:root .busy-hours-sheet,
+:root .busy-hours-soft,
+:root .busy-hours-two-tone {
+  --edge: var(--ui-edge);
+  --thin: var(--ui-hair);
+  --lift-shadow: var(--ui-up);
+}
 :root .cal-everyday,
 :root .cal-sheet,
 :root .cal-soft,
@@ -867,6 +994,12 @@
 :root .form-soft,
 :root .form-two-tone {
   --edge: var(--ui-edge);
+}
+:root .funnel-everyday,
+:root .funnel-sheet,
+:root .funnel-soft,
+:root .funnel-two-tone {
+  --lift-shadow: var(--ui-up);
 }
 :root .header-sheet,
 :root .header-soft,
@@ -913,6 +1046,13 @@
   --hair: var(--ui-hair);
   --raised: var(--ui-up);
 }
+:root .network-everyday,
+:root .network-sheet,
+:root .network-soft,
+:root .network-two-tone {
+  --edge: var(--ui-edge);
+  --up: var(--ui-up);
+}
 :root .pie-everyday,
 :root .pie-sheet,
 :root .pie-soft,
@@ -953,11 +1093,30 @@
   --up: var(--ui-up);
   --edge: var(--ui-edge);
 }
+:root .time-plan-everyday,
+:root .time-plan-sheet,
+:root .time-plan-soft,
+:root .time-plan-two-tone {
+  --edge: var(--ui-edge);
+  --up: var(--ui-up);
+}
 :root .upload-everyday,
 :root .upload-sheet,
 :root .upload-soft,
 :root .upload-two-tone {
   --edge: var(--ui-edge);
+}
+:root .uptime-everyday,
+:root .uptime-sheet,
+:root .uptime-soft,
+:root .uptime-two-tone {
+  --lift-shadow: var(--ui-up);
+}
+:root .year-days-everyday,
+:root .year-days-sheet,
+:root .year-days-soft,
+:root .year-days-two-tone {
+  --up: var(--ui-up);
 }
 :root .bar-everyday {
   --pale: light-dark(var(--ui-ice), color-mix(in oklab, var(--ui-c1) 42%, var(--ui-mist)));
@@ -985,6 +1144,9 @@
 }
 :root .stat-well-two-tone {
   --pale: light-dark(var(--ui-ice), var(--ui-c5));
+}
+:root .time-plan.time-plan-everyday {
+  --wait: light-dark(var(--ui-ice), oklch(from var(--ui-brand) 0.87 min(c, 0.07) calc(h - 3)));
 }
 :root .bar-up-down-two-tone {
   --rest: var(--ui-ice);

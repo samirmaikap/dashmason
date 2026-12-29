@@ -221,7 +221,8 @@ export function useFile(props: ViewerProps, startWith: 'draw' | 'type', words?: 
     props, title, pages, me, other, labels, root, focusOn, answer, places, left, refused, status, page, open, word, hits, hit, texts, mode, typed, strokes, fresh, spoken,
     money: money.format,
     clock: (time: string) => clock.format(new Date(time)),
-    day: (time: string) => day.format(new Date(time)),
+    // British English writes "Sept", all other months have three letters
+    day: (time: string) => day.format(new Date(time)).replace(/\bSept\b(?!\.)/, 'Sep'),
     setMode, setFresh, setSpoken, go, lookAt,
     setTyped: (kind: Kind, text: string) => setTyped({ ...typed, [kind]: text }),
     setStrokes: (kind: Kind, next: Strokes) => setStrokes({ ...strokes, [kind]: next }),

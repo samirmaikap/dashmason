@@ -100,7 +100,8 @@ export function readGoal(props: GoalProps) {
   const print = (amount: number) => printer.format(roundTo(amount, digits)).replace('-', '−');
   const writer = (options: Intl.DateTimeFormatOptions) => {
     const calendar = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return (day: number) => calendar.format(new Date(day * DAY));
+    // British English writes "Sept", all other months have three letters
+    return (day: number) => calendar.format(new Date(day * DAY)).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const [shortDate, longDate, month] = [writer({ day: 'numeric', month: 'short' }), writer({ day: 'numeric', month: 'long' }), writer({ month: 'short' })];
 

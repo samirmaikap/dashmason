@@ -190,7 +190,8 @@ export function readGoal(props: AreaGoalProps) {
   const units = unit && isWhole ? new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' }) : plain;
   const dates = (options: Intl.DateTimeFormatOptions) => {
     const writer = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return (key: number | string) => (typeof key === 'number' ? writer.format(key) : key);
+    // British English writes "Sept", all other months have three letters
+    return (key: number | string) => (typeof key === 'number' ? writer.format(key).replace(/\bSept\b(?!\.)/, 'Sep') : key);
   };
   const [short, when, spoken] = unit ? [dates(formats[unit].short), dates(formats[unit].when), dates(formats[unit].spoken)] : [String, String, String];
 

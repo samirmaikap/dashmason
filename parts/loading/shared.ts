@@ -292,8 +292,8 @@ function createPrint(locale: string, currency: string) {
         const [first, ...groups] = text.split(/(?<=\d\D)(?=\d{3})/);
         return createElement('b', { style: vars({ '--letters': text.length }) }, first, ...groups.flatMap((group) => [createElement('wbr'), group]));
       }
-      // The calendar day as it is written, so that a server and a browser always print the same one
-      if (type === 'date') return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${String(value).slice(0, 10)}T00:00:00Z`));
+      // The calendar day as it is written, so that a server and a browser always print the same one. British English writes "Sept", all other months have three letters
+      if (type === 'date') return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${String(value).slice(0, 10)}T00:00:00Z`)).replace(/\bSept\b(?!\.)/, 'Sep');
       return String(value);
     },
     figure({ value, format = 'number', digits = format === 'percent' ? 1 : undefined }: Figure) {

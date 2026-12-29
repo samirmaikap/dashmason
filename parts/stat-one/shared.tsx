@@ -167,7 +167,8 @@ function timeReader(locale: string, timeZone: string) {
     const { time, hasZone } = date ? instantOf(date) : { time: NaN, hasZone: false };
     if (Number.isNaN(time)) return '';
     const text = new Intl.DateTimeFormat(locale, { ...format, timeZone: hasZone ? timeZone : 'UTC' }).format(time + shift);
-    return text.replace(/^0(?=\d:)/, '');
+    // British English writes "Sept", all other months have three letters
+    return text.replace(/^0(?=\d:)/, '').replace(/\bSept\b(?!\.)/, 'Sep');
   };
 }
 

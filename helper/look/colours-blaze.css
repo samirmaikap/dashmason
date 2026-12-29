@@ -68,3 +68,8 @@
   --ui-up: 0 10px 26px #00000033;
   --ui-c2-dim: 0.293;
 }
+/* Won in steps of the lead: a light step of the second colour would be the colour of what is lost. */
+:root .bar-up-down {
+  --won-3: color-mix(in oklab, var(--ui-c1) 72%, var(--ui-c3));
+  --won-4: color-mix(in oklab, var(--ui-c1) 42%, var(--ui-c3));
+}

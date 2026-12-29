@@ -173,7 +173,8 @@ export function readYear(props: LineYearProps) {
 
   const writer = (month: 'short' | 'long') => {
     const calendar = new Intl.DateTimeFormat(locale, { month, timeZone: 'UTC' });
-    return (place: number) => calendar.format(Date.UTC(1970, start + place));
+    // British English writes "Sept", all other months have three letters
+    return (place: number) => calendar.format(Date.UTC(1970, start + place)).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const [short, long] = [PLACES.map(writer('short')), PLACES.map(writer('long'))];
   const monthName = (place: number) => (place === open ? fill(labels.soFar, { month: long[place]! }) : long[place]!);

@@ -108,7 +108,8 @@ export function createWords({ label = 'Key figures', locale = 'en-US', currency 
     /** The last date belongs to the last entry, so a short history still gets the right names. */
     date(index: number, count: number) {
       const date = dates[dates.length - count + index];
-      return date ? calendar.format(new Date(date)) : '';
+      // British English writes "Sept", all other months have three letters
+      return date ? calendar.format(new Date(date)).replace(/\bSept\b(?!\.)/, 'Sep') : '';
     },
   };
 }

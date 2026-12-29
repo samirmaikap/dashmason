@@ -2471,7 +2471,7 @@
   {
    "id": "bar-chart",
    "name": "Bar chart",
-   "group": "charts",
+   "group": "bars",
    "place": 2,
    "job": "Comparing up to about twelve days, products or places.",
    "designs": [
@@ -2572,7 +2572,7 @@
   {
    "id": "bar-goal",
    "name": "Days and a goal",
-   "group": "charts",
+   "group": "bars",
    "place": 2,
    "job": "Which days reached a goal, and how far each one is over or short. One goal for up to about twelve days.",
    "brief": "days and a goal",
@@ -2651,7 +2651,7 @@
   {
    "id": "bar-versus",
    "name": "Two weeks",
-   "group": "charts",
+   "group": "bars",
    "place": 2,
    "job": "Two weeks beside each other, day by day.",
    "brief": "two weeks by day",
@@ -2730,7 +2730,7 @@
   {
    "id": "bar-many",
    "name": "Many days",
-   "group": "charts",
+   "group": "bars",
    "place": 2,
    "job": "Every day of a month or a season, up to about ninety.",
    "brief": "up to ninety days",
@@ -2809,7 +2809,7 @@
   {
    "id": "bar-up-down",
    "name": "Won and lost",
-   "group": "charts",
+   "group": "bars",
    "place": 2,
    "job": "Which months won and which lost, and how much. For amounts that can be below zero, up to about twelve.",
    "brief": "won and lost",
@@ -2888,7 +2888,7 @@
   {
    "id": "bar-ranking",
    "name": "Best sellers",
-   "group": "charts",
+   "group": "bars",
    "place": 1,
    "job": "Who leads and by how much: products, places or people by amount, three to about thirty.",
    "brief": "who leads",
@@ -2964,7 +2964,7 @@
   {
    "id": "bar-build",
    "name": "How a total is built",
-   "group": "charts",
+   "group": "bars",
    "place": 1,
    "job": "How one total comes about: a first amount, what comes off, what comes on top. Never over time.",
    "brief": "how a total comes about",
@@ -3041,7 +3041,7 @@
   {
    "id": "bar-spread",
    "name": "What is usual",
-   "group": "charts",
+   "group": "bars",
    "place": 1,
    "job": "Which size is usual: orders by amount, answers by waiting time, in about five to twelve groups.",
    "brief": "which size is usual",
@@ -3118,9 +3118,88 @@
    ]
   },
   {
+   "id": "bar-average",
+   "name": "Days and their average",
+   "group": "bars",
+   "place": 2,
+   "job": "How each day was against the average of the days before it, and where that average goes. For one or two weeks, up to a month.",
+   "brief": "days and their average",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "A bar for each day, and the average as one soft line across. An arrow says above or under.",
+     "good": "An everyday bar chart with the average as a line across, and an arrow on each day for above or under.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "BarAverageSoft",
+     "files": [
+      "soft.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "One line for each day. The average runs down the sheet, and one day comes forward.",
+     "good": "An everyday bar chart in lines, with every amount written and the average running down through the days.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "BarAverageSheet",
+     "files": [
+      "sheet.tsx",
+      "drawing.ts",
+      "everyday.tsx",
+      "data.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "The usual in one tone, what lies above it in the other. A hollow piece is what was missing.",
+     "good": "An everyday bar chart with the usual in one tone and what lies above it in the other.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "BarAverageTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
    "id": "line-chart",
    "name": "Line chart",
-   "group": "charts",
+   "group": "lines",
    "place": 2,
    "job": "One figure over time, on its own or against an earlier time.",
    "designs": [
@@ -3217,7 +3296,7 @@
   {
    "id": "line-several",
    "name": "Several lines",
-   "group": "charts",
+   "group": "lines",
    "place": 2,
    "job": "Two to about seven things over the same time, such as channels or places, to see which one grows.",
    "brief": "two to seven at once",
@@ -3296,7 +3375,7 @@
   {
    "id": "line-year",
    "name": "A whole year",
-   "group": "charts",
+   "group": "lines",
    "place": 2,
    "job": "The twelve months of a year against the year before, with the sum of each quarter.",
    "brief": "this year and the last",
@@ -3375,7 +3454,7 @@
   {
    "id": "line-next",
    "name": "What comes next",
-   "group": "charts",
+   "group": "lines",
    "place": 2,
    "job": "What has happened and what is expected next, with the most and the least it may be.",
    "brief": "what is expected",
@@ -3448,7 +3527,7 @@
   {
    "id": "area-one",
    "name": "One area",
-   "group": "charts",
+   "group": "lines",
    "place": 2,
    "job": "How one amount grew over a day or a month.",
    "brief": "one amount growing",
@@ -3521,7 +3600,7 @@
   {
    "id": "area-layers",
    "name": "Areas on each other",
-   "group": "charts",
+   "group": "lines",
    "place": 2,
    "job": "A whole over time and the two to seven parts it is made of, in amounts.",
    "brief": "a whole and its parts over time",
@@ -3594,7 +3673,7 @@
   {
    "id": "area-share",
    "name": "Shares",
-   "group": "charts",
+   "group": "lines",
    "place": 2,
    "job": "How the shares of a whole shift over time. The whole is always 100 per cent.",
    "brief": "shares that shift",
@@ -3673,7 +3752,7 @@
   {
    "id": "area-goal",
    "name": "A line to reach",
-   "group": "charts",
+   "group": "lines",
    "place": 2,
    "job": "How long and how far a figure was over or under a line, over weeks or months.",
    "brief": "over or under a line",
@@ -3752,7 +3831,7 @@
   {
    "id": "pie",
    "name": "Pie chart",
-   "group": "charts",
+   "group": "more",
    "place": 1,
    "job": "How a whole is shared out among two to five parts, never over time.",
    "designs": [
@@ -3821,6 +3900,712 @@
       "shared.tsx",
       "data.ts",
       "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gauge",
+   "name": "In the good range",
+   "group": "more",
+   "place": 1,
+   "job": "Whether one number is good, fair or bad right now, how far it is to the next border, and how it compares with the usual one. Two to four ranges.",
+   "brief": "good, fair or bad",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "The scale is a thick arc. A round white button lies where the value is.",
+     "good": "An everyday gauge with a thick arc and a round button where the value is.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "GaugeSoft",
+     "files": [
+      "soft.tsx",
+      "everyday.tsx",
+      "shared.ts",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "The scale runs from edge to edge, and the value comes forward over it.",
+     "good": "An everyday gauge with a scale from edge to edge and the value coming forward over it.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "GaugeSheet",
+     "files": [
+      "sheet.tsx",
+      "everyday.tsx",
+      "shared.ts",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "The scale stands up. Every range is as tall as it is long, beside its name.",
+     "good": "An everyday gauge that stands up, with every range as tall as it is long, beside its name.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "GaugeTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "everyday.tsx",
+      "shared.ts",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "funnel",
+   "name": "Where people drop out",
+   "group": "more",
+   "place": 2,
+   "job": "How many people come from one step to the next, and where most of them leave. For three to eight steps in a fixed order.",
+   "brief": "where people leave",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "Every step is a block with its bar. Between two blocks stands how many leave.",
+     "good": "An everyday list of steps as numbered blocks, with how many leave between two of them.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "FunnelSoft",
+     "files": [
+      "soft.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "shared.tsx",
+      "drawing.ts",
+      "shared.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "One sheet, one bar a step. How many leave stands on the line in between.",
+     "good": "An everyday bar chart with one bar a step and one step coming forward.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "FunnelSheet",
+     "files": [
+      "sheet.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "shared.tsx",
+      "drawing.ts",
+      "shared.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "The name joins its bar. One tone goes on to the next step, the other one leaves.",
+     "good": "An everyday bar chart where one part of each bar goes on to the next step and the other one leaves.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "FunnelTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "shared.tsx",
+      "drawing.ts",
+      "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "name": "What hangs on what",
+   "group": "more",
+   "place": "full",
+   "job": "What hangs on what: what comes into one place, what needs it, how much goes through each, and which one stands still. One middle, no larger net.",
+   "brief": "what hangs on what",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "Soft boxes and wide bands. The one that stands still is coral and says so.",
+     "good": "An everyday picture of what hangs on what: soft boxes joined by bands as wide as their numbers.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "NetworkSoft",
+     "files": [
+      "soft.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "measure.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "Three sheets side by side. The part you press comes forward in light blue.",
+     "good": "An everyday flow in two sheets of lines, joined to the middle by bands as wide as their numbers.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "NetworkSheet",
+     "files": [
+      "sheet.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "measure.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "Every name in its own block, joined to its number.",
+     "good": "An everyday flow where every name stands in its own block of colour, joined to its number.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "NetworkTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "measure.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "busy-hours",
+   "name": "Busy hours",
+   "group": "more",
+   "place": 2,
+   "job": "On which day of the week and at which hour most is going on. For orders, visits or messages by the hour, one week at a time.",
+   "brief": "the busiest hours",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "Every day is a soft block of 24 hours. The hour and its day stand on top.",
+     "good": "An everyday week by the hour with a soft block for each day, and the hour and its whole day on top.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "BusyHoursSoft",
+     "files": [
+      "soft.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "The hour you are on comes forward as a light blue flag, with its orders.",
+     "good": "An everyday week by the hour on one sheet, where the chosen hour comes forward through all seven days.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "BusyHoursSheet",
+     "files": [
+      "sheet.tsx",
+      "drawing.ts",
+      "everyday.tsx",
+      "data.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "The name of each day in a block of colour, joined to its 24 hours.",
+     "good": "An everyday week by the hour where each day is one band of colour, joined to its name.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "BusyHoursTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "year-days",
+   "name": "Every day of the year",
+   "group": "more",
+   "place": 2,
+   "job": "Every day of a year at once, up to 366: which days and months were the strong ones.",
+   "brief": "every day of a year",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "Every month is a soft block of small squares. Press a day to keep it.",
+     "good": "An everyday calendar of the year with a small square for every day and the sum of every month.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "YearDaysSoft",
+     "files": [
+      "soft.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "The month of the day you choose comes forward out of the sheet.",
+     "good": "An everyday calendar of the year on one sheet, where the month you choose comes forward.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "YearDaysSheet",
+     "files": [
+      "sheet.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "The name of every month is a block of colour, joined to its days.",
+     "good": "An everyday calendar of the year where every month has a block of colour with its name and sum.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "YearDaysTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rank-race",
+   "name": "Who passed whom",
+   "group": "more",
+   "place": 2,
+   "job": "Who passed whom over time: the places of products, places or people by amount, month by month. Three to about twelve of them, and up to about twelve times.",
+   "brief": "who passed whom",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "Soft lines from place to place. Each one ends at the name of its product.",
+     "good": "An everyday ranking over time, where soft lines run from place to place and end at their names.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "RankRaceSoft",
+     "files": [
+      "soft.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "Every place is a line of the sheet. The product you press comes forward.",
+     "good": "An everyday ranking over time in thin lines, where every place is a row and the chosen product comes forward.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "RankRaceSheet",
+     "files": [
+      "sheet.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "The line you choose runs into the block with its name.",
+     "good": "An everyday ranking over time, where the chosen line runs into the block with its name.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "RankRaceTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-plan",
+   "name": "Time plan",
+   "group": "more",
+   "place": 4,
+   "large": true,
+   "job": "Will we be ready in time, and who waits for whom: the tasks of one plan on their days, about three to nine. Never for meetings of a week, that is calendar.",
+   "brief": "tasks on their days",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "A row for every task, with its bar on the days and a line for today.",
+     "good": "An everyday plan with a pale block for each task, its bar on the days and one line for today.",
+     "least": 340,
+     "room": 340,
+     "phone": false,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "TimePlanSoft",
+     "files": [
+      "soft.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "icons.tsx",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "One sheet with the weeks ruled in. The task you choose comes forward.",
+     "good": "An everyday plan on one sheet with the weeks ruled in, where the task you choose comes forward.",
+     "least": 340,
+     "room": 340,
+     "phone": false,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "TimePlanSheet",
+     "files": [
+      "sheet.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "icons.tsx",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "Every task is a block in its colour, joined to the days it takes.",
+     "good": "An everyday plan where each task has the colour of its state: done, running or not started.",
+     "least": 340,
+     "room": 340,
+     "phone": false,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "TimePlanTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "icons.tsx",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uptime",
+   "name": "Days without a fault",
+   "group": "more",
+   "place": 2,
+   "job": "How long services, machines or rooms ran without a fault, and when each one stopped. For two to about eight of them over 30 to 90 days.",
+   "brief": "days without a fault",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "A round sign says how a service runs today. A day with a fault stands taller.",
+     "good": "An everyday status list: a round sign says whether a service runs today, and a line for each day shows the faults.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "UptimeSoft",
+     "files": [
+      "soft.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "All services on one sheet. The one with the longest fault comes forward.",
+     "good": "An everyday status list on one sheet, with the service that had the longest fault in front.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "UptimeSheet",
+     "files": [
+      "sheet.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "The name and its share in one tone, its days in the other.",
+     "good": "An everyday status list in two tones, name and share in one and the days in the other.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "UptimeTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "everyday.tsx",
+      "data.ts",
+      "drawing.ts",
+      "shared.tsx",
+      "shared.css",
+      "everyday.css",
+      "two-tone.css"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "row-charts",
+   "name": "Small charts for a table",
+   "group": "more",
+   "place": "full",
+   "job": "Up to twelve products or places side by side, each with its weeks, stock, share, days and change.",
+   "brief": "small charts in rows",
+   "designs": [
+    {
+     "name": "everyday-soft",
+     "title": "Soft",
+     "idea": "Every row is a soft block. The one you press opens and its charts grow.",
+     "good": "An everyday table with five small charts in every row. The row you press opens and its charts grow.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "soft",
+     "component": "RowChartsSoft",
+     "files": [
+      "soft.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "hooks.ts",
+      "geometry.ts",
+      "letters.ts",
+      "small.tsx",
+      "small.css",
+      "everyday.css",
+      "soft.css"
+     ]
+    },
+    {
+     "name": "everyday-sheet",
+     "title": "Sheet",
+     "idea": "One sheet. The row you press comes forward in light blue, larger.",
+     "good": "The calmest of the three, one sheet with thin lines. The row you press comes forward in light blue.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "sheet",
+     "component": "RowChartsSheet",
+     "files": [
+      "sheet.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "hooks.ts",
+      "geometry.ts",
+      "letters.ts",
+      "small.tsx",
+      "small.css",
+      "everyday.css",
+      "sheet.css"
+     ]
+    },
+    {
+     "name": "everyday-tone",
+     "title": "Two-tone",
+     "idea": "The name in a block of colour, joined to its charts. The open one is deep.",
+     "good": "An everyday table where the names stand in blocks of colour, and the one that falls is easy to find.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": true,
+     "code": true,
+     "main": "two-tone",
+     "component": "RowChartsTwoTone",
+     "files": [
+      "two-tone.tsx",
+      "data.ts",
+      "everyday.tsx",
+      "hooks.ts",
+      "geometry.ts",
+      "letters.ts",
+      "small.tsx",
+      "small.css",
       "everyday.css",
       "two-tone.css"
      ]

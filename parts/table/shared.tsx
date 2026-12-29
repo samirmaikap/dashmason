@@ -97,7 +97,8 @@ function printer(locale: string, currency: string): Print {
   return (value, type) => {
     if (value === null) return '–';
     if (typeof value === 'number') return (type === 'money' ? money : number).format(value);
-    return type === 'date' ? day.format(toDay(value)) : value;
+    // British English writes "Sept", all other months have three letters
+    return type === 'date' ? day.format(toDay(value)).replace(/\bSept\b(?!\.)/, 'Sep') : value;
   };
 }
 

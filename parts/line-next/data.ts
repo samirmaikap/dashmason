@@ -140,7 +140,8 @@ const formats: Record<Unit, [short: Intl.DateTimeFormatOptions, full: Intl.DateT
 function writeTimes(times: number[], unit: Unit, locale: string): { name: string; full: string }[] {
   const writer = (options: Intl.DateTimeFormatOptions) => {
     const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return times.map((time) => format.format(time));
+    // British English writes "Sept", all other months have three letters
+    return times.map((time) => format.format(time).replace(/\bSept\b(?!\.)/, 'Sep'));
   };
   const [shortest, long] = formats[unit];
   const names = writer(shortest);

@@ -141,7 +141,8 @@ function createCalendar(times: number[], isMonth: boolean, locale: string) {
   };
   const writer = (options: Intl.DateTimeFormatOptions) => {
     const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return (time: number) => format.format(time);
+    // British English writes "Sept", all other months have three letters
+    return (time: number) => format.format(time).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const full = writer(formats[unit].full);
   return {

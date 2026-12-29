@@ -8,6 +8,9 @@
 :root .form-everyday {
   --wrong: var(--ui-bad-soft, light-dark(color-mix(in oklab, var(--ui-c4) 14%, var(--ui-card)), oklch(from var(--ui-c4) calc(l * 0.37) calc(c * 0.275) calc(h - 26.5))));
 }
+:root .gauge-everyday {
+  --wrong: var(--ui-bad-soft, light-dark(color-mix(in oklab, var(--ui-c4) 14%, var(--ui-card)), oklch(from var(--ui-c4) calc(l * 0.37) calc(c * 0.275) calc(h - 26.5))));
+}
 :root .list-everyday {
   --bad: var(--ui-bad-soft, light-dark(color-mix(in oklab, var(--ui-c4) 14%, var(--ui-card)), oklch(from var(--ui-c4) calc(l * 0.37) calc(c * 0.275) calc(h - 26.5))));
 }

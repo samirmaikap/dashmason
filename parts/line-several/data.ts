@@ -150,7 +150,8 @@ function writeMoments(times: number[], locale: string, labels: LineSeveralLabels
   const unit = unitOf(times);
   const writer = (options: Intl.DateTimeFormatOptions) => {
     const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return (time: number) => format.format(time);
+    // British English writes "Sept", all other months have three letters
+    return (time: number) => format.format(time).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const years = new Set(times.map(yearOf)).size > 1 && { year: 'numeric' as const };
   const manyDays = new Set(times.map(startOf.day)).size > 1;

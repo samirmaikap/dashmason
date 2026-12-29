@@ -219,7 +219,8 @@ export function createClock(rows: Row[], locale: string) {
 
   const writer = (options: Intl.DateTimeFormatOptions) => {
     const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return (time: number) => format.format(time);
+    // British English writes "Sept", all other months have three letters
+    return (time: number) => format.format(time).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const cycle = new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions().hourCycle;
   const wholeHours = rows.every((row) => row.time % HOUR === 0);

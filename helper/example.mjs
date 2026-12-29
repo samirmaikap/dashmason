@@ -25,6 +25,8 @@ const CHANNELS = [
   [1344.55, 1278.94, 1431.25, 1390.42, 1611.83, 1907.96, 1842.05], [560.23, 852.62, 954.16, 632.02, 967.1, 1040.7, 1105.23],
 ];
 const MONEY = [11204.6, 14210.4, 15902.75, 12640.2, 16118.3, 17345.1, 18420.5], ORDERS = [92, 112, 124, 99, 126, 131, 142];
+// The thirteen days before those. In "Days and their average" they only count for the averages
+const EARLIER = [15400.51, 16132.79, 17110.38, 16085.85, 13476.37, 13194.85, 13152.35, 14416.65, 16852.72, 16378.86, 15390.27, 14009.58, 11903.01];
 const DAYS = [13, 14, 15, 16, 17, 18, 19].map((day) => `2026-12-${day}`);
 const TODAY = [0, 410, 640, 1250, 3060, 6720, 12480, 18420.5], YESTERDAY = [0, 320, 510, 980, 2140, 4380, 7260, 10150, 12480, 14630, 16210, 17020, 17345.1];
 // The week before, in the same order
@@ -42,6 +44,20 @@ const YEAR_CHANNELS = [
 const PROFIT = [-8400, -12100, 3900, 9800, 14200, 6100, -4700, -9300, 11800, 21400, 38900, 73100];
 // How the shares of the channels went, from the first month to the last
 const SHARES = [[0.4, 0.45], [0.28, 0.23], [0.15, 0.17], [0.1, 0.11], [0.07, 0.04]], SHARED = [212400, 224300, 241800, 236900, 252700, 261300, 248600, 257900, 272400, 298500, 356800, 301240];
+// Seven products from July to December: the word of the trade, the shop's own name, and the six amounts
+const RACE = [['x1', 'Linen bed set', 21800, 24300, 27900, 30200, 36800, 42860], ['p5', '', 26400, 25100, 29800, 33600, 39400, 38112], ['p2', '', 18200, 19900, 22400, 28100, 31700, 33390], ['x2', 'Wool throw', 6900, 8200, 15600, 24800, 34200, 27940], ['x4', 'Glass carafe', 24100, 23600, 20300, 17800, 18900, 19620], ['p1', '', 14300, 15100, 14900, 13200, 16100, 14824], ['x3', 'Cotton bath towel', 19700, 17400, 13100, 11200, 10400, 9760]];
+// How many came in by day and hour, over four weeks
+const WEEK = [
+  [4, 2, 2, 1, 2, 3, 7, 14, 22, 27, 31, 33, 36, 32, 27, 24, 22, 23, 27, 27, 21, 14, 8, 4],
+  [5, 3, 2, 1, 2, 4, 9, 16, 25, 31, 35, 38, 41, 37, 31, 28, 26, 27, 30, 31, 24, 16, 10, 4],
+  [4, 2, 2, 1, 2, 3, 7, 13, 20, 26, 29, 31, 33, 30, 26, 23, 21, 22, 25, 26, 19, 13, 8, 3],
+  [4, 2, 2, 2, 2, 3, 7, 13, 20, 27, 31, 35, 38, 35, 32, 28, 25, 25, 28, 29, 24, 18, 12, 6],
+  [3, 2, 3, 2, 2, 3, 7, 12, 20, 27, 32, 36, 39, 37, 34, 30, 27, 27, 29, 30, 26, 21, 14, 8],
+  [2, 1, 4, 3, 2, 3, 5, 10, 17, 25, 32, 38, 41, 42, 41, 37, 32, 30, 30, 31, 31, 28, 20, 13],
+  [0, 0, 3, 2, 1, 1, 2, 4, 8, 13, 19, 24, 26, 28, 30, 27, 23, 20, 19, 20, 22, 22, 17, 11],
+];
+// How many came in on every day of the year, 1 January to 19 December
+const EVERY_DAY = `74 79 81 59 72 82 65 75 77 76 53 62 70 56 67 71 73 54 66 76 62 74 77 76 54 63 70 54 63 65 66 49 60 71 58 71 76 78 57 68 77 61 71 72 71 51 60 69 56 69 74 77 57 70 82 66 79 82 82 59 69 78 61 72 76 77 57 70 82 67 82 87 88 63 75 84 65 76 77 76 54 65 75 61 74 79 81 59 72 82 70 82 84 83 58 67 76 60 71 75 77 57 70 82 67 81 85 86 61 72 81 63 74 76 76 55 67 79 65 80 88 91 67 81 92 73 86 88 87 62 73 83 67 80 86 89 66 81 94 76 91 95 95 67 78 87 68 80 82 83 60 73 85 70 85 90 91 66 78 88 69 80 81 80 56 66 76 61 74 80 83 61 75 87 70 83 85 84 59 70 78 57 68 71 73 54 67 79 65 79 84 86 62 73 83 65 76 78 77 56 67 78 64 78 84 86 63 77 88 70 83 85 81 57 66 75 59 70 74 76 56 69 80 65 78 82 81 58 67 75 58 68 69 69 50 60 70 58 70 76 78 57 68 91 72 84 86 84 60 70 80 65 78 84 88 65 80 94 76 92 96 96 68 80 89 70 83 87 88 64 79 93 76 97 103 105 76 91 102 80 93 95 94 66 79 91 73 89 95 98 72 87 101 80 95 97 95 67 78 87 68 80 84 86 76 93 109 89 109 115 116 83 98 110 85 99 102 101 73 88 103 84 104 112 116 86 104 120 95 113 236 114 81 197 129 103 124 132 137 101 125 146 119 143 150 151 92 112 124 99 126 131 142`.split(' ').map((y, i) => ({ x: new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), y: Number(y) }));
 const hour = (day, at) => (at < 24 ? `2026-12-${day}T${String(at).padStart(2, '0')}:00` : `2026-12-${day + 1}T00:00`);
 const change = (list) => +(((list.at(-1) - list.at(-2)) / list.at(-2)) * 100).toFixed(1);
 
@@ -181,7 +197,7 @@ export function propsOf(part, { daily, name }, { packs, industry, rows = 7, whos
         label: 'Today',
         labels: { up: 'Up {change} on yesterday', down: 'Down {change} on yesterday', better: 'Better than yesterday', same: 'Same as yesterday', worse: 'Worse than yesterday' },
         items: [
-          { label: w`${'Gain'}`, value: MONEY[6], format: 'money', change: change(MONEY), ...own('money') }, { label: w`${'Many'}`, value: 142, change: change(ORDERS), ...own('bag') }, { label: w`Average ${'one'}`, value: average[6], format: 'money', change: change(average), ...own('card') },
+          { label: w`${'Gain'}`, value: MONEY[6], format: 'money', change: change(MONEY), ...own('money') }, { label: w`${'Many'}`, value: 142, change: change(ORDERS), ...own('bag') }, { label: w`Average ${'one'}`, value: average[6], format: 'money', change: change(average), ...(W.gain !== W.money && { goodWhen: 'down' }), ...own('card') },
           { label: 'Visitors', value: 6840, trend: 'better', ...own('people') }, { label: shop ? 'Buy after a visit' : 'Visitors who act', value: 2.1, format: 'percent', trend: 'better', changeText: shop ? '142 of 6,840 bought' : '142 of 6,840 visitors', ...own('chart') },
           { label: W.todo, value: 23, trend: 'same', ...own('box') }, { label: W.low, value: 4, trend: 'worse', ...own('bell') }, { label: w`${'returns'}`, value: 2.1, format: 'percent', trend: 'better', ...own('back') }, { label: w`New ${'low:whos'}`, value: 38, trend: 'better', ...own('person') }, { label: 'Open questions', value: 7, trend: 'same', ...own('mail') },
         ],
@@ -228,6 +244,12 @@ export function propsOf(part, { daily, name }, { packs, industry, rows = 7, whos
       };
     },
     'bar-spread': () => ({ title: w`${'Many'} by size, today`, format: 'money', series: { name: W.many, points: [[25, 6], [50, 17], [75, 28], [100, 31], [150, 26], [200, 17], [300, 12], [null, 5]].map(([x, y]) => ({ x, y })) } }),
+    'bar-average': () => ({
+      title: w`${'Money'} per day`,
+      format: 'money',
+      now: DAYS[6],
+      series: { name: W.money, points: [...EARLIER, ...LAST, ...MONEY].map((y, index) => ({ x: new Date(Date.UTC(2026, 10, 23 + index)).toISOString().slice(0, 10), y })) },
+    }),
     'line-several': () => ({
       title: w`${'Money'} by ${'channel'}`,
       format: 'money',
@@ -273,6 +295,90 @@ export function propsOf(part, { daily, name }, { packs, industry, rows = 7, whos
       series: SHARES.map(([first, last], index) => ({ name: W[`ch${index + 1}`], points: SHARED.map((all, at) => ({ x: month(at), y: Math.round(all * (first + ((last - first) * at) / 11)) })) })),
     }),
     'area-goal': () => ({ title: w`${'Gain'} per day`, format: 'money', goal: 15000, weekStart: 1, series: { name: w`${'Gain'}`, points: NINETY } }),
+    gauge: () => ({
+      title: shop ? 'Time to pack an order' : w`Time to ${'pace'}`,
+      value: 34,
+      usual: 42,
+      unit: 'min',
+      ranges: [{ label: 'Good', to: 40, tone: 'good' }, { label: 'Slow', to: 60, tone: 'fair' }, { label: 'Too slow', to: 90, tone: 'bad' }],
+      labels: { better: '{difference} faster than usual', worse: '{difference} slower than usual' },
+    }),
+    funnel: () => ({
+      title: w`From ${'fin'} to ${'one'}, today`,
+      unit: W.fins,
+      items: [6840, 3215, 742, 318, 142].map((value, step) => ({ label: W[`f${step + 1}`], value })),
+      labels: { end: `{share} ${w`of all ${'fins'} end in ${'a:one'}`}` },
+    }),
+    network: () => {
+      const part = (id, label, sign, word, more) => {
+        const own = use('network/icons', 'icons', `.${sign}`, 'networkIcons');
+        return { id, label, ...more, ...(daily && { icon: word ? icon(word, own) : own }) };
+      };
+      return {
+        title: shop ? 'Where orders run, today' : w`Where ${'many'} go, today`,
+        parts: [
+          ...[['bag', 'one'], ['people'], [shop ? 'stall' : 'globe'], ['star', 'ch4'], ['tag', 'ch5']].map(([sign, word], i) => part(`ch${i + 1}`, W[`ch${i + 1}`], sign, word)),
+          part('all', w`${'Many'}`, 'list', undefined, { called: w`the ${'one'} list` }),
+          part('pay', W.books, 'card', 'books', { called: W.booker }),
+          part('stock', W.stocks, 'box', 'inv', { called: w`the ${'low:count'}` }),
+          part('papers', w`${'Papers'}`, 'printer', 'paper', { called: W.maker, stoppedFor: 12 }),
+          part('last', W.last, 'truck', 'last', { called: w`${'low:last'}` }),
+        ],
+        links: [
+          ...[64, 31, 23, 17, 7].map((value, i) => ({ from: `ch${i + 1}`, to: 'all', value })),
+          { from: 'all', to: 'pay', value: 142 },
+          { from: 'all', to: 'stock', value: 142 },
+          { from: 'all', to: 'papers', value: 119 },
+          { from: 'papers', to: 'last', value: 119 },
+        ],
+      };
+    },
+    'busy-hours': () => ({
+      title: w`${'Many'} by day and hour`,
+      period: 'last 4 weeks',
+      unit: { one: W.one, many: W.many },
+      locale: 'en-US-u-hc-h23',
+      series: { name: w`${'Many'}`, points: WEEK.flatMap((row, day) => row.map((y, at) => ({ x: `${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][day]} ${at}:00`, y }))) },
+    }),
+    // In a shop the day with the most orders is the best one. With incidents or claims it is only the busiest
+    'year-days': () => ({ title: w`${'Many'} per day in 2026`, now: DAYS[6], series: { name: W.many, one: W.one, points: EVERY_DAY }, ...(!shop && { labels: { best: 'the busiest day', among: 'one of the busiest days', top: 'Busiest day' } }) }),
+    'rank-race': () => ({
+      title: shop ? 'Best sellers, July to December' : w`Top ${'low:things'}, July to December`,
+      format: 'money',
+      labels: { names: w`${'Thing'}`, times: 'Month', empty: shop ? 'Nothing sold yet' : 'Nothing yet', hint: shop ? 'The first sales bring the first places.' : w`The first ${'low:many'} bring the first places.` },
+      series: RACE.map(([key, own, ...amounts]) => ({ name: (shop && own) || W[key], points: amounts.map((y, at) => ({ x: `2026-${String(7 + at).padStart(2, '0')}`, y })) })),
+    }),
+    'time-plan': () => ({
+      title: shop ? 'Spring collection' : 'Spring launch',
+      today: DAYS[6],
+      tasks: [
+        ['choose', w`Choose ${'things'}`, 'Mira Okafor', '2026-11-30', '2026-12-08', 100],
+        ['order', shop ? 'Order goods' : 'Agree on prices', 'Samuel Osei', '2026-12-09', '2027-01-01', 45, 'choose'],
+        ['photos', shop ? 'Take photos' : w`Collect ${'photos'}`, 'Lena Fischer', '2026-12-11', '2026-12-20', 80, 'choose'],
+        ['texts', 'Write texts', 'Mira Okafor', '2026-12-14', '2026-12-24', 50, 'choose'],
+        ['pages', 'Build the pages', 'Dev P.', '2026-12-25', '2027-01-03', 0, 'photos', 'texts'],
+        ['open', shop ? 'Open the shop' : w`Open to ${'whos'}`, 'Mira Okafor', '2027-01-04', '2027-01-07', 0, 'order', 'pages'],
+      ].map(([id, name, who, start, end, done, ...after]) => ({ id, name, who, start, end, ...(done && { done }), ...(after.length && { after }) })),
+    }),
+    uptime: () => ({
+      title: 'Days without a fault',
+      now: DAYS[6],
+      days: 90,
+      services: [
+        { name: 'Website', faults: [{ start: '2026-10-03T09:12', minutes: 18 }, { start: '2026-11-08T20:40', minutes: 47 }] },
+        { name: 'Payments', faults: [{ start: '2026-12-01T11:05', minutes: 22 }] },
+        { name: w`${'Papers'}`, faults: [{ start: '2026-10-21T22:25', minutes: 335 }, { start: '2026-11-23T08:00', minutes: 35 }, { start: '2026-12-19T07:30', minutes: 12 }] },
+        { name: W.system, faults: [{ start: '2026-09-26T03:00', minutes: 60 }] },
+      ],
+    }),
+    'row-charts': () => ({
+      title: shop ? 'Best sellers' : w`Top ${'low:things'}`,
+      items: [
+        ['x1', [21, 24, 22, 27, 29, 28, 34, 33, 38, 42, 45, 47], [58, 120], 23, [2, 3, 6], 'Linen bed set'], ['p5', [260, 248, 281, 290, 312, 305, 341, 372, 398, 410, 389, 391], [64, 600], 20, [2, 3, 5]], ['p2', [31, 34, 33, 38, 41, 39, 44, 48, 47, 52, 55, 56], [83, 160], 18, [2, 4, 7]],
+        ['x2', [18, 26, 39, 47, 58, 66, 79, 88, 92, 84, 76, 69], [22, 200], 15, [3, 4, 9], 'Wool throw'], ['x4', [96, 92, 88, 85, 79, 81, 77, 80, 84, 82, 86, 85], [140, 220], 11, [2, 3, 6], 'Glass carafe'], ['p1', [49, 52, 47, 50, 53, 55, 51, 54, 58, 55, 52, 53], [91, 150], 8, [2, 3, 5]], ['x3', [148, 141, 133, 126, 118, 111, 106, 98, 92, 89, 84, 81], [310, 400], 5, [1, 2, 4], 'Cotton bath towel'],
+      ].map(([key, weeks, [left, full], share, [fastest, usual, slowest], own]) => ({ label: (shop && own) || W[key], weeks, stock: { left, full }, share, days: { fastest, usual, slowest } })),
+      labels: { item: w`${'Thing'}`, stock: shop ? 'Stock' : W.instock, share: shop ? 'Share of sales' : w`Share of ${'low:money'}`, days: shop ? 'Days to deliver' : 'Days it takes' },
+    }),
     table: () => ({
       title: w`${'Many'}`,
       rowKey: 'no',

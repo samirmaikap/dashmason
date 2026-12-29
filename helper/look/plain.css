@@ -45,9 +45,12 @@
 :root .choice-everyday,
 :root .date-everyday,
 :root .form-everyday,
+:root .gauge-everyday,
 :root .line-next-daily,
 :root .map-everyday,
 :root .progress-everyday,
+:root .rank-race-everyday,
+:root .row-charts-everyday,
 :root .side-menu-everyday,
 :root .slider-everyday,
 :root .stat-goal-everyday,
@@ -61,8 +64,14 @@
 :root .tabs-two-tone {
   --pale: light-dark(var(--ui-c3), #33407d);
 }
-:root .area-one-daily {
+:root .area-one-daily,
+:root .busy-hours-everyday,
+:root .funnel-everyday,
+:root .uptime-everyday {
   --rest: light-dark(var(--ui-c3), #33407d);
+}
+:root .bar-average-everyday {
+  --calm: light-dark(var(--ui-c3), #33407d);
 }
 :root .empty-everyday {
   --soft: light-dark(var(--ui-c3), #33407d);
@@ -73,9 +82,11 @@
 :root .page-numbers-everyday,
 :root .popup-two-tone,
 :root .tags-everyday,
+:root .time-plan-two-tone .time-plan-card,
 :root .tree-everyday,
 :root .upload-everyday,
-:root .viewer-everyday {
+:root .viewer-everyday,
+:root .year-days-two-tone {
   --ice: light-dark(var(--ui-c3), #33407d);
 }
 :root .line-two-tone {
@@ -83,6 +94,9 @@
 }
 :root .loading-everyday {
   --blue: light-dark(var(--ui-c3), #33407d);
+}
+:root .network-two-tone {
+  --block: light-dark(var(--ui-c3), #33407d);
 }
 :root .bar-drums .is-5 {
   --part: light-dark(var(--ui-c5), #56649f);

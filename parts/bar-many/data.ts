@@ -126,7 +126,8 @@ export function readDays(props: BarManyProps) {
 
   const writer = (options: Intl.DateTimeFormatOptions) => {
     const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return (i: number) => format.format((start + i) * DAY);
+    // British English writes "Sept", all other months have three letters
+    return (i: number) => format.format((start + i) * DAY).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const [weekday, number, date, month, when, spoken] = [
     writer({ weekday: 'short' }),

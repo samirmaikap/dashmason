@@ -146,7 +146,8 @@ export function useSearch<Row>({ columns, rows, rowKey, loading = false, error, 
       if (cell === null || cell === undefined || cell === '') return '–';
       if (typeof cell === 'number') return (type === 'money' ? money : number).format(cell);
       const date = type === 'date' ? new Date(`${String(cell).slice(0, 10)}T00:00:00Z`) : null;
-      return date && !Number.isNaN(date.getTime()) ? day.format(date) : String(cell);
+      // British English writes "Sept", all other months have three letters
+      return date && !Number.isNaN(date.getTime()) ? day.format(date).replace(/\bSept\b(?!\.)/, 'Sep') : String(cell);
     };
   }, [locale, currency]);
   const count = (amount: number) => new Intl.NumberFormat(locale).format(amount);

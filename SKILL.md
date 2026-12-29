@@ -32,11 +32,11 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 
 ## Extending a dashboard
 
-- **Read `dashboard.json` first.** It says which design each part has, the colours, the industry and the pages.
-- **A page more:** `helper page "Suppliers" "table, bar-chart"`. Parts without a design take the ones of this dashboard. It adds the page, its data and the line in the menu. A page that is there gets the parts added. `--data` brings the data of the project.
+- **Read `dashboard.json` first.** It holds the designs, the colours and the pages.
+- **A page more:** `helper page "Suppliers" "table, bar-chart"`. Parts without a design take those of this dashboard. A page that is there gets the parts added. `--data` brings your data.
 - **Another look:** `helper change table/soft chart=bar-chart/soft`, `helper change --colours berry --theme dark --amount quiet`. Calm to bold: `white`, `quiet`, `soft`, `full`. Ready pairs: red `ake` `china`, orange `blaze` `tangerine`, pink `berry`, yellow `cheddar`, green `summer`, teal `youth`, blue `phthalo` `magnolia` `papaya`, plum `frills` `twilight`, purple `cabbage`. Orange or yellow alone turns brown, so take a pair.
 - **What the project has changed stays.** Where the helper leaves a file alone, it prints the lines that belong in it: put them in. `--force` throws the changes of the project away, so ask first.
-- **Stay in the set.** No second table design, no other library. If no part fits, draw one: `own/claims` keeps a place for it. Take its colours from `parts/theme.css`, and corners, spaces and headings from the card beside it.
+- **Stay in the set.** No second table design, no other library. If no part fits, draw one: `own/claims` keeps a place for it, see "A part of your own".
 
 ## How the page is laid out
 
@@ -56,7 +56,7 @@ Two businesses get two pages, not one page in two colours. Take the row that fit
 - **No holes.** Parts beside each other end at about the same height. Under a short one goes another with `+`.
 - **Choose the set for the people, not because it comes first.** Soft: round blocks with much air, for places that look after guests or members. Sheet: one calm surface with lines, for many records and long hours at the screen. Two-tone: blocks of strong colour, for a glance across a workshop or a wall. Stay in one set for the whole page.
 - **Let one part stand out,** best the lead. Take a design with a look of its own: `helper list <part>` tells the idea of each. Free ones of that kind are Nest of 26 parts and Drums of `stat` and `bar-chart`. One to three such parts on a page.
-- `side-menu` only when there are more pages, and then build the second one too. A single page needs only `header`.
+- `side-menu` only when there are more pages, and then build the second one too.
 
 ### A part of your own
 
@@ -98,14 +98,14 @@ Leave out: a greeting, "Quick actions" that only repeat the menu, a card with ad
 - `alert`: A message after something happened: done, needs a look, failed.
 - `chat`: Talking with customers and in the team about one record.
 
-For one question each: `stat-one` today against yesterday, `stat-versus` this week against last, `stat-goal` on the way to a goal, `stat-live` this minute, `stat-made-of` one figure and its parts, `stat-well` whether everything runs, `stat-many` up to thirty figures, `bar-goal` days and a goal, `bar-versus` two weeks by day, `bar-many` up to ninety days, `bar-up-down` won and lost, `bar-ranking` who leads, `bar-build` how a total comes about, `bar-spread` which size is usual, `line-several` two to seven at once, `line-year` this year and the last, `line-next` what is expected, `area-one` one amount growing, `area-layers` a whole and its parts over time, `area-share` shares that shift, `area-goal` over or under a line.
+For one question each: `stat-one` today against yesterday, `stat-versus` this week against last, `stat-goal` on the way to a goal, `stat-live` this minute, `stat-made-of` one figure and its parts, `stat-well` whether everything runs, `stat-many` up to thirty figures, `bar-goal` days and a goal, `bar-versus` two weeks by day, `bar-many` up to ninety days, `bar-up-down` won and lost, `bar-ranking` who leads, `bar-build` how a total comes about, `bar-spread` which size is usual, `bar-average` days and their average, `line-several` two to seven at once, `line-year` this year and the last, `line-next` what is expected, `area-one` one amount growing, `area-layers` a whole and its parts over time, `area-share` shares that shift, `area-goal` over or under a line, `gauge` good, fair or bad, `funnel` where people leave, `network` what hangs on what, `busy-hours` the busiest hours, `year-days` every day of a year, `rank-race` who passed whom, `time-plan` tasks on their days, `uptime` days without a fault, `row-charts` small charts in rows.
 
 For forms, windows and pages of their own: `breadcrumbs`, `page-numbers`, `accordion`, `form-fields`, `dropdown`, `date`, `choice`, `switch`, `slider`, `tags`, `upload`, `access`, `tree`, `bill`, `viewer`, `popup`, `tooltip`, `empty`, `loading`. `helper list <part>` says what each is for.
 
 ## Colours
 
 - Set one colour, `--ui-brand`, and nothing else. The parts work out their other colours from it. Take the company's, or one that fits the business, not blue or purple out of habit. A brown that turns pink when it is pale needs more yellow.
-- Dark is `data-theme="dark"` on `<html>`. To follow the reader's system, set the attribute from `matchMedia('(prefers-color-scheme: dark)')` in `index.html`.
+- Dark is `data-theme="dark"` on `<html>`. To follow the reader's system, set it from `matchMedia` in `index.html`.
 - Do not restyle parts from outside. Take another design of the same part.
 - For something of your own on the page use the names in `parts/theme.css`: `--ui-page` behind everything, `--ui-card` for surfaces, `--ui-text` and `--ui-muted` for words, `--ui-c1` for what is chosen or done, `--ui-c4` only for what needs a look.
 - Colour never speaks alone, a word or sign says it too. Words need 4.5 to 1 against what is behind them.
@@ -115,7 +115,7 @@ For forms, windows and pages of their own: `breadcrumbs`, `page-numbers`, `accor
 - **Numbers that contradict each other.** Work out the figure at the top, the end of the chart and the sum of the table from one list.
 - **Data from nowhere.** Example data looks like this business: real kinds of names, prices, times and units from its country, no "John Doe", no round numbers everywhere. Say in a comment that it is made up.
 - **Dates that do not fit.** All parts speak about the same day, and nothing finished lies in the future.
-- **Dead ends.** Every link and button leads somewhere or is not there. Rows of a table can be picked unless you set `selectable: false`: leave that on only when something happens with the picked ones.
+- **Dead ends.** Every link and button leads somewhere or is not there. Set `selectable: false` on a table unless something happens with the picked rows.
 - **Decoration:** gradients, glowing edges, emoji as icons, capitals for small headings, cards inside cards, an animation when the page opens.
 - **Words for programmers.** People say "Not paid yet", not "Status: pending".
 - **One language.** Set `locale` and `currency` on every part that takes them, and `labels` when the page is not in English.

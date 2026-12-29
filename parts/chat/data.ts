@@ -208,7 +208,8 @@ export function wordsFor({ people, me, client, labels: given, locale = 'en-US', 
   /** Empty for today. */
   const day = (iso: string) => {
     const ago = today - Math.floor(read(iso) / DAY);
-    return ago <= 0 ? '' : ago === 1 ? labels.yesterday : date.format(read(iso));
+    // British English writes "Sept", all other months have three letters
+    return ago <= 0 ? '' : ago === 1 ? labels.yesterday : date.format(read(iso)).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const when = (iso: string) => [day(iso), time(iso)].filter(Boolean).join(' ');
 

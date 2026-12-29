@@ -8,7 +8,10 @@
 :root .bar-drums,
 :root .button-nest,
 :root .bar-goal-card,
-:root .bar-up-down-card {
+:root .bar-up-down-card,
+:root .funnel-card,
+:root .uptime-crest,
+:root .uptime-hub {
   --ui-c1: var(--ui-lead);
   --ui-on-c1: #fff;
 }
@@ -41,6 +44,7 @@
 :root .table-drawn {
   --pale: light-dark(var(--ui-c3), oklch(from var(--ui-card-2) calc(l + 0.07) c h));
 }
+[data-theme='dark'] .bar-sheet .is-lit,
 [data-theme='dark'] .versus-sheet .is-lit .is-now,
 [data-theme='dark'] .bar-goal-sheet .is-front,
 [data-theme='dark'] .bar-up-down-sheet .is-chosen,
@@ -49,12 +53,23 @@
   --deep: var(--ui-on-c2);
   --ui-on-c1: var(--ui-c2);
 }
+[data-theme='dark'] .progress-sheet .progress-job.is-main {
+  --ui-c1: var(--ui-on-c2);
+  --ui-on-c1: #fff;
+}
+[data-theme='dark'] .line-sheet .line-guide {
+  background: var(--ui-ice);
+}
+[data-theme='dark'] .line-sheet .line-times .is-chosen {
+  color: var(--ui-text);
+}
 [data-theme='dark'] .area-one-sheet .area-one-full {
   fill: var(--ui-on-c2);
 }
 [data-theme='dark'] .line-several-everyday .is-1,
 [data-theme='dark'] .area-layers-daily [data-tone='1'],
-[data-theme='dark'] .made-everyday .is-1 {
+[data-theme='dark'] .made-everyday .is-1,
+[data-theme='dark'] .pie-everyday .is-1 {
   --own: oklch(from var(--ui-lead) max(l, 0.545) c h);
   --on-own: #fff;
 }

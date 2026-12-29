@@ -91,7 +91,8 @@ function createTimes(times: number[], isClock: boolean, locale: string) {
   const step = steps.sort((a, b) => a - b)[Math.floor(steps.length / 2)] ?? (new Date(first).getUTCDate() === 1 ? 28 * DAY : DAY);
   const writer = (options: Intl.DateTimeFormatOptions) => {
     const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return (time: number) => format.format(time);
+    // British English writes "Sept", all other months have three letters
+    return (time: number) => format.format(time).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   if (isClock) {
     const { hourCycle } = new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions();

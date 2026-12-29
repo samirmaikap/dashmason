@@ -412,7 +412,7 @@ export async function add(designs, where) {
 const FILE = 'dashboard.json';
 const saved = (state) => `${JSON.stringify({
   about: 'What this dashboard is made of. The helper reads it before it adds a page or changes the look, so keep it beside dashboard.tsx.',
-  industry: state.industry, colours: state.colours || 'our blue', theme: state.theme, amount: state.amount,
+  ...(!(state.single && state.industry === PLAIN.industry) && { industry: state.industry }), colours: state.colours || 'our blue', theme: state.theme, amount: state.amount,
   designs: state.designs, pages: state.pages, ...(state.single && { single: state.single }), version,
 }, null, 2)}\n`;
 
@@ -674,12 +674,15 @@ export async function change(designs, options = {}) {
       if (wanted !== text) writeFileSync(path, wanted), report.written.push(file);
     }
   }
-  return tell({ ...report, changed: true, start: {} });
+  // A design that was named for one page stays there. Say so, or it looks as if the change was forgotten
+  const stay = designs.map((name) => findDesign(name.replace(/^chart=/i, ''))).flatMap(({ part, design }) => named(next.pages).filter(({ file }) => !file)
+    .flatMap((entry) => readParts(entry.parts).filter((one) => !one.own && one.part === part && one.design && one.design !== design).map((one) => ({ id: entry.id, title: entry.title, name: short(part, one.design) }))));
+  return tell({ ...report, changed: true, stay, start: {} });
 }
 
 /* ---- What was done and what comes next ---- */
 
-function tell({ folder, written: files, kept, entries, own, uses, types, state, first, page: added, more, changed, hand, start: begin = {}, idle = [], tight = [] }) {
+function tell({ folder, written: files, kept, entries, own, uses, types, state, first, page: added, more, changed, hand, start: begin = {}, idle = [], tight = [], stay = [] }) {
   const parts = files.filter((path) => path.startsWith('parts/') && !/^parts\/(look|theme|font)\.css$/.test(path)), rest = files.filter((path) => !parts.includes(path));
   const free = uses.filter(({ design }) => design.free).length;
   const lines = [files.length ? `Written into ${folder}:` : `Nothing to write. The dashboard in ${folder} is as you asked for already.`, ...rest.map((path) => `  ${path}`)];
@@ -687,6 +690,7 @@ function tell({ folder, written: files, kept, entries, own, uses, types, state, 
   const colours = state.colours ? (state.colours.startsWith('#') ? `the colour ${state.colours}` : `the colours "${pairs()[state.colours]}"`) : 'our blue';
   if (first) lines.push(`${entries.length} pages: ${entries.map(({ title }) => title).join(', ')}. ${uses.length} designs, ${free} of them free. In ${colours}, ${state.theme}, strength of colour: ${state.amount}.`);
   if (changed) lines.push(`Now in ${colours}, ${state.theme}, strength of colour: ${state.amount}.`);
+  for (const { id, title, name } of stay) lines.push(`The page "${title}" keeps ${name}, because that design was named for it. To change it there too, change pages/${id}.tsx.`);
   for (const { page, key, needs, gets } of tight) lines.push(`${key} on the page ${page} needs about ${needs} px and gets about ${gets} on a screen of 1440 px. Give it a row of its own with a comma, or take another design.`);
   for (const { path, lines: change, gone } of kept) {
     if (!change.length) lines.push(`Left as it is, because the project has its own version: ${path}`);

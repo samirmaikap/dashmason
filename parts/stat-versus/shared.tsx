@@ -159,7 +159,7 @@ function dateReader(locale: string, timeZone: string) {
     const hasZone = /T.*(Z|[+-]\d\d:?\d\d)$/i.test(text);
     const time = Date.parse(hasZone || !text.includes('T') ? text : `${text}Z`);
     if (Number.isNaN(time)) return '';
-    return new Intl.DateTimeFormat(locale, { ...format, timeZone: hasZone ? timeZone : 'UTC' }).format(time).replace(/^0(?=\d:)/, '');
+    return new Intl.DateTimeFormat(locale, { ...format, timeZone: hasZone ? timeZone : 'UTC' }).format(time).replace(/^0(?=\d:)/, '').replace(/\bSept\b(?!\.)/, 'Sep'); // British English writes "Sept", all other months have three letters
   };
 }
 

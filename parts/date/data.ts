@@ -148,7 +148,8 @@ export function createWords({ locale = 'en-US', weekStart = 0, min, max, closed 
   const plain = (text: string) => text.replaceAll(',', '').replaceAll('\u202f', ' ');
   const writer = (options: Intl.DateTimeFormatOptions) => {
     const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    return (day: number) => plain(format.format(day * length));
+    // British English writes "Sept", all other months have three letters
+    return (day: number) => plain(format.format(day * length)).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const short = writer({ day: 'numeric', month: 'short' });
   const withWeekday = writer({ weekday: 'short', day: 'numeric', month: 'short' });

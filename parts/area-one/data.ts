@@ -115,7 +115,8 @@ function createClock(entries: Entry[], locale: string) {
     const [usual, atEnd] = [options, cycle === 'h23' ? { ...options, hourCycle: 'h24' as const } : options].map(
       (one) => new Intl.DateTimeFormat(locale, { ...one, timeZone: 'UTC' }),
     );
-    return (time: number) => (!manyDays && time === last && time > first && time % DAY === 0 ? atEnd! : usual!).format(time);
+    // British English writes "Sept", all other months have three letters
+    return (time: number) => (!manyDays && time === last && time > first && time % DAY === 0 ? atEnd! : usual!).format(time).replace(/\bSept\b(?!\.)/, 'Sep');
   };
   const minute = { hour: 'numeric', minute: '2-digit' } as const;
   const clock = isWhole && (cycle === 'h12' || cycle === 'h11') ? ({ hour: 'numeric' } as const) : minute;
@@ -168,7 +169,8 @@ export function readSum(props: AreaOneProps) {
     const manyYears = unit !== 'year' && new Date(last.time).getUTCFullYear() > new Date(first.time).getUTCFullYear();
     const writer = (options: Intl.DateTimeFormatOptions) => {
       const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-      return (time: number) => format.format(time);
+      // British English writes "Sept", all other months have three letters
+      return (time: number) => format.format(time).replace(/\bSept\b(?!\.)/, 'Sep');
     };
     const [full, short] = [writer({ ...formats[unit], ...(manyYears && { year: 'numeric' }) }), writer(formats[unit])];
     pieces = entries.map(({ time, sum }, i) => {

@@ -2,7 +2,7 @@
 
 You ask your AI for a dashboard. You get four white cards, one purple line and a table. You ask for something else, and the purple line gets a gradient. AI slop.
 
-**Maybe you should try Dashmason.** It is a free dashboard design skill for Claude Code, Codex and Cursor. It gives your AI 214 finished React designs to build with: menus, charts, tables, forms. Say what your business does, and the page lands in your project as code that is yours.
+**Maybe you should try Dashmason.** It is a free dashboard design skill for Claude Code, Codex and Cursor. It gives your AI 244 finished React designs to build with: menus, charts, tables, forms. Say what your business does, and the page lands in your project as code that is yours.
 
 ```bash
 npx skills add samirmaikap/dashmason
@@ -17,14 +17,14 @@ Then ask your AI: *"Build a dashboard for my hotel with 40 rooms."*
 
 **[Click through all four and change their colours](https://samirmaikap.github.io/dashmason/vans/)**
 
-**214 dashboard designs, 62 parts. Free, MIT.** React 18 or 19, next to Tailwind or without it. Tried with Claude Code and Codex. It installs for Cursor too, but we have not tried it there yet.
+**244 dashboard designs, 72 parts. Free, MIT.** React 18 or 19, next to Tailwind or without it. Tried with Claude Code and Codex. It installs for Cursor too, but we have not tried it there yet.
 
 ## What are you tired of?
 
 | Tired of | With Dashmason |
 | --- | --- |
 | **Four white cards on every page** | 25 designs for figures alone: against a goal, right now, this week and last week, what a sum is made of |
-| **A line chart for everything** | 17 kinds of chart in 53 designs. Your AI picks the one that answers the question |
+| **A line chart for everything** | 27 kinds of chart in 83 designs. Your AI picks the one that answers the question |
 | **AI slop purple** | 14 colour pairs or your own colour, from a quiet white page to a bold one |
 | **One look, take it or leave it** | Swap any part for another design. The rest of the page stays |
 | **Pretty until real data comes in** | Long names, empty screens, loading and the keyboard are part of the design, not a job for later |
@@ -95,12 +95,14 @@ Four messages, four different pages. The skill tells your AI to find out what th
 All designs of a part take the same props, typed. Another design is another import and nothing more. If you don't want to pick part by part, take one of three sets that match from the menu to the last button: Soft, Sheet or Two-tone.
 
 <details>
-<summary><b>See all 62 parts</b></summary>
+<summary><b>See all 72 parts</b></summary>
 
 | | Designs | Parts |
 | --- | --- | --- |
 | **Figures** | 25 | [stat card](parts/stat/README.md), [one figure](parts/stat-one/README.md), [this week and last week](parts/stat-versus/README.md), [against a goal](parts/stat-goal/README.md), [right now](parts/stat-live/README.md), [what it is made of](parts/stat-made-of/README.md), [is all well](parts/stat-well/README.md), [many figures](parts/stat-many/README.md) |
-| **Charts** | 53 | [bar chart](parts/bar-chart/README.md), [days and a goal](parts/bar-goal/README.md), [two weeks](parts/bar-versus/README.md), [many days](parts/bar-many/README.md), [won and lost](parts/bar-up-down/README.md), [best sellers](parts/bar-ranking/README.md), [how a total is built](parts/bar-build/README.md), [what is usual](parts/bar-spread/README.md), [line chart](parts/line-chart/README.md), [several lines](parts/line-several/README.md), [a whole year](parts/line-year/README.md), [what comes next](parts/line-next/README.md), [one area](parts/area-one/README.md), [areas on each other](parts/area-layers/README.md), [shares](parts/area-share/README.md), [a line to reach](parts/area-goal/README.md), [pie chart](parts/pie/README.md) |
+| **Bar charts** | 28 | [bar chart](parts/bar-chart/README.md), [days and a goal](parts/bar-goal/README.md), [two weeks](parts/bar-versus/README.md), [many days](parts/bar-many/README.md), [won and lost](parts/bar-up-down/README.md), [best sellers](parts/bar-ranking/README.md), [how a total is built](parts/bar-build/README.md), [what is usual](parts/bar-spread/README.md), [days and their average](parts/bar-average/README.md) |
+| **Lines and areas** | 25 | [line chart](parts/line-chart/README.md), [several lines](parts/line-several/README.md), [a whole year](parts/line-year/README.md), [what comes next](parts/line-next/README.md), [one area](parts/area-one/README.md), [areas on each other](parts/area-layers/README.md), [shares](parts/area-share/README.md), [a line to reach](parts/area-goal/README.md) |
+| **More charts** | 30 | [pie chart](parts/pie/README.md), [in the good range](parts/gauge/README.md), [where people drop out](parts/funnel/README.md), [what hangs on what](parts/network/README.md), [busy hours](parts/busy-hours/README.md), [every day of the year](parts/year-days/README.md), [who passed whom](parts/rank-race/README.md), [time plan](parts/time-plan/README.md), [days without a fault](parts/uptime/README.md), [small charts for a table](parts/row-charts/README.md) |
 | **Records** | 36 | [progress](parts/progress/README.md), [status label](parts/status/README.md), [avatar](parts/avatar/README.md), [table](parts/table/README.md), [list](parts/list/README.md), [tree](parts/tree/README.md), [calendar](parts/calendar/README.md), [map](parts/map/README.md), [bill lines](parts/bill/README.md), [file viewer](parts/viewer/README.md) |
 | **Getting around** | 26 | [side menu](parts/side-menu/README.md), [header](parts/header/README.md), [breadcrumbs](parts/breadcrumbs/README.md), [tabs](parts/tabs/README.md), [steps](parts/steps/README.md), [page numbers](parts/page-numbers/README.md), [accordion](parts/accordion/README.md) |
 | **Choosing and typing** | 40 | [search and filters](parts/search/README.md), [filter bar](parts/filter-bar/README.md), [form fields](parts/form-fields/README.md), [dropdown](parts/dropdown/README.md), [date and time](parts/date/README.md), [checkbox and radio](parts/choice/README.md), [switch](parts/switch/README.md), [slider](parts/slider/README.md), [tags](parts/tags/README.md), [file upload](parts/upload/README.md), [who may do what](parts/access/README.md) |
@@ -159,7 +161,7 @@ import { StatSoft } from './parts/stat/soft';
 
 - It needs a browser from the second half of 2024 or later: Chrome 123, Safari 17.5, Firefox 128.
 - With TypeScript it needs `"lib": ["ES2023", "DOM", "DOM.Iterable"]` or newer in `tsconfig.json`. New projects of Vite and Next.js have that.
-- It is made for the web. Most parts work from 340 px wide. These need 720 px: who may do what, board, calendar, bill lines, file viewer and comments and chat. `list <part>` also names the designs that are not for a phone. All of them write from left to right only.
+- It is made for the web. Most parts work from 340 px wide. These need 720 px: who may do what, board, time plan, calendar, bill lines, file viewer and comments and chat. `list <part>` also names the designs that are not for a phone. All of them write from left to right only.
 
 Missing a part or a chart? [Tell us](https://github.com/samirmaikap/dashmason/issues) what your business does.
 
