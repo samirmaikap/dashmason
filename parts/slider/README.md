@@ -1,6 +1,6 @@
 # Slider
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/slider
 
 From one amount to another, and how many orders, rooms or customers lie between them. Three designs with the same props, so you swap one for another by changing the import.
 

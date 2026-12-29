@@ -1,6 +1,6 @@
 # Switch
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/switch
 
 Three designs of the same thing: a list of settings, each on or off, changed at once without a Save button. All take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
 

@@ -1,6 +1,6 @@
 # Right now
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/stat-live
 
 What is going on this minute: orders, arrivals or new accounts of the last sixty minutes, and how many people are here. Three designs with the same props, so you swap one for another by changing the import.
 

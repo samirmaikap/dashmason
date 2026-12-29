@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { lookCss } from './look.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { command: called, parts } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
-export const command = called, shop = '';
+const { address, command: called, parts } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
+export const command = called, shop = address;
 const ready = parts.map((part) => ({ ...part, designs: part.designs.filter(({ code }) => code) })).filter(({ designs }) => designs.length);
 
 /** A mistake of the caller. Its message says what to do. */
@@ -33,7 +33,7 @@ const named = ({ name, title }) => (name.startsWith('everyday-') || title.toLowe
 
 function designsOf(part) {
   return [
-    `${part.name} (${part.id}). ${part.job}`,
+    `${part.name} (${part.id}). ${part.job} To look at: ${shop.replace(/\/$/, '')}/${part.id}`,
     ...part.designs.map((design) => `- ${short(part, design)}${named(design)}, ${design.free ? 'free' : 'paid'}, from ${design.least} px${design.phone ? '' : ', not for a phone'}. ${[design.idea, design.good].filter(Boolean).join(' ')}`),
   ].join('\n');
 }

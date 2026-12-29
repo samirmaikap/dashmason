@@ -1,6 +1,6 @@
 # Won and lost
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/bar-up-down
 
 Which months made money, which ones lost it, and how much? Profit per month, rooms against last week, new subscriptions less cancelled ones. Three designs with the same props, so you swap one for another by changing the import.
 

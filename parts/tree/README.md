@@ -1,6 +1,6 @@
 # Tree
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/tree
 
 Four designs for groups in groups: products, folders, rooms, pages. All take the same props, so you change the design by changing one import.
 

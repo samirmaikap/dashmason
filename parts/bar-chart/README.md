@@ -1,6 +1,6 @@
 # Bar chart
 
-In this project: Soft, Sheet, Two-tone and Drums. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet, Two-tone and Drums. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/bar-chart
 
 Revenue per day, rooms per night, subscriptions per month. Four designs with the same props, so you swap one for another by changing the import.
 

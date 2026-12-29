@@ -1,6 +1,6 @@
 # Time plan
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/time-plan
 
 Tasks on their days: what is done, what runs today, what comes next, and who waits for whom. A new collection, a renovation, a software version. Three designs with the same props, so you swap one for another by changing the import.
 

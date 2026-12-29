@@ -1,6 +1,6 @@
 # Board
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/board
 
 Three designs of the same thing: work that moves from stage to stage, such as orders on their way out. People pull a card, press it, or use the keys. All take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
 

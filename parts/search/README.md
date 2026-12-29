@@ -1,6 +1,6 @@
 # Search and filters
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/search
 
 Four designs for a search field with filters, and the rows it finds. All take the same props, so you change the design by changing one import.
 

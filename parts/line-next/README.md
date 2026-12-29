@@ -1,6 +1,6 @@
 # What comes next
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/line-next
 
 What happened so far, and what is expected after it: a likely amount for each month, week, day or hour to come, between the least and the most it can become. Three designs with the same props, so you swap one for another by changing the import.
 

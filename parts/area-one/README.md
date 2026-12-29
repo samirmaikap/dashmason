@@ -1,6 +1,6 @@
 # One area
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/area-one
 
 One amount that adds up: revenue by the hour, guests by the day, sales by the month. Three designs with the same props, so you swap one for another by changing the import.
 

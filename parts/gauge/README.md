@@ -1,6 +1,6 @@
 # In the good range
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/gauge
 
 Three designs for one number on a scale of ranges: is it good, fair or bad, and how far is it from the next range? All take the same props, so you change the design by changing one import.
 

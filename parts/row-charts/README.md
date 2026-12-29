@@ -1,6 +1,6 @@
 # Small charts for a table
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/row-charts
 
 Three designs for a table in which every row has five small charts: its weeks, its stock, its share of sales, the days to deliver, and up or down. All take the same props, so you change the design by changing one import. The five small charts are also there on their own, for a table of yours.
 

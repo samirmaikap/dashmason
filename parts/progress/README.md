@@ -1,6 +1,6 @@
 # Progress
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/progress
 
 Orders packed, rooms cleaned, accounts moved. Three designs with the same props, so you swap one for another by changing the import.
 

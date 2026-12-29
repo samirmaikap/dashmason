@@ -1,6 +1,6 @@
 # Every day of the year
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/year-days
 
 365 days at once: orders, revenue, rooms taken, sign-ups. Three designs with the same props, so you swap one for another by changing the import.
 

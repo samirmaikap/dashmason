@@ -1,6 +1,6 @@
 # Button
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/button
 
 Four designs for the buttons of a card: one main action, up to three others beside it. All of them take the same props, so you change the design by changing one import.
 

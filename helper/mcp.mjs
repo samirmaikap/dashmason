@@ -33,17 +33,17 @@ tool('list_parts', 'All parts and what each is for. With names: the designs of t
 tool('guide', 'An example and every prop of these parts. All designs of a part take the same props.', { parts: z.array(z.string()).min(1) }, ({ parts }) => guide(parts));
 tool('show_design', 'The code of one design, without writing anything.', { design: z.string().describe('part/design, such as stat/soft') }, async ({ design }) => (await filesOf(findDesign(design))).map(({ path, text }) => `/* ${path} */\n${text}`).join('\n'));
 tool('add_designs', 'Puts designs into a React project.', { project, designs: z.array(z.string()).min(1), to, force }, async ({ designs, ...where }) => tell(await add(designs.map(findDesign), where)), false);
-const colours = z.string().optional().describe('A ready pair such as berry, or one colour such as #0f7b4f. All others follow from it');
+const colours = z.string().optional().describe('A ready pair of the website such as berry, or one colour such as #0f7b4f. All others follow from it');
 const theme = z.enum(['light', 'dark']).optional();
 const amount = z.enum(AMOUNTS).optional().describe('How strong the colour of the big areas is');
 const industry = z.string().optional().describe('The words of the example data, such as hospitality');
 const icons = z.string().optional().describe('The package the icons come from. Without it: lucide-react');
 const props = z.record(z.string(), z.any());
 
-tool('build_dashboard', 'Writes a dashboard into a React project. From a mix of designs and data: one page with your data as typed props.', {
+tool('build_dashboard', 'Writes a dashboard into a React project. With the address of a dashboard from the website as mix: every page of its menu, in the designs and colours picked there, with example data. Colours, theme, amount or industry given here win over the address. With a mix of designs and data: one page with your data as typed props.', {
   project,
-  mix: z.string().describe('Designs with commas between them, in the order of the page: "table/soft | list/soft + pie/soft" puts the table on the left and the list above the pie on the right, own/plan keeps a place for a part of your own'),
-  data: z.record(z.string(), props).optional().describe('The props of every part under its name: { "stat": { "items": [...] } }. "guide" shows them'),
+  mix: z.string().describe('The address from the website, whole and unchanged. Or designs with commas between them, in the order of the page: "table/soft | list/soft + pie/soft" puts the table on the left and the list above the pie on the right, own/plan keeps a place for a part of your own'),
+  data: z.record(z.string(), props).optional().describe('Not needed with an address. The props of every part under its name: { "stat": { "items": [...] } }. "guide" shows them'),
   colours,
   brand: z.string().optional().describe('The same as colours'),
   theme,
@@ -56,7 +56,7 @@ tool('build_dashboard', 'Writes a dashboard into a React project. From a mix of 
 tool('add_page', 'One more page for a dashboard that build_dashboard wrote, in the same designs and colours, with its line in the menu. A page that is there already gets the parts added.', {
   project,
   page: z.string().describe('The name in the menu, such as "Suppliers"'),
-  parts: z.string().optional().describe('What is on the page, such as "table, bar-chart" or "table | list + pie". A part without a design takes the one of this dashboard. own/plan keeps a place for a part of your own. Not needed for one of the ready pages, such as "Customers"'),
+  parts: z.string().optional().describe('What is on the page, such as "table, bar-chart" or "table | list + pie". A part without a design takes the one of this dashboard. own/plan keeps a place for a part of your own. Not needed for a page that the website shows, such as "Customers"'),
   data: z.record(z.string(), props).optional().describe('The props of the parts under their names. Without it the page gets example data'),
   icons,
   to,

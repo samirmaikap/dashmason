@@ -1,6 +1,6 @@
 # A line to reach
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/area-goal
 
 How often a number gets to where you want it: revenue per day against a daily goal, rooms taken per night against 80%, tickets answered against what the team promised. Three designs with the same props, so you swap one for another by changing the import.
 

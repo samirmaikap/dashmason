@@ -1,6 +1,6 @@
 # Empty screen
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/empty
 
 Four designs for a list that has nothing to show: nothing archived yet, a filter in the way, a word that is not found, a new shop. They say why it is empty, and what you will see when you press the button. All take the same props, so you change the design by changing one import.
 

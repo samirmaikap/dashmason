@@ -15,6 +15,8 @@ ${command} list stat table            the designs of these parts
 ${command} guide stat table           an example and every prop of these parts
 ${command} show stat/soft             the code of a design, without writing anything
 ${command} add stat/soft table/soft   puts designs into your project
+${command} build "<address>"           the dashboard behind an address of the website: every page of its
+                                  menu, in the colours you picked there, with example data
 ${command} build "stat/soft, line-chart/soft, table/soft" --data data.json
                                   a page of your own: parts and your data.
                                   "table/soft | list/soft + pie/soft" puts the table on the left
@@ -29,7 +31,7 @@ ${command} mcp                        starts the MCP server
 
 --data -          reads the data from the command itself instead of a file (build, page)
 --to src          the folder to write into. Without it: src if there is one, else this folder
---colours berry   a ready pair, or your colour such as 0f7b4f (build, change)
+--colours berry   a ready pair of the website, or your colour such as 0f7b4f (build, change)
 --theme dark      dark instead of light (build, change)
 --amount quiet    how strong the colour of the big areas is: white, quiet, soft, full (build, change)
 --industry hospitality

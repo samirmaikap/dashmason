@@ -64,6 +64,10 @@ function readAddress(text, options) {
     if (!(key in found)) found[key] = read;
   }
   if (!found.mix?.trim()) throw new Wrong('This address holds no designs. Put a dashboard together on the website and copy its address there.');
+  // The website shows more designs than are free. All that is missing in one answer, not one after the other
+  const have = (name, find) => { try { return !!find(name); } catch { return false; } };
+  const gone = [...new Set(found.mix.toLowerCase().split(',').map((one) => one.trim()))].filter((one) => /^[a-z-]+\/[a-z0-9-]+$/.test(one) && have(one.split('/')[0], findPart) && !have(one, findDesign));
+  if (gone.length) throw new Wrong(`The free project does not have ${gone.length} ${gone.length > 1 ? 'designs' : 'design'} of this dashboard: ${and(gone)}. Nothing was written. Ask whether others may take ${gone.length > 1 ? 'their' : 'its'} place: "${command} list ${[...new Set(gone.map((one) => one.split('/')[0]))].join(' ')}" shows which there are, and their names go into the address. If only free ones were picked, the address is cut off: copy it again on the website.`);
   return { mix: found.mix, look: lookFor(options, found) };
 }
 
@@ -412,7 +416,7 @@ export async function add(designs, where) {
 const FILE = 'dashboard.json';
 const saved = (state) => `${JSON.stringify({
   about: 'What this dashboard is made of. The helper reads it before it adds a page or changes the look, so keep it beside dashboard.tsx.',
-  ...(!(state.single && state.industry === PLAIN.industry) && { industry: state.industry }), colours: state.colours || 'our blue', theme: state.theme, amount: state.amount,
+  ...(!state.single && { address: addressOf(state) }), ...(!(state.single && state.industry === PLAIN.industry) && { industry: state.industry }), colours: state.colours || 'our blue', theme: state.theme, amount: state.amount,
   designs: state.designs, pages: state.pages, ...(state.single && { single: state.single }), version,
 }, null, 2)}\n`;
 
@@ -567,7 +571,7 @@ const known = (state, title) => {
 export async function build(mix, data, options = {}) {
   const read = readAddress(mix, options);
   if (!read || (data && Object.keys(data).length)) {
-    if (!data) throw new Wrong(`A mix needs your data: the props of every part under its name, such as { "stat": { "items": [...] } }. "guide stat" shows them.`);
+    if (!data) throw new Wrong(`A mix needs your data: the props of every part under its name, such as { "stat": { "items": [...] } }. "guide stat" shows them. Only the address of a dashboard from the website goes without: it brings example data.`);
     return single(mix, read, data, options);
   }
   const { project = '.', force } = options, { look } = read, folder = place(options);
@@ -612,7 +616,7 @@ export async function page(title, parts, data, options = {}) {
     next.pages[at] = { ...state.pages[at], parts: together(state.pages[at].parts, parts) };
   } else if (parts) readParts(parts), next.pages.push({ ...(site && written(site.rows) === parts && { page: id }), title: site ? titleOf(packs(), state.industry, id) : name, parts });
   else if (site) next.pages.push({ page: id, title: titleOf(packs(), state.industry, id), parts: written(site.rows) });
-  else throw new Wrong(`"${name}" is not one of the ready pages, so say what is on it: parts, such as "table, bar-chart" or "table | list + pie". They take the designs of this dashboard.`);
+  else throw new Wrong(`"${name}" is not a page of the website, so say what is on it: parts, such as "table, bar-chart" or "table | list + pie". They take the designs of this dashboard.`);
   // A part that is new here keeps its design from now on
   next.designs = { ...state.designs };
   if (state.single === true) next.designs['side-menu'] ??= like('side-menu', widest('side-menu'), lookOf(next.designs)).design.name; // the second page brings the menu
@@ -689,7 +693,7 @@ function tell({ folder, written: files, kept, entries, own, uses, types, state, 
   if (parts.length) lines.push(`  parts/, ${parts.length} files`);
   const colours = state.colours ? (state.colours.startsWith('#') ? `the colour ${state.colours}` : `the colours "${pairs()[state.colours]}"`) : 'our blue';
   if (first) lines.push(`${entries.length} pages: ${entries.map(({ title }) => title).join(', ')}. ${uses.length} designs, ${free} of them free. In ${colours}, ${state.theme}, strength of colour: ${state.amount}.`);
-  if (changed) lines.push(`Now in ${colours}, ${state.theme}, strength of colour: ${state.amount}.`);
+  if (changed) lines.push(`Now in ${colours}, ${state.theme}, strength of colour: ${state.amount}.${state.single ? '' : ` On the website: ${addressOf(state)}`}`);
   for (const { id, title, name } of stay) lines.push(`The page "${title}" keeps ${name}, because that design was named for it. To change it there too, change pages/${id}.tsx.`);
   for (const { page, key, needs, gets } of tight) lines.push(`${key} on the page ${page} needs about ${needs} px and gets about ${gets} on a screen of 1440 px. Give it a row of its own with a comma, or take another design.`);
   for (const { path, lines: change, gone } of kept) {

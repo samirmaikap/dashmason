@@ -1,6 +1,6 @@
 # Loading
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/loading
 
 Three designs for a table or a row of figures that is not here yet. What has arrived is already in its place, what is still to come has a place, and nothing jumps when it comes. All take the same props, so you change the design by changing one import.
 

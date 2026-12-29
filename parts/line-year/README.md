@@ -1,6 +1,6 @@
 # A whole year
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/line-year
 
 One number for each month, a whole year at a glance: revenue, rooms taken, profit. Three designs with the same props, so you swap one for another by changing the import.
 

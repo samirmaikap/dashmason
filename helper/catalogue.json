@@ -1,5 +1,6 @@
 {
  "command": "dashmason",
+ "address": "https://dashmason.com",
  "parts": [
   {
    "id": "side-menu",

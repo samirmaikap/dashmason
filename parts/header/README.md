@@ -1,6 +1,6 @@
 # Header
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/header
 
 Four designs for the top of a page: its name, a search, what needs attention, the person, and one main button. All take the same props, so you change the design by changing one import.
 

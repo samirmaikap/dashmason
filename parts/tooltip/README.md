@@ -1,6 +1,6 @@
 # Tooltip
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/tooltip
 
 Four designs that explain a word where it stands. Move onto the word, tab to it or press on it, and its note opens. All take the same props, so you change the design by changing one import.
 

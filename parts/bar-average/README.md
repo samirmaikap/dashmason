@@ -1,6 +1,6 @@
 # Days and their average
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/bar-average
 
 Was today a good day, or only a Saturday? Every day stands beside the average of the seven days up to it, so you see which days carry the week and where the average itself goes. Three designs with the same props, so you swap one for another by changing the import.
 

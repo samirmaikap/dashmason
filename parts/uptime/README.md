@@ -1,6 +1,6 @@
 # Days without a fault
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/uptime
 
 How long did everything run without a fault, and which service stopped when? A shop's website and payments over ninety days, the lifts of a hotel, the parts of a software product. Three designs with the same props, so you swap one for another by changing the import.
 

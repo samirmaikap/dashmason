@@ -1,6 +1,6 @@
 # Days and a goal
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/bar-goal
 
 Which days reached the goal, and by how much? Revenue against a daily goal, rooms against a full house, subscriptions against a plan. Three designs with the same props, so you swap one for another by changing the import.
 

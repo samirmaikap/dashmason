@@ -1,6 +1,6 @@
 # Many figures
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/stat-many
 
 How everything stands, at one look: three to about thirty figures in one card, and one of them has the word. It stands large and says more. Three designs with the same props, so you swap one for another by changing the import.
 

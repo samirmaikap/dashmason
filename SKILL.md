@@ -9,9 +9,11 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 
 `helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs no internet. With an MCP server the tools have the same names.
 
+**Is there an address with `?mix=` in it?** Somebody has put this dashboard together on the website. Give the whole address to `helper build "<address>"`: it writes every page as it stands there. Do not swap a design, leave a page out or lay one out anew. If the helper does not have some of its designs, it writes nothing and names them: tell the person which, and ask before you put others in their place. Go on with "After an address" below.
+
 **Is there a `dashboard.json` in the project?** Go on with "Extending a dashboard" below.
 
-## How to work
+## How to work without an address
 
 1. **Know the business.** Who opens this page in the morning, and what do they decide with it? Write that down in one sentence. Use the data of the project if there is any.
 2. **Find the lead.** What shape does the work of this business have? The table under "How the page is laid out" names the part that leads, and an order. Then pick 4 to 7 parts in all. `helper list calendar board` shows the designs of a part.
@@ -29,6 +31,12 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 7. **Check it.** Run the type check that `build` names. Then look at pictures of the page at 1440, 1180, 1024 and 390 px, light and dark, press the buttons and open the menus. This line in the browser names what is too wide, not what is too high:
    `[...document.querySelectorAll('.dashboard *')].filter(e => { const s = getComputedStyle(e), open = s.overflowX == 'visible'; return s.clipPath == 'none' && e.clientWidth > 1 && e.scrollWidth - e.clientWidth > (open ? 20 : 1) && (!open || e.matches('.dashboard-row > *')) })`
    Correct what is cut, empty or wrong before you say it is done.
+
+## After an address
+
+- `pages/<name>.tsx` is what stands on a page, `pages/<name>-data.tsx` its example data, `pages/index.tsx` the menu, `designs.ts` the design of every part.
+- Put the data of the project in place of the made-up data, and keep the names of the props.
+- Open every page once and compare it with the address.
 
 ## Extending a dashboard
 
@@ -55,7 +63,7 @@ Two businesses get two pages, not one page in two colours. Take the row that fit
 - **The lead stands first and largest.** Where people work through a day, a board or a map, the figures stand below it or only in the `header`. `stat` needs a row of its own.
 - **No holes.** Parts beside each other end at about the same height. Under a short one goes another with `+`.
 - **Choose the set for the people, not because it comes first.** Soft: round blocks with much air, for places that look after guests or members. Sheet: one calm surface with lines, for many records and long hours at the screen. Two-tone: blocks of strong colour, for a glance across a workshop or a wall. Stay in one set for the whole page.
-- **Let one part stand out,** best the lead. Take a design with a look of its own: `helper list <part>` tells the idea of each. Free ones of that kind are Nest of 26 parts and Drums of `stat` and `bar-chart`. One to three such parts on a page.
+- **Let one part stand out,** best the lead. Take a design with a look of its own: `helper list <part>` tells the idea of each and where to see it. Free ones of that kind are Nest of 26 parts and Drums of `stat` and `bar-chart`. One to three such parts on a page.
 - `side-menu` only when there are more pages, and then build the second one too.
 
 ### A part of your own

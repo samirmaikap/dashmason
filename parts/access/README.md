@@ -1,6 +1,6 @@
 # Who may do what
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it.
+In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/access
 
 Three designs for the page where a business decides which person may do what. All take the same props, so you change the design by changing one import.
 
