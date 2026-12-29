@@ -2,7 +2,7 @@
 
 You ask your AI for a dashboard. You get four white cards, one purple line and a table. You ask for something else, and the purple line gets a gradient. AI slop.
 
-**Maybe you should try Dashmason.** It gives your AI 214 finished React designs to build with: menus, charts, tables, forms. Say what your business does, and the page lands in your project as code that is yours. Free.
+**Maybe you should try Dashmason.** It is a free dashboard design skill for Claude Code, Codex and Cursor. It gives your AI 214 finished React designs to build with: menus, charts, tables, forms. Say what your business does, and the page lands in your project as code that is yours.
 
 ```bash
 npx skills add samirmaikap/dashmason
@@ -110,6 +110,12 @@ All designs of a part take the same props, typed. Another design is another impo
 </details>
 
 ## Other ways in
+
+**As a Claude Code plugin:**
+
+```text
+/plugin install dashmason --marketplace samirmaikap/dashmason
+```
 
 **As an MCP server:**
 
