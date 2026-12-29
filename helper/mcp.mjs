@@ -10,8 +10,8 @@ import { AMOUNTS } from './look.mjs';
 import { add, build, change, page } from './whole.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { name, version } = JSON.parse(readFileSync(join(here, 'package.json'), 'utf8'));
-const rules = readFileSync(join(here, 'SKILL.md'), 'utf8').replace(/^---[\s\S]*?---\s*/, '');
+const { name, version } = JSON.parse(readFileSync(join(here, '../package.json'), 'utf8'));
+const rules = readFileSync(join(here, '../SKILL.md'), 'utf8').replace(/^---[\s\S]*?---\s*/, '');
 const server = new McpServer({ name, version }, { instructions: 'Finished React designs for dashboards. Call dashboard_rules first: it says which part is for which job and how a good dashboard is put together.' });
 
 const tool = (name, description, inputSchema, run, readOnlyHint = true) =>

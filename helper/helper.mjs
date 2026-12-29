@@ -49,7 +49,7 @@ try {
   };
 
   if (job === 'help') console.log(help);
-  else if (job === 'rules') console.log(readFileSync(join(here, 'SKILL.md'), 'utf8').replace(/^---[\s\S]*?---\s*/, ''));
+  else if (job === 'rules') console.log(readFileSync(join(here, '../SKILL.md'), 'utf8').replace(/^---[\s\S]*?---\s*/, ''));
   else if (job === 'list') console.log(list(names));
   else if (job === 'guide') need(), console.log(guide(names));
   else if (job === 'show') need(), console.log((await Promise.all(names.map(findDesign).map(filesOf))).flat().map(({ path, text }) => `/* ${path} */\n${text}`).join('\n'));

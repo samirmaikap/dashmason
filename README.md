@@ -1,23 +1,21 @@
 # Tired of looking at boring dashboards?
 
-You know the page. Four white cards, one purple line, a table. You ask your AI for something else, and the purple line gets a gradient. Boring, no variation, AI slop.
+You ask your AI for a dashboard. You get four white cards, one purple line and a table. You ask for something else, and the purple line gets a gradient. AI slop.
 
-**Maybe you should try Dashmason.** It is a free skill that hands your AI finished designs to build with: menus, charts, tables, forms and the rest of a dashboard. Your AI brings your business and your data. The good looks are already there.
+**Maybe you should try Dashmason.** It gives your AI 214 finished React designs to build with: menus, charts, tables, forms. Say what your business does, and the page lands in your project as code that is yours. Free.
+
+```bash
+npx skills add samirmaikap/dashmason
+```
+
+Then ask your AI: *"Build a dashboard for my hotel with 40 rooms."*
 
 <p><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="pictures/six.webp">
   <img src="pictures/top.webp" alt="Seven dashboards built with Dashmason, one after the other: a hotel, an AI product, a video channel, a shop, a delivery service, a kitchen at night and a school">
 </picture></p>
 
-<sub>Every dashboard in these pictures is built from the designs in this project. All names and numbers are made up.</sub>
-
-**214 dashboard designs, 62 parts. Free, for React.** For Claude Code, Codex and Cursor.
-
-```bash
-npx skills add samirmaikap/dashmason
-```
-
-Then ask your AI: *"Build a dashboard for my hotel."*
+**214 dashboard designs, 62 parts. Free, MIT.** React 18 or 19, next to Tailwind or without it. Tried with Claude Code and Codex. It installs for Cursor too, but we have not tried it there yet.
 
 ## What are you tired of?
 
@@ -25,7 +23,7 @@ Then ask your AI: *"Build a dashboard for my hotel."*
 | --- | --- |
 | **Four white cards on every page** | 25 designs for figures alone: against a goal, right now, this week and last week, what a sum is made of |
 | **A line chart for everything** | 17 kinds of chart in 53 designs. Your AI picks the one that answers the question |
-| **AI slop purple** | 14 colour pairs or your own colour, and you decide how deep it goes |
+| **AI slop purple** | 14 colour pairs or your own colour, from a quiet white page to a bold one |
 | **One look, take it or leave it** | Swap any part for another design. The rest of the page stays |
 | **Pretty until real data comes in** | Long names, empty screens, loading and the keyboard are part of the design, not a job for later |
 | **Fighting a component library** | The code lands in your project and belongs to you. Nothing to depend on but React |
@@ -39,23 +37,13 @@ Then ask your AI: *"Build a dashboard for my hotel."*
 
 Say what you want changed. Everything else stays as it is.
 
-| You choose | From |
-| --- | --- |
-| **Each part on its own** | 3 or 4 designs for every part. Take the chart from one set and the table from another |
-| **The whole look** | Soft, Sheet or Two-tone, for a page that matches from the menu to the last button |
-| **The colours** | 14 ready pairs, or your own brand colour. All the other shades follow from it |
-| **How deep the colour is** | White, quiet, soft or full. From a calm page to a bold one, with the same colours |
-| **Light or dark** | Every design, in every colour |
-| **The pages** | As many as you need. A new page takes the look you already have |
-| **The words** | 49 industries, so a hotel starts with guests and bookings and not with "Item 1" |
+- **Every part on its own.** 3 or 4 designs for each: this chart, that table, another menu.
+- **The colours.** 14 ready pairs, or your own brand colour. All other shades follow from it.
+- **How deep the colour is.** White, quiet, soft or full, with the same colours.
+- **Light or dark.** Every design, in every colour.
+- **The pages.** As many as you need. A new one takes the look you already have.
 
 ![One hotel dashboard in four depths of colour, from white to full, and in seven colour pairs and one own colour](pictures/colours.webp)
-
-## Made for your business, not for every business
-
-![Six dashboards: a hotel, an AI product, a video channel, a delivery service, a shop and a school](pictures/six.webp)
-
-A hotel has rooms that share a day. A repair shop has jobs that move from stage to stage. A delivery service has places on a map. Dashmason tells your AI to find out what the work is first, and to give that the largest place on the page. The figures come after it.
 
 ## Try it in a minute
 
@@ -79,9 +67,24 @@ Add a page for housekeeping.
 
 Each time only what you name changes.
 
+**Did it save you from four more white cards?** Leave a star, so the next tired person finds it.
+
+## It starts with your business
+
+![Six dashboards: a hotel, an AI product, a video channel, a delivery service, a shop and a school](pictures/six.webp)
+
+A hotel has rooms that share a day. A repair shop has jobs that move from stage to stage. A delivery service has places on a map. Dashmason tells your AI to find out what the work is before it picks a design. The words of 49 industries come along, so a hotel starts with guests and bookings and not with "Item 1".
+
+<sub>Every dashboard here is built from the designs in this project. Names and numbers are examples, and the same ones run through several pictures.</sub>
+
 ## What is inside
 
 ![Eleven designs from Dashmason: figures, charts and a list, in different colours](pictures/parts.webp)
+
+All designs of a part take the same props, typed. Another design is another import and nothing more. If you don't want to pick part by part, take one of three sets that match from the menu to the last button: Soft, Sheet or Two-tone.
+
+<details>
+<summary><b>See all 62 parts</b></summary>
 
 | | Designs | Parts |
 | --- | --- | --- |
@@ -93,17 +96,9 @@ Each time only what you name changes.
 | **Actions** | 11 | [button](parts/button/README.md), [menu](parts/menu/README.md), [board](parts/board/README.md) |
 | **Messages** | 23 | [popup](parts/popup/README.md), [tooltip](parts/tooltip/README.md), [alert](parts/alert/README.md), [empty screen](parts/empty/README.md), [loading](parts/loading/README.md), [comments and chat](parts/chat/README.md) |
 
-- **Three sets that match,** Soft, Sheet and Two-tone, for every part. 28 designs with a look of their own come on top: Nest for 26 parts and Drums for stat card and bar chart.
-- **One colour sets all others.** It is `--ui-brand` in your styles, in light and in dark.
-- **Your data, typed.** All designs of a part take the same props, so another design is another import and nothing more.
+</details>
 
-## Three ways to use it
-
-**As a skill,** for Claude Code, Codex, Cursor and others:
-
-```bash
-npx skills add samirmaikap/dashmason
-```
+## Other ways in
 
 **As an MCP server:**
 
@@ -127,25 +122,30 @@ import { StatSoft } from './parts/stat/soft';
 <StatSoft items={[{ label: 'Bookings', value: 142, change: 8.4 }]} />;
 ```
 
+`--allow-git=root` is there because this comes straight from GitHub and not from npm.
+
 ## Fair questions
 
 **Why not just ask the AI?** You can, and a good model builds a decent page. But it draws every part from nothing, every time. Here the parts are drawn, they match, and you can swap one without starting again.
 
 **Is it really free?** Yes, under the MIT licence. Use it at work, change it, sell what you build with it.
 
-**Will my page look like the next one?** Not if you don't want it to. Every part has three or four designs, there are 14 colour pairs, and your own colour works too.
+**What lands in my project?** A folder called `parts` with plain React and CSS. One table is 7 files and 55 KB, fonts included. A file that you changed stays as you left it, unless you say otherwise.
 
-**Can I use it in a project that is already there?** Yes. Take a single table or the whole page. It needs React 18 or 19.
+**Does it get along with Tailwind?** Yes. The parts bring their own CSS. We built the same pages with and without Tailwind 4, and they look the same.
+
+**Can I use it in a project that is already there?** Yes. Take a single table or the whole page.
+
+**Will my page look like the next one?** Not if you don't want it to. Every part has three or four designs, there are 14 colour pairs, and your own colour works too.
 
 ## Good to know
 
 - It needs a browser from the second half of 2024 or later: Chrome 123, Safari 17.5, Firefox 128.
 - With TypeScript it needs `"lib": ["ES2023", "DOM", "DOM.Iterable"]` or newer in `tsconfig.json`. New projects of Vite and Next.js have that.
 - It is made for the web. Most parts work from 340 px wide. These need 720 px: who may do what, board, calendar, bill lines, file viewer and comments and chat. `list <part>` also names the designs that are not for a phone. All of them write from left to right only.
-- We tried it with Claude Code and Codex. Cursor reads the same skill, but we have not tried it there yet.
+
+Missing a part or a chart? [Tell us](https://github.com/samirmaikap/dashmason/issues) what your business does.
 
 ## Licence
 
-[MIT](LICENSE). What others made stands in [NOTICES.md](NOTICES.md).
-
-**Did it save you from four more white cards?** Leave a star, so the next tired person finds it.
+[MIT](LICENSE). The font and the packages of others are listed in [NOTICES.md](NOTICES.md).

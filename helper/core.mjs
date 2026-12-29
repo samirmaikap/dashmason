@@ -40,7 +40,7 @@ function designsOf(part) {
 }
 
 /** How a part is used: an example and every prop. All designs of a part take the same props. */
-export const guide = (names) => names.map((name) => readFileSync(join(here, 'parts', findPart(name).id, 'README.md'), 'utf8')).join('\n\n---\n\n');
+export const guide = (names) => names.map((name) => readFileSync(join(here, '../parts', findPart(name).id, 'README.md'), 'utf8')).join('\n\n---\n\n');
 
 export function findPart(name) {
   const part = ready.find(({ id }) => id === name.trim().toLowerCase());
@@ -91,7 +91,7 @@ export function readMix(mix) {
 
 /** The files of a design. Free ones are in this package, paid ones come from the website and need a key. */
 export async function filesOf({ part, design }) {
-  if (design.free) return design.files.map((file) => ({ path: `${part.id}/${file}`, text: readFileSync(join(here, 'parts', part.id, file), 'utf8') }));
+  if (design.free) return design.files.map((file) => ({ path: `${part.id}/${file}`, text: readFileSync(join(here, '../parts', part.id, file), 'utf8') }));
 
   const name = short(part, design);
   const key = process.env[KEY];
@@ -132,7 +132,7 @@ export async function add(designs, { project = '.', to = existsSync(join(project
   const fetched = await Promise.all(designs.map(filesOf));
   const folder = resolve(project, to);
   const report = { folder, written: [], kept: [], imports: [] };
-  for (const path of base) write(join(folder, 'parts'), { path, text: readFileSync(join(here, 'parts', path)) }, force, report);
+  for (const path of base) write(join(folder, 'parts'), { path, text: readFileSync(join(here, '../parts', path)) }, force, report);
   const once = new Map(fetched.flat().map((file) => [file.path, file]));
   for (const file of once.values()) write(join(folder, 'parts'), file, force, report);
 

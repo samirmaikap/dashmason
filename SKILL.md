@@ -7,7 +7,7 @@ description: Finished React designs for dashboards and admin pages, with typed p
 
 Do not draw a part yourself that is on the list below. You choose the parts and bring the data, the helper places the files.
 
-`helper` stands for `node <folder of this file>/helper.mjs`, which needs no internet, or for `npx -y --allow-git=root github:samirmaikap/dashmason`. With an MCP server the tools have the same names.
+`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs no internet, or for `npx -y --allow-git=root github:samirmaikap/dashmason`. With an MCP server the tools have the same names.
 
 **Is there a `dashboard.json` in the project?** Go on with "Extending a dashboard" below.
 

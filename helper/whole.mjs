@@ -10,7 +10,7 @@ import { AMOUNTS, pairs, recoloured } from './look.mjs';
 import { PAGES, chosenIn, like, mixOf } from './pages.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { version } = JSON.parse(readFileSync(join(here, 'package.json'), 'utf8'));
+const { version } = JSON.parse(readFileSync(join(here, '../package.json'), 'utf8'));
 let words;
 const packs = () => (words ??= readPacks(join(here, 'packs.json')));
 const Camel = (key) => camel(`-${key}`);
@@ -331,8 +331,8 @@ export const theme: 'light' | 'dark' = '${state.theme}';
 
 /** A file with signs or pictures that the example data shows. The faces come with the design that shows them. */
 function example(name) {
-  const found = ['tsx', 'ts', 'css'].map((type) => `${name}.${type}`).filter((file) => existsSync(join(here, 'parts', file)));
-  if (found.length) return found.map((file) => ({ file, text: readFileSync(join(here, 'parts', file), 'utf8') }));
+  const found = ['tsx', 'ts', 'css'].map((type) => `${name}.${type}`).filter((file) => existsSync(join(here, '../parts', file)));
+  if (found.length) return found.map((file) => ({ file, text: readFileSync(join(here, '../parts', file), 'utf8') }));
   if (name !== 'avatar/faces') throw Error(`parts/${name} is missing`);
   return [];
 }
@@ -498,7 +498,7 @@ async function move(project, folder, before, after, { force = false, data, icons
     const paid = old.uses.filter(({ design }) => !design.free).map((one) => short(one.part, one.design));
     throw new Wrong(`This needs ${short(pick.part, pick.design)}, a paid design that is not in your dashboard. ${paid.length ? `Your key covers the paid designs of this dashboard: ${paid.join(', ')}.` : 'All designs of this dashboard are free, so it came without a key.'} Nothing was changed. Take a free one of the same part, ${and(free)}, or get the other at ${shop.replace(/\/$/, '')}/${pick.part.id}-${pick.design.name}. (${error.message})`);
   })));
-  const files = new Map(base.map((path) => [`parts/${path}`, readFileSync(join(here, 'parts', path))]));
+  const files = new Map(base.map((path) => [`parts/${path}`, readFileSync(join(here, '../parts', path))]));
   for (const { path, text: content } of fetched.flat()) files.set(`parts/${path}`, content);
   const designFiles = new Set(files.keys());
   next.files.set(LOOK, lookFile(lookOfState(after), folder, fetched.flat()));
