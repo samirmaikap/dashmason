@@ -11,12 +11,12 @@
 <meta property="og:image" content="https://samirmaikap.github.io/dashmason/vans.webp">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-.say { box-sizing: border-box; background: #10131f; color: #fff; font: 500 15px/1.4 Figtree, system-ui, sans-serif; padding: 14px 24px 18px; display: grid; gap: 12px; }
+.say { box-sizing: border-box; background: #10131f; color: #fff; font: 500 15px/1.4 Figtree, system-ui, sans-serif; padding: 14px 24px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .say * { box-sizing: border-box; }
 .say-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; max-width: 1392px; width: 100%; margin: 0 auto; }
 .say a { color: inherit; }
 .say-name { font-weight: 750; font-size: 17px; text-decoration: none; }
-.say nav { display: flex; gap: 4px; margin-right: auto; }
+.say nav { display: flex; flex-wrap: wrap; gap: 4px; margin-right: auto; }
 .say nav a { padding: 7px 13px; border-radius: 9px; text-decoration: none; color: #c5cadb; }
 .say nav a:hover { background: #232839; }
 .say nav a[aria-current] { background: #fff; color: #10131f; font-weight: 650; }
@@ -26,11 +26,11 @@
 .say .say-copy { background: #232839; border-radius: 9px; padding: 8px 13px; font: 500 13.5px/1.4 ui-monospace, Menlo, monospace; }
 .say .say-copy:hover { background: #2e3449; }
 .say .say-star { background: #fff; color: #10131f; font-weight: 650; border-radius: 9px; padding: 8px 14px; text-decoration: none; }
-.say-colours { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.say-colours { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-left: auto; }
 .say-colours > span { margin-right: 4px; color: #aeb5cb; font-size: 14px; }
 .say-colours button { width: 23px; height: 23px; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%) padding-box; box-shadow: 0 0 0 1px #4a5168; }
 .say-colours button[aria-pressed='true'] { box-shadow: 0 0 0 2px #fff; }
-.say-colours .say-own { width: auto; border-radius: 9px; padding: 0 10px; background: none; font-size: 13.5px; }
+.say-colours .say-own { width: auto; white-space: nowrap; border-radius: 9px; padding: 0 10px; background: none; font-size: 13.5px; }
 .say :focus-visible { outline: 2px solid #7fb4ff; outline-offset: 2px; }
 </style>
 
