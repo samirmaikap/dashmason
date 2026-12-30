@@ -354,10 +354,11 @@ export const useAddress = () => useSyncExternalStore(listen, () => location.hash
 `;
 
 /** The menu round everything, the header on top, and the page that was asked for. */
-const framePage = ({ next, single, hasHeader }) => `${next ? "'use client';\n\n" : ''}import { useEffect, useState, useSyncExternalStore } from 'react';
+const framePage = ({ next, single, hasHeader }) => `${next ? "'use client';\n\n" : ''}import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ${hasHeader ? 'Header, ' : ''}SideMenu, theme } from './designs';
 import { ${hasHeader ? 'header, ' : ''}menu } from './${single ? 'frame' : 'dashboard'}-data';
 import { groups } from './pages';
+import { glide } from './parts/glide';
 import './parts/font.css';
 import './parts/theme.css';
 import './parts/look.css';
@@ -376,9 +377,12 @@ export function ${single ? 'Frame' : 'Dashboard'}() {
   const [folded, setFolded] = useState(false);
   // On a small screen the menu begins folded in.
   useEffect(() => setFolded(matchMedia('(max-width: 720px)').matches), []);
+  // What opens, closes or moves glides there. Another page is there at once.
+  const frame = useRef<HTMLDivElement>(null);
+  useEffect(() => glide(frame.current), [href]);
 
   return (
-    <div className="dashboard-frame" data-theme={theme}>
+    <div ref={frame} className="dashboard-frame" data-theme={theme}>
       <SideMenu {...menu} groups={groups} current={href} folded={folded} onFoldedChange={setFolded}>
 ${(single ? ['{whole ? (', '  <Page key={href} />', ') : (', '  <main key={href} ref={toTop} className="dashboard">', hasHeader ? '    <Top title={label} />' : '    <h1 className="dashboard-title">{label}</h1>', '    <Page />', '  </main>', ')}'] : ['<main key={href} ref={toTop} className="dashboard">', '  <Top title={label} />', '  <Page />', '</main>']).map((line) => `        ${line}`).join('\n')}
       </SideMenu>
@@ -687,7 +691,7 @@ export async function change(designs, options = {}) {
 /* ---- What was done and what comes next ---- */
 
 function tell({ folder, written: files, kept, entries, own, uses, types, state, first, page: added, more, changed, hand, start: begin = {}, idle = [], tight = [], stay = [] }) {
-  const parts = files.filter((path) => path.startsWith('parts/') && !/^parts\/(look|theme|font)\.css$/.test(path)), rest = files.filter((path) => !parts.includes(path));
+  const parts = files.filter((path) => path.startsWith('parts/') && !/^parts\/((look|theme|font)\.css|glide\.ts)$/.test(path)), rest = files.filter((path) => !parts.includes(path));
   const free = uses.filter(({ design }) => design.free).length;
   const lines = [files.length ? `Written into ${folder}:` : `Nothing to write. The dashboard in ${folder} is as you asked for already.`, ...rest.map((path) => `  ${path}`)];
   if (parts.length) lines.push(`  parts/, ${parts.length} files`);

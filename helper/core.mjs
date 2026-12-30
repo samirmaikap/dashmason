@@ -103,7 +103,7 @@ function write(folder, { path, text }, force, report) {
   report.written.push(file);
 }
 
-export const base = ['theme.css', 'font.css', 'figtree.woff2', 'figtree-ext.woff2'];
+export const base = ['theme.css', 'glide.ts', 'font.css', 'figtree.woff2', 'figtree-ext.woff2'];
 
 /** Puts designs into <folder>/parts. */
 export async function add(designs, { project = '.', to = existsSync(join(project, 'src')) ? 'src' : '.', force = false } = {}) {
@@ -289,11 +289,12 @@ function page(items, next) {
   }
 
   const indent = (text, by) => text.map((line) => ' '.repeat(by) + line).join('\n');
-  const main = ['<main className="dashboard">', indent(lines, 2), '</main>'];
-  const whole = frame ? ['<div className="dashboard-frame">', `  <${frame.component} folded={folded} onFoldedChange={setFolded} {...data.${frame.name}}>`, indent(main.join('\n').split('\n'), 4), `  </${frame.component}>`, '</div>'] : main;
+  const main = [`<main ${frame ? '' : 'ref={page} '}className="dashboard">`, indent(lines, 2), '</main>'];
+  const whole = frame ? ['<div ref={page} className="dashboard-frame">', `  <${frame.component} folded={folded} onFoldedChange={setFolded} {...data.${frame.name}}>`, indent(main.join('\n').split('\n'), 4), `  </${frame.component}>`, '</div>'] : main;
   const imports = [...new Set(items.map(({ component, path }) => `import { ${component} } from '${path}';`))];
-  if (frame) imports.unshift("import { useEffect, useState } from 'react';");
-  const begin = frame ? "  const [folded, setFolded] = useState(false);\n  // On a small screen the menu begins folded in.\n  useEffect(() => setFolded(matchMedia('(max-width: 720px)').matches), []);\n" : '';
+  imports.unshift(`import { useEffect, useRef${frame ? ', useState' : ''} } from 'react';`, "import { glide } from './parts/glide';");
+  const move = `  const page = useRef<HTML${frame ? 'Div' : ''}Element>(null);\n  // What opens, closes or moves on the page glides there.\n  useEffect(() => glide(page.current), []);\n`;
+  const begin = move + (frame ? "  const [folded, setFolded] = useState(false);\n  // On a small screen the menu begins folded in.\n  useEffect(() => setFolded(matchMedia('(max-width: 720px)').matches), []);\n" : '');
   return `${next ? "'use client';\n\n" : ''}${imports.join('\n')}
 import * as data from './dashboard-data';
 import './parts/font.css';
@@ -359,7 +360,7 @@ export function tell({ folder, written, kept, imports, own, install, loose, tigh
     if (fixed) lines.push(`- ${fixed}: drawn for 720 px and more. On a phone let it be pushed sideways, or show a list there.`);
     if (loose.length) lines.push(`- In the project, but not on the page, because the data has nothing for them or they belong inside something else: ${loose.map(({ component, path }) => `${component} from '${path}'`).join(', ')}.`);
   } else {
-    lines.push('Use them:', "  import './parts/font.css';", "  import './parts/theme.css';", ...imports.map(({ component, path }) => `  import { ${component} } from '${path}';`), `"${command} guide ${[...new Set(imports.map(({ part }) => part.id))].join(' ')}" shows the props.`);
+    lines.push('Use them:', "  import './parts/font.css';", "  import './parts/theme.css';", ...imports.map(({ component, path }) => `  import { ${component} } from '${path}';`), 'What opens, closes or moves glides there with glide(element) from ./parts/glide, one call in an effect for the whole page.', `"${command} guide ${[...new Set(imports.map(({ part }) => part.id))].join(' ')}" shows the props.`);
   }
   return lines.join('\n');
 }

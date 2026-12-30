@@ -33,6 +33,7 @@ Then ask your AI: *"Build a dashboard for my hotel with 40 rooms."*
 | **AI slop purple** | 14 colour pairs or your own colour, from a quiet white page to a bold one |
 | **One look, take it or leave it** | Swap any part for another design. The rest of the page stays |
 | **Pretty until real data comes in** | Long names, empty screens, loading and the keyboard are part of the design, not a job for later |
+| **Pages that jump at every click** | What opens, closes or moves glides there. One small file does it for the whole page, and it is still for people who asked for less motion |
 | **Fighting a component library** | The code lands in your project and belongs to you. Nothing to depend on but React |
 
 ## Make it yours
@@ -93,7 +94,7 @@ Each time only what you name changes.
 
 Four messages, four different pages. The skill tells your AI to find out what the work is before it picks a design. A hotel has rooms, a repair shop has jobs that move from stage to stage, a delivery company has vans that run late. What no design can show, like the plan of the rooms or the bike, it draws itself in the same look.
 
-<sub>Claude Code built each page from the message under it, with this skill, in 7 to 11 minutes. We asked it to look at its page and fix what is wrong. Afterwards we fixed one fault in a design of ours, a number that was hard to read. The names and numbers are its own examples.</sub>
+<sub>Claude Code built each page from the message under it, with this skill, in 7 to 11 minutes. We asked it to look at its page and fix what is wrong. Afterwards we fixed one fault in a design of ours, a number that was hard to read, and added the smooth motion that every new page has now. The names and numbers are its own examples.</sub>
 
 ## Look through the parts
 
@@ -249,7 +250,7 @@ import { StatSoft } from './parts/stat/soft';
 
 **Is it really free?** Yes, under the MIT licence. Use it at work, change it, sell what you build with it.
 
-**What lands in my project?** A folder called `parts` with plain React and CSS. One table is 7 files and 55 KB, fonts included. A file that you changed stays as you left it, unless you say otherwise.
+**What lands in my project?** A folder called `parts` with plain React and CSS. One table is 8 files and 74 KB, fonts included. A file that you changed stays as you left it, unless you say otherwise.
 
 **Does it get along with Tailwind?** Yes. The parts bring their own CSS. We built the same pages with and without Tailwind 4, and they look the same.
 

@@ -113,7 +113,7 @@ For forms, windows and pages of their own: `breadcrumbs`, `page-numbers`, `accor
 ## Colours
 
 - Set one colour, `--ui-brand`, and nothing else. The parts work out their other colours from it. Take the company's, or one that fits the business, not blue or purple out of habit. A brown that turns pink when it is pale needs more yellow.
-- Dark is `data-theme="dark"` on `<html>`. To follow the reader's system, set it from `matchMedia` in `index.html`.
+- Dark is `data-theme="dark"` on `<html>`.
 - Do not restyle parts from outside. Take another design of the same part.
 - For something of your own on the page use the names in `parts/theme.css`: `--ui-page` behind everything, `--ui-card` for surfaces, `--ui-text` and `--ui-muted` for words, `--ui-c1` for what is chosen or done, `--ui-c4` only for what needs a look.
 - Colour never speaks alone, a word or sign says it too. Words need 4.5 to 1 against what is behind them.
@@ -124,6 +124,6 @@ For forms, windows and pages of their own: `breadcrumbs`, `page-numbers`, `accor
 - **Data from nowhere.** Example data looks like this business: real kinds of names, prices, times and units from its country, no "John Doe", no round numbers everywhere. Say in a comment that it is made up.
 - **Dates that do not fit.** All parts speak about the same day, and nothing finished lies in the future.
 - **Dead ends.** Every link and button leads somewhere or is not there. Set `selectable: false` on a table unless something happens with the picked rows.
-- **Decoration:** gradients, glowing edges, emoji as icons, capitals for small headings, cards inside cards, an animation when the page opens.
+- **Decoration:** gradients, glowing edges, emoji as icons, capitals for small headings, cards inside cards, an animation when the page opens. What opens or moves glides already (`parts/glide.ts`).
 - **Words for programmers.** People say "Not paid yet", not "Status: pending".
 - **One language.** Set `locale` and `currency` on every part that takes them, and `labels` when the page is not in English.
