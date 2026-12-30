@@ -35,6 +35,7 @@ function designsOf(part) {
   return [
     `${part.name} (${part.id}). ${part.job} To look at: ${shop.replace(/\/$/, '')}/${part.id}`,
     ...part.designs.map((design) => `- ${short(part, design)}${named(design)}, ${design.free ? 'free' : 'paid'}, from ${design.least} px${design.phone ? '' : ', not for a phone'}. ${[design.idea, design.good].filter(Boolean).join(' ')}`),
+    ...(part.also ? [`Other kinds of chart for the same numbers: ${part.also}. The title, the unit and the data stay as they are. Say so first if the new chart leaves out the total or shows per cent.`] : []),
   ].join('\n');
 }
 

@@ -1,6 +1,6 @@
 # List
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/list
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/list
 
 Four designs for a list of things that need somebody: orders, requests, tickets. A press on an entry opens it, and what it needs is a button. All take the same props, so you change the design by changing one import.
 

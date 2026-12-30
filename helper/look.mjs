@@ -39,7 +39,10 @@ export const yellow = (name, hex) => { const hue = toLch(hex)[2]; return hue > 1
 const step = (light, most) => `oklch(from var(--ui-brand) ${light} min(c, ${most}) h)`;
 // What the everyday designs take
 const steps = (...n) => `  --ui-accent: var(--ui-c1);\n  --ui-up: 0 10px 26px color-mix(in srgb, var(--ui-c1) 20%, transparent);\n  --ui-on-accent: var(--ui-on-c1);\n${['ice', 'mist', 'edge', 'hair'].map((name, at) => `  --ui-${name}: ${step(n[at * 2], n[at * 2 + 1])};\n`).join('')}`;
+// The coral that asks for attention is nearly the second colour when yours is red or orange. There it is a gold, and mistakes keep the coral
+const GOLD = { light: '#ffb52e', dark: '#ffc24a' }, isRed = ([, c, hue]) => c > 0.04 && hue > 0.08 && hue < 1.14;
 const own = (brand) => { const [light, most, hue] = toLch(brand), shown = (l) => +toLch(toHex(l, most, hue))[1].toFixed(4); // the strength a screen can show at this lightness
+  const gold = (mode, bad, soft) => (isRed([light, most, hue]) ? `  --ui-c4: ${GOLD[mode]};\n  --ui-bad: ${bad};\n  --ui-bad-soft: ${soft};\n` : '');
   return `/* Your own colour. All others follow from it, so change it here and everything follows. */
 :root,
 [data-theme='light'] {
@@ -48,15 +51,15 @@ const own = (brand) => { const [light, most, hue] = toLch(brand), shown = (l) =>
   --ui-c2: ${step(0.7, Math.min(0.16, shown(0.7)))};
   --ui-c3: ${step(0.87, 0.07)};
   --ui-c5: ${step(0.21, Math.min(0.09, shown(0.21)))};
-  --ui-page: ${step(0.952, 0.008)};
+${light < 0.32 ? `  --ui-fifth: ${step(0.44, 0.09)}; /* your colour is nearly black, so the fifth of several series is lighter */\n` : ''}${gold('light', 'color-mix(in oklab, #ff6a45 45%, var(--ui-text))', 'color-mix(in oklab, #ff6a45 14%, var(--ui-card))')}  --ui-page: ${step(0.952, 0.008)};
   --ui-card-2: ${step(0.957, 0.01)};
 ${steps(0.87, 0.07, 0.965, 0.018, 0.62, 0.1, 0.85, 0.035)}${Object.entries({ ...yellow('c1', brand), ...yellow('c2', brand), ...dim('brand', brand), ...dim('c1', brand), ...dim('c2', brand) }).map(([name, value]) => `  --ui-${name}: ${value};\n`).join('')}}
 [data-theme='dark'] {
   --ui-brand: ${brand};
   --ui-c1: oklch(from var(--ui-brand) clamp(0.5, l, 0.56) min(c, ${Math.min(0.24, shown(Math.min(0.56, Math.max(0.5, light))))}) h);
   --ui-c2: ${step(0.77, Math.min(0.12, shown(0.77)))};
-  --ui-c5: ${step(0.5, Math.min(0.08, shown(0.5)))};
-  --ui-button: ${step(0.946, 0.013)};
+  --ui-c5: ${step(0.37, Math.min(0.08, shown(0.37)))};
+${light < 0.32 ? '  --ui-fifth: var(--ui-c5);\n' : ''}${gold('dark', '#ff7d5a', 'oklch(from #ff7d5a calc(l * 0.37) calc(c * 0.275) calc(h - 26.5))')}  --ui-button: ${step(0.946, 0.013)};
   --ui-page: ${step(0.175, 0.02)};
   --ui-card: ${step(0.22, 0.035)};
   --ui-card-2: ${step(0.285, 0.055)};

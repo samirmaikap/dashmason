@@ -1,6 +1,6 @@
 # Steps
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/steps
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/steps
 
 Three designs for a card that shows how far something is: what is done, what is now, what is to come. All take the same props, so you change the design by changing one import.
 

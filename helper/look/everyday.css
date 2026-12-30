@@ -1173,7 +1173,12 @@
   background: var(--ui-ice);
 }
 :root .bar-chart:not(.bar-everyday) .is-5 {
-  --part: var(--ui-c5);
+  --part: var(--ui-fifth, var(--ui-c5));
+}
+:root .pie .is-5,
+:root .made .is-5,
+:root .area-layers-daily [data-tone='5'] {
+  --own: var(--ui-fifth, var(--ui-c5));
 }
 :root .line-soft .line-area {
   fill: var(--ui-ice);
@@ -1194,11 +1199,11 @@
 :root .area-layers-daily [data-tone='3'] {
   --own: light-dark(oklch(from var(--ui-brand) 0.864 min(c, 0.066) h), oklch(from var(--ui-brand) 0.944 min(c, 0.027) h));
 }
-:root .pie-everyday .is-5,
-:root .made-everyday .is-5,
-:root .area-layers-daily [data-tone='5'] {
-  --own: light-dark(oklch(from var(--ui-brand) 0.215 min(c, 0.085, 0.215 * var(--ui-brand-dim, 1)) h), oklch(from var(--ui-brand) 0.518 min(c, 0.095, 0.518 * var(--ui-brand-dim, 1)) h));
-  --on-own: #fff;
+:root .line-several-everyday .is-3 {
+  --own: light-dark(oklch(from var(--edge) min(l, 0.6) c h), oklch(from var(--edge) max(l, 0.66) c h));
+}
+:root .line-several-everyday .is-5 {
+  --own: light-dark(var(--ui-fifth, var(--ui-c5)), var(--ui-button));
 }
 :root .build-everyday {
   --deep: light-dark(color-mix(in oklab, oklch(from var(--ui-brand) 0.215 min(c, 0.085, 0.215 * var(--ui-brand-dim, 1)) h) 42%, var(--ui-accent)), oklch(from var(--ui-accent) 0.46 0.2 h));

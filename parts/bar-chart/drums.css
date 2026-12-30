@@ -1,7 +1,4 @@
-/* Drums: every slice has a lit rim, and a drum throws its shadow on the one behind it. */
-.bar-ground.is-behind {
-  opacity: 0.42;
-}
+/* Drums: every slice has a lit rim. */
 .bar-slice {
   fill: var(--part);
 }

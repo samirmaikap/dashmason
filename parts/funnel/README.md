@@ -1,6 +1,6 @@
 # Where people drop out
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/funnel
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/funnel
 
 After which step do most people leave, and how many come to the end? From a visit to an order, from a search to a booking, from a sign-up to a subscription. Three designs with the same props, so you swap one for another by changing the import.
 

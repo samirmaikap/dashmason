@@ -1,6 +1,6 @@
 # Dropdown
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/dropdown
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/dropdown
 
 Four designs for a field in which you choose one thing from a list. All take the same props, so you change the design by changing one import.
 

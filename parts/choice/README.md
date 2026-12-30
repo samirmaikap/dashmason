@@ -1,6 +1,6 @@
 # Checkbox and radio
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/choice
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/choice
 
 Four designs of the same thing: a list to pick from. Several can be picked (boxes, "Select all" and a total), or only one (radios). All take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
 

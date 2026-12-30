@@ -1,6 +1,6 @@
 # What hangs on what
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/network
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/network
 
 One part in the middle, what comes into it, what hangs on it, and what hangs on that: orders between the shop and the label printer, bookings, requests to a server. One look says what stands still and who waits for it. Three designs with the same props, so you swap one for another by changing the import.
 

@@ -1,6 +1,6 @@
 # Alert message
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/alert
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/alert
 
 Four designs that tell what just happened, what is under way and what went wrong. Eight of them stand right where it happened: at the end of the row, or under the menu. The three everyday ones are a list. All take the same props, so you change the design by changing one import.
 

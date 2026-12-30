@@ -1,6 +1,6 @@
 # One figure
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/stat-one
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-one
 
 Three designs for one important figure and how it came about during the day. All take the same props, so you change the design by changing one import.
 

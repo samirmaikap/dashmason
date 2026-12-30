@@ -1,6 +1,6 @@
 # Avatar
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/avatar
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/avatar
 
 Three designs that show who works on something: a team, one of them in front, and who is here, away or only invited. All take the same props, so you change the design by changing one import.
 

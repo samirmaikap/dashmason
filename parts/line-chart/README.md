@@ -1,6 +1,6 @@
 # Line chart
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/line-chart
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/line-chart
 
 One line, or two to compare: today and yesterday, this year and last year. Four designs with the same props, so you swap one for another by changing the import.
 

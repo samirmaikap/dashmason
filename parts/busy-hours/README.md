@@ -1,6 +1,6 @@
 # Busy hours
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/busy-hours
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/busy-hours
 
 When is the most going on? Orders by day and hour, arrivals in a hotel, sign-ins in an app. One week, seven days with 24 hours each. Three designs with the same props, so you swap one for another by changing the import.
 

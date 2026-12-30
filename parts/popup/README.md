@@ -1,6 +1,6 @@
 # Popup
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/popup
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/popup
 
 Four designs for one step in the middle of a page: refund an order, add something to a booking, cancel a plan. All take the same props, so you change the design by changing one import.
 

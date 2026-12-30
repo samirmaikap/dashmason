@@ -1,6 +1,6 @@
 # Bill
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/bill
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/bill
 
 Four designs for the lines of an order, a stay or an invoice, with their total: you change how many and the price, take lines out and add new ones. All of them take the same props, so you change the design by changing one import.
 

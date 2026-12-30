@@ -1,6 +1,6 @@
 # Pie chart
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/pie
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/pie
 
 What a whole is made of: sales by channel, rooms by booking way, revenue by plan. Three designs with the same props, so you swap one for another by changing the import.
 

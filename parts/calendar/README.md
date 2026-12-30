@@ -1,6 +1,6 @@
 # Calendar
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/calendar
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/calendar
 
 A month and its weeks, with events that can be added, changed and moved: deliveries, bookings, releases. Four designs with the same props, so you swap one for another by changing the import.
 

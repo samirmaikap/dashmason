@@ -8,21 +8,21 @@ import './drums.css';
 
 const look = { height: 272, series: 5 };
 
-/** Drums: each bar is a drum, cut into its series. Each one stands in front of the one before. */
+/** Drums: each bar is a drum, cut into its series. They stand side by side, so none hides another. */
 export function BarDrums(props: BarChartProps) {
   const chart = useBarChart(props, look);
   const { bars, best, width, id, picked } = chart;
   const key = keyOf(chart);
   const height = chart.height - key.extra;
   const last = bars.length - 1;
-  const wide = Math.min(110, (width / bars.length) * 1.17);
+  // Between two drums there is always a gap of about a sixth of a drum
+  const wide = Math.min(110, width / (bars.length + last * 0.16));
   const pitch = last > 0 ? (width - wide) / last : width;
   const leftOf = (i: number) => (last > 0 ? i * pitch : (width - wide) / 2);
   const bow = Math.min(13, wide * 0.153);
   const floor = height - underFloor - bow;
 
-  // A drum hides the right side of the one before, so the name stands under what is left to see
-  const middle = (i: number) => leftOf(i) + wide / 2 - (i < last ? Math.max(0, wide - pitch) / 2 : 0);
+  const middle = (i: number) => leftOf(i) + wide / 2;
 
   return (
     <Card chart={chart} className="bar-drums">
@@ -34,7 +34,7 @@ export function BarDrums(props: BarChartProps) {
         <Blur chart={chart} id={`${id}shade`} by={5} />
         {bars.map(({ value, layers }, i) => (
           <g key={i} className={picked === null || picked === i ? 'bar-drum' : 'bar-drum is-faded'}>
-            <Drum id={id + i} blur={id} x={leftOf(i)} wide={wide} bow={bow} floor={floor} tall={(value / (best || 1)) * (floor - bow)} layers={layers} isFirst={i === 0} />
+            <Drum id={id + i} blur={id} x={leftOf(i)} wide={wide} bow={bow} floor={floor} tall={(value / (best || 1)) * (floor - bow)} layers={layers} />
           </g>
         ))}
       </Plot>
@@ -43,9 +43,9 @@ export function BarDrums(props: BarChartProps) {
   );
 }
 
-type DrumProps = { id: string; blur: string; x: number; wide: number; bow: number; floor: number; tall: number; layers: number[]; isFirst: boolean };
+type DrumProps = { id: string; blur: string; x: number; wide: number; bow: number; floor: number; tall: number; layers: number[] };
 
-function Drum({ id, blur, x, wide, bow, floor, tall, layers, isFirst }: DrumProps) {
+function Drum({ id, blur, x, wide, bow, floor, tall, layers }: DrumProps) {
   const middle = x + wide / 2;
   const top = floor - tall;
   const outline = drum(x, wide, top, floor, bow);
@@ -72,11 +72,7 @@ function Drum({ id, blur, x, wide, bow, floor, tall, layers, isFirst }: DrumProp
 
   return (
     <>
-      {isFirst ? (
-        <path className="bar-ground" d={oval(middle, floor + 3, wide / 2, bow)} filter={`url(#${blur}shade)`} />
-      ) : (
-        <path className="bar-ground is-behind" d={outline} filter={`url(#${blur}shade)`} />
-      )}
+      <path className="bar-ground" d={oval(middle, floor + 3, wide / 2, bow)} filter={`url(#${blur}shade)`} />
       {slices.map(({ colour, top, bottom }) => (
         <g key={colour} className={colour}>
           <path className="bar-slice" d={wall(x, wide, top, bottom, bow)} />

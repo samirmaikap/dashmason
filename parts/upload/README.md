@@ -1,6 +1,6 @@
 # File upload
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/upload
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/upload
 
 Three designs to collect photos or other files, up to six. All of them take the same props, so you change the design by changing one import.
 

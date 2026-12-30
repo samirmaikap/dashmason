@@ -1,6 +1,6 @@
 # Breadcrumbs
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/breadcrumbs
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/breadcrumbs
 
 Three designs for the path that shows where a page is. All of them take the same props, so you change the design by changing one import.
 

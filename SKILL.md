@@ -9,6 +9,8 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 
 `helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs no internet. With an MCP server the tools have the same names.
 
+**Is there no `helper/catalogue.json` beside this file?** The site this copy came from has left files out, and nothing here runs. Say so, get all of it with `npx skills add samirmaikap/dashmason`, and use that copy.
+
 **Is there an address with `?mix=` in it?** Somebody has put this dashboard together on the website. Give the whole address to `helper build "<address>"`: it writes every page as it stands there. Do not swap a design, leave a page out or lay one out anew. If the helper does not have some of its designs, it writes nothing and names them: tell the person which, and ask before you put others in their place. Go on with "After an address" below.
 
 **Is there a `dashboard.json` in the project?** Go on with "Extending a dashboard" below.
@@ -43,6 +45,8 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 - **Read `dashboard.json` first.** It holds the designs, the colours and the pages.
 - **A page more:** `helper page "Suppliers" "table, bar-chart"`. Parts without a design take those of this dashboard. A page that is there gets the parts added. `--data` brings your data.
 - **Another look:** `helper change table/soft chart=bar-chart/soft`, `helper change --colours berry --theme dark --amount quiet`. Calm to bold: `white`, `quiet`, `soft`, `full`. Ready pairs: red `ake` `china`, orange `blaze` `tangerine`, pink `berry`, yellow `cheddar`, green `summer`, teal `youth`, blue `phthalo` `magnolia` `papaya`, plum `frills` `twilight`, purple `cabbage`. Orange or yellow alone turns brown, so take a pair.
+- **Other charts:** whoever asks for them wants other kinds, not four times bars. `helper list bar-chart` ends with the parts that take the same numbers. Show two designs of the part and two of those, beside each other on a page that goes again afterwards: `helper page "Choices" "bar-chart/soft + bar-chart/drums | area-layers/soft + line-several/soft"`, all with the data of the chart that is there.
+- **A swap changes only the drawing.** Title, unit, days and data stay, and one series is not split to get more colours. Would another measure say more, or does the new chart leave out the total? Say so first. On one page alone: `helper add line-chart/nest`, then its name takes the place of the old one there. `helper change` is for all pages.
 - **What the project has changed stays.** Where the helper leaves a file alone, it prints the lines that belong in it: put them in. `--force` throws the changes of the project away, so ask first.
 - **Stay in the set.** No second table design, no other library. If no part fits, draw one: `own/claims` keeps a place for it, see "A part of your own".
 

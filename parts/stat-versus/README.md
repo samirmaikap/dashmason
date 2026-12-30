@@ -1,6 +1,6 @@
 # This week and last week
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/stat-versus
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-versus
 
 Three designs for two weeks beside each other. All take the same props, so you change the design by changing one import.
 

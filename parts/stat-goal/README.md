@@ -1,6 +1,6 @@
 # Against a goal
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/stat-goal
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-goal
 
 Three designs for one figure against its goal: will the month make it? All take the same props, so you change the design by changing one import.
 

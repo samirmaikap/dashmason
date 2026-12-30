@@ -1,6 +1,6 @@
 # Form fields
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/form-fields
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/form-fields
 
 Four designs for a short form. All of them take the same props, so you change the design by changing one import.
 

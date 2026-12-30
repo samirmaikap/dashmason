@@ -1,6 +1,6 @@
 # Who passed whom
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/rank-race
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/rank-race
 
 Best sellers month by month, rooms by nights sold, plans by revenue: who was first, who passed whom, and who fell behind. Three designs with the same props, so you swap one for another by changing the import.
 

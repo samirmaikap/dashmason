@@ -1,6 +1,6 @@
 # Status label
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/status
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/status
 
 Four designs that say how far something is: its payment, and its way to the customer. All take the same props, so you change the design by changing one import.
 

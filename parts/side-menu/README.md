@@ -1,6 +1,6 @@
 # Side menu
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/side-menu
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/side-menu
 
 Four designs for the menu at the side of a dashboard. All take the same props, so you change the design by changing one import.
 

@@ -1,6 +1,6 @@
 # Menu
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/menu
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/menu
 
 Four designs for the actions behind a button "More", or behind three dots in every row of a table or a list. All take the same props, so you change the design by changing one import.
 

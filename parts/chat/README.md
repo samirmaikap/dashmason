@@ -1,6 +1,6 @@
 # Chat
 
-In this project: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/chat
+Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/chat
 
 Four designs for the talk about an order, a stay or a ticket. The client and the team write in one place, and you always see who can read what you write. All of them take the same props, so you change the design by changing one import.
 

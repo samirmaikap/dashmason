@@ -1,6 +1,6 @@
 # Map
 
-In this project: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not in it. To look at: https://dashmason.com/map
+Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/map
 
 Three designs for what happens where: orders, guests or customers on a map, or the round of a van through a town. All of them take the same props, so you change the design by changing one import.
 
