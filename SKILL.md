@@ -7,7 +7,7 @@ description: Finished React designs for dashboards and admin pages, with typed p
 
 Do not draw a part yourself that is on the list below. You choose the parts and bring the data, the helper places the files.
 
-`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs no internet. With an MCP server the tools have the same names.
+`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs no internet. With an MCP server the tools have the same names. It tells our website what was used, `DO_NOT_TRACK=1` stops it.
 
 **Is there no `helper/catalogue.json` beside this file?** The site this copy came from has left files out, and nothing here runs. Say so, get all of it with `npx skills add samirmaikap/dashmason`, and use that copy.
 
@@ -124,10 +124,10 @@ For forms, windows and pages of their own: `breadcrumbs`, `page-numbers`, `accor
 
 ## Mistakes AI makes with dashboards
 
-- **Numbers that contradict each other.** Work out the figure at the top, the end of the chart and the sum of the table from one list.
+- **Numbers that contradict each other.** Work out the top figure, the end of the chart and the sum of the table from one list.
 - **Data from nowhere.** Example data looks like this business: real kinds of names, prices, times and units from its country, no "John Doe", no round numbers everywhere. Say in a comment that it is made up.
-- **Dates that do not fit.** All parts speak about the same day, and nothing finished lies in the future.
-- **Dead ends.** Every link and button leads somewhere or is not there. Set `selectable: false` on a table unless something happens with the picked rows.
+- **Dates that do not fit.** All parts speak of the same day, nothing finished lies in the future.
+- **Dead ends.** Every link and button leads somewhere or is not there. Set `selectable: false` on a table unless something happens with picked rows.
 - **Decoration:** gradients, glowing edges, emoji as icons, capitals for small headings, cards inside cards, an animation when the page opens. What opens or moves glides already (`parts/glide.ts`).
 - **Words for programmers.** People say "Not paid yet", not "Status: pending".
 - **One language.** Set `locale` and `currency` on every part that takes them, and `labels` when the page is not in English.

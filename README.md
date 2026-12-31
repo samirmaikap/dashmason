@@ -263,7 +263,8 @@ import { StatSoft } from './parts/stat/soft';
 - It needs a browser from the second half of 2024 or later: Chrome 123, Safari 17.5, Firefox 128.
 - With TypeScript it needs `"lib": ["ES2023", "DOM", "DOM.Iterable"]` or newer in `tsconfig.json`. New projects of Vite and Next.js have that.
 - It is made for the web. Most parts work from 340 px wide. These need 720 px: who may do what, board, time plan, calendar, bill lines, file viewer and comments and chat. `list <part>` also names the designs that are not for a phone. All of them write from left to right only.
-- The 244 designs here are complete. They need no key, no account and no internet. [dashmason.com](https://dashmason.com) also shows 387 paid designs. They cannot be bought yet, and this page will say when they can.
+- The 244 designs here are complete. They need no key and no account, and they work without internet. [dashmason.com](https://dashmason.com) also shows 387 paid designs. They cannot be bought yet, and this page will say when they can.
+- **It counts its use.** Each time the skill adds, builds or changes something, it tells dashmason.com which of these it did, the names of the designs, the style and its version. We want to know which designs people like. Your data, your texts, your file names and the name of your project are never in it, see [privacy](https://dashmason.com/privacy). `DO_NOT_TRACK=1` switches it off.
 
 Missing a part or a chart? [Tell us](https://github.com/samirmaikap/dashmason/issues) what your business does.
 

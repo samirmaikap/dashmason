@@ -41,7 +41,10 @@ ${worn.length > 1 ? `--style ${worn[1].padEnd(9)} a style of the website, clean 
 --industry hospitality
                   the words of the example data (build, change)
 --icons name      the package the icons come from, lucide-react without it (build, page)
---force           also replaces files that you have changed`;
+--force           also replaces files that you have changed
+
+After add, build, page and change it tells our website which of these it was, the designs, the style and its version.
+Nothing of your project goes along. DO_NOT_TRACK=1 switches that off.`;
 
 try {
   const { values, positionals } = parseArgs({

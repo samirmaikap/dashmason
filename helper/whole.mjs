@@ -8,6 +8,7 @@ import { Wrong, add as addDesigns, baseOf, build as buildPage, camel, columnsOf,
 import { Code, propsOf, readPacks, signOf, titleOf } from './example.mjs';
 import { AMOUNTS, cornersOf, pairs, recoloured, styles } from './look.mjs';
 import { PAGES, chosenIn, like, mixOf } from './pages.mjs';
+import { used } from './used.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { version } = JSON.parse(readFileSync(join(here, '../package.json'), 'utf8'));
@@ -97,6 +98,8 @@ const PART = { menu: 'side-menu', head: 'header' }, KEY = { 'side-menu': 'menu',
 const about = ({ part, design }) => ({ part: part.id, name: design.name, daily: design.name.startsWith('everyday-'), free: !!design.free, least: design.room });
 
 const full = (part, name) => (part === 'chart' ? name : `${part}/${name}`);
+/** The names of designs, for the count of what is used. A part of the project's own stays out of it. */
+const namesOf = (list) => list.filter(({ own }) => !own).map(({ part, design }) => `${part.id}/${design.name}`);
 
 /** Every design once, so two of them can be compared. */
 const every = new Map();
@@ -418,6 +421,7 @@ const LOOK = 'parts/look.css', lookOfState = ({ style, colours, amount }) => ({ 
 export async function add(designs, where) {
   const home = place(where), found = existsSync(join(home, FILE)) ? load(where.project ?? '.', relative(resolve(where.project ?? '.'), home) || '.') : undefined;
   const report = await addDesigns(designs, { ...where, style: found?.state.style }), { folder } = report, file = join(folder, LOOK);
+  await used('add', namesOf(designs), found?.state.style);
   if (!found || !existsSync(file)) return report;
   const { state } = found, now = readFileSync(file, 'utf8'), next = lookFile(lookOfState(state), folder);
   if (now !== next) untouched(now) ? (writeFileSync(file, next), report.written.push(file)) : report.kept.push(file);
@@ -603,6 +607,7 @@ export async function build(mix, data, options = {}) {
     state.pages = there.state.pages.map((entry) => (entry.page && entry.title === titleOf(packs(), there.state.industry, entry.page) ? { ...entry, title: titleOf(packs(), look.industry, entry.page) } : entry));
   }
   const report = await move(project, folder, there?.state, state, { force });
+  await used('build', namesOf(readMix(read.mix)), look.style);
   return tell({ ...report, first: !there, start: start(project, folder) });
 }
 
@@ -617,6 +622,7 @@ async function single(mix, read, data, { brand, style, theme, amount, industry, 
   if (there?.state.single) state.pages.push(...there.state.pages.slice(1)), state.single = there.state.single;
   const report = await buildPage(list, data, { ...options, theme: look.theme, look: lookOfState(look) });
   if (Object.keys(designs).length) writeAll(folder, [[FILE, saved(state)]]);
+  await used('build', namesOf(list), look.style);
   return tellPage(report);
 }
 
@@ -650,6 +656,7 @@ export async function page(title, parts, data, options = {}) {
     if (strange.length) throw new Wrong(`The data has props for ${strange.join(', ')}, but the page has no such part. It has: ${there.join(', ')}.`);
   }
   const report = await move(project, folder, state, next, { force, icons, data: rows });
+  await used('page', readParts(entry.parts).filter(({ own }) => !own).map(({ chart, part, design }) => (chart ? next.designs.chart : full(part.id, design?.name ?? next.designs[part.id] ?? next.designs.chart?.split('/')[1]))), next.style);
     if (state.single === 'menu') report.hand = [`In dashboard-data.tsx, in the menu: { label: '${entry.title.replace(/[\\']/g, '\\$&')}', href: '#${entry.id}' },`, "In dashboard.tsx: import { useAddress } from './pages/address';", `  import { ${entry.component} } from './pages/${entry.id}';`, '  const address = useAddress();', `  {address === '#${entry.id}' ? <${entry.component} /> : <>the parts that stand there now</>}`];
   return tell({ ...report, page: entry, more: at >= 0, start: state.single === 'menu' ? {} : state.single ? start(project, folder, 'Frame', 'frame') : start(project, folder) });
 }
@@ -689,6 +696,7 @@ export async function change(designs, options = {}) {
   const swaps = state.single ? Object.keys(next.designs).filter((part) => state.designs[part] && state.designs[part] !== next.designs[part]).map((part) => [get(full(part, state.designs[part])), get(full(part, next.designs[part]))]) : [];
   if (JSON.stringify(next) === JSON.stringify(state)) throw new Wrong('This changes nothing. Name a design such as table/soft, or a style, colours, theme or amount.');
   const report = await move(project, folder, state, next, { force, more: swaps.map(([, now]) => now) });
+  await used('change', namesOf(designs.map((name) => findDesign(name.replace(/^chart=/i, '')))), next.style);
   // The one page takes its designs by their own names, so they are changed there, and nothing else
   for (const [{ part: { id }, design: old }, { design: now }] of swaps) {
     for (const file of ['dashboard.tsx', 'dashboard-data.tsx']) {
