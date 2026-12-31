@@ -13,7 +13,8 @@
 /* The third and the fifth colour are darker here: a pale line on a pale block could not be seen */
 .line-several-everyday .is-3 {
   --own: var(--edge);
-  --on-own: var(--ui-on-c2);
+  /* Its words are dark, black where it is a little darker, and white where it is too dark for black */
+  --on-own: oklch(from var(--own) calc(clamp(0, (0.576 - l) * 999, 1) + clamp(0, (l - 0.586) * 14, 0.21)) min(c, clamp(0, (l - 0.586) * 6, 0.034)) h);
 }
 .line-several-everyday .is-5 {
   --own: var(--ui-button);

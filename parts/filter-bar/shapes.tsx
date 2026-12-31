@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { soften } from '../shape';
 import { initials } from './shared';
 import type { Entry, Shown } from './shared';
 
@@ -42,9 +43,9 @@ export function outline(corners: Corner[], radius = 0) {
   return `${parts.join('')}Z`;
 }
 
-/** A box with round corners: one radius, or four clockwise from the top left. */
+/** A box with round corners: one radius, as round as the style wants it, or four of its own clockwise from the top left. */
 export const box = (x: number, y: number, w: number, h: number, radius: number | [number, number, number, number]) => {
-  const [a, b, c, d] = typeof radius === 'number' ? [radius, radius, radius, radius] : radius;
+  const [a, b, c, d] = typeof radius === 'number' ? Array<number>(4).fill(soften(radius)) as [number, number, number, number] : radius;
   return outline([[x, y, a], [x + w, y, b], [x + w, y + h, c], [x, y + h, d]]);
 };
 
@@ -58,7 +59,7 @@ export function Stage({ height, width, back, front, children }: { height: number
   const id = useId();
   return (
     <div data-stage style={{ height: round(height), width }}>
-      <svg style={{ '--over': `url(#${id})` } as CSSProperties} aria-hidden="true">
+      <svg data-ui-edge="" style={{ '--over': `url(#${id})` } as CSSProperties} aria-hidden="true">
         {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing */}
         <filter id={id} x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feDropShadow data-shade dx="0" dy="1" stdDeviation="5" />

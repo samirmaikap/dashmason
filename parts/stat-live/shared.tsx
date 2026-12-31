@@ -28,10 +28,10 @@ function usePassed(now: string) {
 }
 
 /** Everything the drawings need: the hour in words, and the moment somebody picked. */
-export function useLive(props: LiveProps, isEach?: (count: number) => boolean) {
+export function useLive(props: LiveProps) {
   const id = useId();
   const passed = usePassed(props.now);
-  const hour = useMemo(() => readHour(props, passed, isEach), [props, passed, isEach]);
+  const hour = useMemo(() => readHour(props, passed), [props, passed]);
   const [own, setOwn] = useState(props.defaultSelected ?? null);
   const [stop, setStop] = useState<string | null>(null);
 

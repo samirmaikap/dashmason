@@ -1,7 +1,5 @@
 .cal-two-tone {
   --inset: 6px;
-  --round-left: 16px 5px 5px 16px;
-  --round-right: 5px 16px 16px 5px;
 }
 
 /* The head */
@@ -11,14 +9,14 @@
 }
 .cal-two-tone .cal-button .cal-icon {
   width: 48px;
-  border-radius: var(--round-left);
+  border-radius: 16px 5px 5px 16px;
   background: var(--pale);
 }
 .cal-two-tone .cal-text {
   display: flex;
   align-items: center;
   padding: 0 18px 0 16px;
-  border-radius: var(--round-right);
+  border-radius: 5px 16px 16px 5px;
   background: var(--ui-card-2);
 }
 .cal-two-tone .cal-button.is-main .cal-text {
@@ -36,7 +34,7 @@
   gap: 3px;
 }
 .cal-two-tone .cal-pages :last-child .cal-icon {
-  border-radius: var(--round-right);
+  border-radius: 5px 16px 16px 5px;
 }
 .cal-two-tone .cal-button.is-word {
   align-items: center;
@@ -44,11 +42,11 @@
   background: var(--pale);
 }
 .cal-two-tone .cal-views button {
-  border-radius: var(--round-left);
+  border-radius: 16px 5px 5px 16px;
   background: var(--pale);
 }
 .cal-two-tone .cal-views button:last-child {
-  border-radius: var(--round-right);
+  border-radius: 5px 16px 16px 5px;
 }
 .cal-two-tone :is(.cal-views button, .cal-button.is-word):hover {
   background: var(--ui-c2);
@@ -196,7 +194,7 @@
   display: flex;
   align-items: center;
   padding: 0 14px;
-  border-radius: var(--round-left);
+  border-radius: 16px 5px 5px 16px;
   background: var(--ui-c1);
   color: var(--ui-on-c1);
   font-size: 15px;
@@ -205,7 +203,7 @@
 .cal-two-tone .cal-field :is(input, select, output) {
   height: 52px;
   padding: 0 14px 0 16px;
-  border-radius: var(--round-right);
+  border-radius: 5px 16px 16px 5px;
   background: var(--ui-card-2);
   line-height: 52px;
 }
@@ -234,7 +232,7 @@
 }
 .cal-two-tone .cal-window li .cal-icon {
   width: 48px;
-  border-radius: var(--round-left);
+  border-radius: 16px 5px 5px 16px;
 }
 .cal-two-tone .cal-window li .cal-text {
   display: block;

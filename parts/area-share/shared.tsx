@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { fill, readShares } from './data';
 import type { AreaShareProps } from './data';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { AreaShareProps, ShareLabels, SharePoint, ShareSeries } from './data';

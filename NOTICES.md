@@ -3,6 +3,15 @@
 The designs, their code and the helper are under the MIT licence in `LICENSE`. These are not ours:
 
 - **Figtree**, the font, in `parts/figtree.woff2` and `parts/figtree-ext.woff2`. Copyright 2022 The Figtree Project Authors, https://github.com/erikdkennedy/figtree. SIL Open Font License 1.1, in full below.
+- **Hanken Grotesk**, the font of a style, in `helper/font/hanken-grotesk.woff2` and `helper/font/hanken-grotesk-ext.woff2`. Copyright 2021 The Hanken Grotesk Project Authors, https://github.com/marcologous/hanken-grotesk. SIL Open Font License 1.1, as Figtree.
+- **Geist**, the font of a style, in `helper/font/geist.woff2` and `helper/font/geist-ext.woff2`. Copyright 2024 The Geist Project Authors, https://github.com/vercel/geist-font. SIL Open Font License 1.1, as Figtree.
+- **Plus Jakarta Sans**, the font of a style, in `helper/font/plus-jakarta-sans.woff2` and `helper/font/plus-jakarta-sans-ext.woff2`. Copyright 2020 The Plus Jakarta Sans Project Authors, https://github.com/tokotype/PlusJakartaSans. SIL Open Font License 1.1, as Figtree.
+- **Bricolage Grotesque**, the font of a style, in `helper/font/bricolage-grotesque.woff2` and `helper/font/bricolage-grotesque-ext.woff2`. Copyright 2022 The Bricolage Grotesque Project Authors, https://github.com/ateliertriay/bricolage. SIL Open Font License 1.1, as Figtree.
+- **Instrument Sans**, the font of a style, in `helper/font/instrument-sans.woff2` and `helper/font/instrument-sans-ext.woff2`. Copyright 2022 The Instrument Sans Project Authors, https://github.com/Instrument/instrument-sans. SIL Open Font License 1.1, as Figtree.
+- **Newsreader**, the font of a style, in `helper/font/newsreader.woff2` and `helper/font/newsreader-ext.woff2`. Copyright 2020 The Newsreader Project Authors, http://github.com/productiontype/Newsreader. SIL Open Font License 1.1, as Figtree.
+- **Nunito**, the font of a style, in `helper/font/nunito.woff2` and `helper/font/nunito-ext.woff2`. Copyright 2014 The Nunito Project Authors, https://github.com/googlefonts/nunito. SIL Open Font License 1.1, as Figtree.
+- **Fredoka**, the font of a style, in `helper/font/fredoka.woff2` and `helper/font/fredoka-ext.woff2`. Copyright 2016 The Fredoka Project Authors, https://github.com/hafontia/Fredoka-One. SIL Open Font License 1.1, as Figtree.
+- **Sora**, the font of a style, in `helper/font/sora.woff2` and `helper/font/sora-ext.woff2`. Copyright 2019 The Sora Project Authors, https://github.com/sora-xor/sora-font. SIL Open Font License 1.1, as Figtree.
 - **React**, which the designs run on. It is not in this project, your own project brings it. MIT licence, Meta Platforms, Inc. and affiliates.
 - **Model Context Protocol SDK** and **zod**, which only the MCP server uses. They are not in this project, npm fetches them. Both MIT licence.
 

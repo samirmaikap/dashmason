@@ -62,24 +62,26 @@ The words in `labels`, with what is put into them:
 | `still`, `start`, `fresh`, `out` | `Still in place {place}`, `Starts in place {place}`, `New, in place {place}`, `Not in the ranking` |
 | `and`, `more` | `{names} and {last}`, `{count} more` |
 | `empty`, `hint` | `Nothing sold yet`, `The first sales bring the first places.` |
+| `fell`, `climbed` | `Fell since {time}`, `Climbed since {time}`, only in Nudge |
 | `noNumber` | `No number`, only in Soft, Sheet and Two-tone |
-| `names`, `times`, `spoken`, `spokenOut` | for screen readers: `Product`, `Time`, `{name}, place {place}, {amount}`, `{name}, no number` |
+| `names`, `times`, `spoken`, `spokenOut`, `changed` | for screen readers: `Product`, `Time`, `{name}, place {place}, {amount}`, `{name}, no number`, and in Nudge `{change} since {time}` |
 
 ## How it counts
 
 - The largest amount has place 1. Two with the same amount get two places: the one that comes first in your list has the better one, in every design.
 - A zero has a place, the last one. `null`, or a time that is missing, has none, and the line breaks there.
 - "Passed" compares with the time just before. Whoever was not there then is new.
+- In Nudge the push and its number compare with the first time. Who has no number then is compared with the first time that has one.
 
-Pressing a name chooses it, and pressing a time shows how it stood then. In the drawing itself every ball, disc and place can be pressed too. The names and the times each take one press of Tab, and the arrow keys, Home and End go through them.
+Pressing a name chooses it, and pressing a time shows how it stood then. In the drawing itself every disc and place can be pressed too. The names and the times each take one press of Tab, and the arrow keys, Home and End go through them.
 
 ## What it cannot do
 
 - Shared places: 1, 2, 2, 4 does not exist here.
 - Places that you count yourself. Give amounts, or points that are higher for a better place.
-- Amounts below zero have a place, but no height in Hoops and only a point in Beads. The words say the real amount.
-- Many rows: 7 look best and 12 still work. In Hoops thin discs have no room for their name, and a press on one says it above. In Lock you only read the ones next to the chosen one.
-- Many times in a narrow box: the drawing then moves sideways, and the chosen time can always be seen. A thin column in Hoops writes only the first letter of a month.
+- Amounts below zero have a place, but no height in Hoops and no disc in Nudge, and the same goes for a zero. The words say the real amount.
+- Many rows: 7 look best and 12 still work. In Hoops thin discs have no room for their name, and a press on one says it above. In Nudge they have it at their side, only very long names in a box under 480 px can go without. In Lock you only read the ones next to the chosen one.
+- Many times in a narrow box: the drawing then moves sideways, in Nudge only the row of times, and the chosen time can always be seen. A thin column in Hoops writes only the first letter of a month.
 - Long names are broken into lines and then cut short with dots. The whole name stands above when it is chosen, and shows when you point at it.
 - Quarters and weeks as such. Give the first day of the week, or the first month of the quarter.
 - A second period to compare with, a target, or loading and error states.

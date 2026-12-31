@@ -10,7 +10,7 @@ export type BarUpDownPoint = {
 export type BarUpDownSeries = { name: string; points: BarUpDownPoint[] };
 
 export type BarUpDownLabels = {
-  /** Two-tone: all that was won, and all that was lost. */
+  /** Two-tone: all that was won, and all that was lost. Pawn counts them: '8 won, 4 lost'. */
   won: string;
   lost: string;
   /** There is no number for this month. */
@@ -193,6 +193,7 @@ export function readEntries(props: BarUpDownProps) {
     const amount = value === null ? { exact: labels.noData, round: '–', brief: '–' } : write(value);
     return { name, letter, date, when: date + today, value: value ?? 0, hasNumber: value !== null, tone: toneOf(value ?? 0, best), amount, spoken: `${spoken}${today}, ${amount.exact}` };
   });
+  const countOf = (side: 1 | -1, label: string) => `${new Intl.NumberFormat(locale).format(known.filter((value) => value * side > 0).length)} ${label.toLocaleLowerCase(locale)}`;
   const sumOf = (side: 1 | -1) => write(add(known.map((value) => (value * side > 0 ? value : 0))) ?? 0);
 
   return {
@@ -203,6 +204,8 @@ export function readEntries(props: BarUpDownProps) {
     worst: Math.max(0, ...known.map((value) => -value)),
     won: { label: labels.won, ...sumOf(1) },
     lost: { label: labels.lost, ...sumOf(-1) },
+    /** '8 won, 4 lost' */
+    count: `${countOf(1, labels.won)}, ${countOf(-1, labels.lost)}`,
     empty: labels.empty,
     /** The one that is chosen at first: the one you are on, or the last one with a number. */
     home: at >= 0 ? at : Math.max(0, entries.map(({ hasNumber }) => hasNumber).lastIndexOf(true)),

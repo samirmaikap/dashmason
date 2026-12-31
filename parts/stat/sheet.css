@@ -23,7 +23,7 @@
 .stat-sheet-row {
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  background: var(--ui-card);
+  background: var(--ui-pane);
   border-radius: calc(var(--ui-radius) + 2px);
   box-shadow: var(--ui-shadow);
   isolation: isolate;
@@ -301,7 +301,7 @@ a.stat-sheet-name:focus-visible {
   position: relative;
   height: 20px;
   background: var(--bar);
-  border-radius: 10px;
+  border-radius: 99px;
 }
 
 .stat-sheet-reached {

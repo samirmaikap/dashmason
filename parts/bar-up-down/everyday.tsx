@@ -2,7 +2,7 @@
 
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import type { Entry } from './data';
-import { clamp, shorten } from './drawing';
+import { clamp, fix, shorten } from './drawing';
 import { Sample, entryAfter } from './shared';
 import type { BarUpDown } from './shared';
 import './everyday.css';
@@ -98,8 +98,12 @@ export function Columns({ chart, isSoft }: ColumnsProps) {
   const letters = entries.map(({ letter }) => letter);
   const names = fit(whole, room) || !hasDates || !fit(letters, room) ? whole : letters;
   const isOnZero = !isSoft && fit(names, room);
-  const step = Math.max(1, Math.ceil((Math.max(...names.map((name) => wide(name, size))) + 4) / pitch));
-  const isNamed = (i: number) => i === chosen || (Math.abs(i - chosen) >= step && (count - 1 - i) % step === 0);
+  const widest = Math.max(...names.map((name) => wide(name, size)));
+  const step = Math.max(1, Math.ceil((widest + 4) / pitch));
+  // The middle of each name. At both ends a wide one moves in, so that it stays in the card
+  const middles = entries.map((_, i) => clamp((i + 0.5) * pitch, widest / 2 - 8, count * pitch - widest / 2 + 8));
+  const isClear = (i: number, other: number) => Math.abs(middles[i]! - middles[other]!) > widest + 3.9;
+  const isNamed = (i: number) => i === chosen || ((count - 1 - i) % step === 0 && isClear(i, chosen) && (i === count - 1 || isClear(i, count - 1)));
 
   const zero = isSoft ? clamp(pitch - gap - (isNarrow ? 2 : 8), 4, 40) : isOnZero ? (isNarrow ? 30 : 34) : 8;
   const style = { '--best': best / all, '--worst': worst / all, '--count': count, '--gap': `${gap}px`, '--zero': `${zero}px`, '--tall': props.height && `${Math.max(80, props.height - zero - 40)}px` };
@@ -112,7 +116,11 @@ export function Columns({ chart, isSoft }: ColumnsProps) {
             <span className="bar-up-down-bar" />
             <span className="bar-up-down-zero">{isSoft ? zero >= 18 && entry.hasNumber && <Icon name={sideOf(entry)} /> : isOnZero && <span className="bar-up-down-name">{names[i]}</span>}</span>
           </span>
-          {!isOnZero && <span className="bar-up-down-name">{isNamed(i) ? names[i] : '\u00a0'}</span>}
+          {!isOnZero && (
+            <span className="bar-up-down-name" style={{ translate: `${fix(middles[i]! - (i + 0.5) * pitch)}px` }}>
+              {isNamed(i) ? names[i] : '\u00a0'}
+            </span>
+          )}
         </button>
       ))}
     </div>

@@ -45,7 +45,8 @@
 .area-layers-card {
   position: relative;
   padding: 24px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-shadow);
 }
@@ -286,7 +287,7 @@
 }
 .area-layers-list button > b {
   flex: none;
-  min-width: calc(var(--length) * 0.6em);
+  min-width: calc(var(--length) * 0.58em);
   font-size: 16px;
   font-weight: 700;
   text-align: right;

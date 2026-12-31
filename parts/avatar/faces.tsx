@@ -107,7 +107,8 @@ export type Look = {
 /** Which words can be read on a colour: dark ones or white ones. */
 const parts = (colour: string) => [1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16) / 255) as [number, number, number];
 const light = (colour: number[]) => colour.reduce((sum, part, at) => sum + (part <= 0.03928 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4) * [0.2126, 0.7152, 0.0722][at]!, 0);
-const inkOn = (colour: number[]) => (1.05 / (light(colour) + 0.05) > (light(colour) + 0.05) / (light(parts(INK)) + 0.05) ? '#fff' : INK);
+// The tint of somebody who is away can be darker in a style, which then sets a deeper ink
+const inkOn = (colour: number[], ink = INK) => (1.05 / (light(colour) + 0.05) > (light(colour) + 0.05) / (light(parts(INK)) + 0.05) ? '#fff' : ink);
 /** The clothes of somebody who is away lie between two blues. */
 const tinted = ([r, g, b]: [number, number, number], dark: string, bright: string) => parts(dark).map((part, at) => part + (parts(bright)[at]! - part) * (0.3 * r + 0.59 * g + 0.11 * b));
 
@@ -174,7 +175,7 @@ export function face(look: Look): AvatarFace {
       </>
     );
   const wear = parts(look.wear);
-  return { draw, small, neck, wear: look.wear, ink: inkOn(wear), inkAway: `light-dark(${inkOn(tinted(wear, '#3f5cc4', '#eaf1ff'))}, ${inkOn(tinted(wear, '#1f2a63', '#8fa6e8'))})` };
+  return { draw, small, neck, wear: look.wear, ink: inkOn(wear), inkAway: `light-dark(${inkOn(tinted(wear, '#3f5cc4', '#eaf1ff'), `var(--ink-away, ${INK})`)}, ${inkOn(tinted(wear, '#1f2a63', '#8fa6e8'), `var(--ink-away, ${INK})`)})` };
 }
 
 export const faces = {

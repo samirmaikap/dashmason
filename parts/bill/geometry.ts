@@ -1,3 +1,5 @@
+import { soften } from '../shape';
+
 export type Box = { x: number; y: number; width: number; height: number };
 /** With its own corner, where it differs from the others. */
 export type Point = [x: number, y: number, corner?: number];
@@ -8,6 +10,7 @@ export const add = (values: number[]) => values.reduce((sum, value) => sum + val
 
 /** A box with its four corners, from the top left one on around. */
 export function roundedBox({ x, y, width, height }: Box, a: number, b = a, c = a, d = a) {
+  [a, b, c, d] = soften([a, b, c, d]) as [number, number, number, number];
   const [right, bottom] = [x + width, y + height];
   return line`M${x + a} ${y}H${right - b}Q${right} ${y} ${right} ${y + b}V${bottom - c}Q${right} ${bottom} ${right - c} ${bottom}H${x + d}Q${x} ${bottom} ${x} ${bottom - d}V${y + a}Q${x} ${y} ${x + a} ${y}Z`;
 }

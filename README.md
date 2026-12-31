@@ -30,7 +30,7 @@ Then ask your AI: *"Build a dashboard for my hotel with 40 rooms."*
 | --- | --- |
 | **Four white cards on every page** | 25 designs for figures alone: against a goal, right now, this week and last week, what a sum is made of |
 | **A line chart for everything** | 27 kinds of chart in 83 designs. Your AI picks the one that answers the question |
-| **AI slop purple** | 14 colour pairs or your own colour, from a quiet white page to a bold one |
+| **AI slop purple** | 9 styles, 14 colour pairs or your own colour, from a quiet white page to a bold one |
 | **One look, take it or leave it** | Swap any part for another design. The rest of the page stays |
 | **Pretty until real data comes in** | Long names, empty screens, loading and the keyboard are part of the design, not a job for later |
 | **Pages that jump at every click** | What opens, closes or moves glides there. One small file does it for the whole page, and it is still for people who asked for less motion |
@@ -256,14 +256,14 @@ import { StatSoft } from './parts/stat/soft';
 
 **Can I use it in a project that is already there?** Yes. Take a single table or the whole page.
 
-**Will my page look like the next one?** Not if you don't want it to. Every part has three or four designs, there are 14 colour pairs, and your own colour works too.
+**Will my page look like the next one?** Not if you don't want it to. Every part has three or four designs, there are 9 styles, 14 colour pairs, and your own colour works too.
 
 ## Good to know
 
 - It needs a browser from the second half of 2024 or later: Chrome 123, Safari 17.5, Firefox 128.
 - With TypeScript it needs `"lib": ["ES2023", "DOM", "DOM.Iterable"]` or newer in `tsconfig.json`. New projects of Vite and Next.js have that.
 - It is made for the web. Most parts work from 340 px wide. These need 720 px: who may do what, board, time plan, calendar, bill lines, file viewer and comments and chat. `list <part>` also names the designs that are not for a phone. All of them write from left to right only.
-- The 244 designs here are complete. They need no key, no account and no internet. [dashmason.com](https://dashmason.com) also shows 391 paid designs. They cannot be bought yet, and this page will say when they can.
+- The 244 designs here are complete. They need no key, no account and no internet. [dashmason.com](https://dashmason.com) also shows 387 paid designs. They cannot be bought yet, and this page will say when they can.
 
 Missing a part or a chart? [Tell us](https://github.com/samirmaikap/dashmason/issues) what your business does.
 

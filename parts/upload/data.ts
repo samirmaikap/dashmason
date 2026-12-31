@@ -8,8 +8,10 @@ export type Photo = {
   state?: 'in' | 'sending' | 'failed';
   /** While it is sent: how many bytes have arrived. */
   sent?: number;
-  /** The address of the photo itself. Only Waves, Soft, Sheet and Two-tone show it, small and before the name. There a photo that was chosen here shows itself. */
+  /** The address of the photo itself. Patch and Iris are made of the photos. Waves, Soft, Sheet and Two-tone show them small and before the name. There a photo that was chosen here shows itself. */
   src?: string;
+  /** Only for Patch and Iris, which cut the photos: the point that has to stay in sight, as parts of the width and the height. Default: `[0.5, 0.5]`. */
+  focus?: readonly [x: number, y: number];
   /** The file, if it was chosen here. */
   file?: File;
   /** What the form sends for a photo that is already on your server. Default: its `id`. */
@@ -24,9 +26,9 @@ export const defaultLabels = {
   replace: 'Replace',
   retry: 'Retry',
   /** The empty place. The second of each pair is for where there is little room. */
-  drop: 'Drop photos here',
+  drop: { one: 'Drop a photo here', other: 'Drop photos here' },
   dropMore: 'Drop here',
-  upTo: 'Up to {max}, {size} each',
+  upTo: { one: '{size} at most', other: 'Up to {max}, {size} each' },
   more: { one: '{count} more, {size} at most', other: '{count} more, {size} each' },
   moreShort: '{count} more',
   letGo: { one: 'Let go to add {count} photo', other: 'Let go to add {count} photos' },
@@ -35,15 +37,15 @@ export const defaultLabels = {
   /** While nothing can be added. */
   off: 'No photos can be added now',
   then: 'Then you can add photos',
-  taken: 'All {max} places are taken',
-  removeFirst: 'Remove one first',
+  taken: { one: 'There is room for one photo only', other: 'All {max} places are taken' },
+  removeFirst: { one: 'Remove it first', other: 'Remove one first' },
   /** How many there are. */
   none: 'No photos yet',
   in: '{count} of {max} in',
   sending: { one: '{count} on its way', other: '{count} on their way' },
   tooBig: '{count} too big',
   notSent: '{count} not sent',
-  allIn: 'All {max} in. Remove one to add another',
+  allIn: { one: 'Your photo is in. Remove it to add another', other: 'All {max} in. Remove one to add another' },
   /** One photo. */
   partOf: '{part} of {size}',
   soFar: '{size} so far',
@@ -71,7 +73,10 @@ export const defaultLabels = {
   remove: 'Remove {name}',
   stop: 'Stop {name}',
   replaceName: 'Replace {name} with a smaller file',
+  replaceIn: 'Replace {name}',
   retryName: 'Send {name} again',
+  showLarge: '{name}, {fact}. Show it large',
+  showWhole: '{name}, {fact}. Show it over all others',
 } satisfies Record<string, Label>;
 
 export type UploadLabels = Record<keyof typeof defaultLabels, Label>;
@@ -91,7 +96,7 @@ export type UploadProps = {
   value?: Photo[];
   defaultValue?: Photo[];
   onChange?: (value: Photo[]) => void;
-  /** Only for Stage and Shelf: the `id` of the photo that stands large. `null` lets the design choose. */
+  /** Only for Stage, Shelf, Patch and Iris: the `id` of the photo that stands large. `null` lets the design choose. */
   selected?: string | null;
   defaultSelected?: string | null;
   onSelect?: (id: string | null) => void;
@@ -106,7 +111,7 @@ export type UploadProps = {
   hint?: string;
   /** A mistake that you found. It goes when somebody changes the photos. */
   error?: string;
-  /** Only for Soft, Sheet and Two-tone: how many photos fit. The other designs always have six places. */
+  /** How many photos fit. Default: 6. Patch and Iris take 1 to 12, Soft, Sheet and Two-tone any number. The other designs always have six places. */
   max?: number;
   /** The largest file, in bytes. Default: 10 MB. */
   maxSize?: number;
@@ -188,7 +193,7 @@ export function createWords({ locale = 'en-US', accept = ['JPG', 'PNG', 'WebP', 
     const sending = photos.filter(({ state }) => state === 'sending').length;
     const tooBig = failed.filter(isTooBig).length;
     const isIn = photos.length - failed.length - sending;
-    if (isIn >= max) return fill(labels.allIn);
+    if (isIn >= max) return fill(labels.allIn, { count: max });
     const parts: [Label, number][] = [[labels.sending, sending], [labels.tooBig, tooBig], [labels.notSent, failed.length - tooBig]];
     return [fill(labels.in, { count: isIn }), ...parts.filter(([, amount]) => amount).map(([label, amount]) => fill(label, { count: amount }))].join(', ');
   };
@@ -196,7 +201,7 @@ export function createWords({ locale = 'en-US', accept = ['JPG', 'PNG', 'WebP', 
   /** Why nothing can be added, as a title and what to do about it. */
   const shut = (photos: Photo[]): [string, string] | undefined => {
     if (disabled) return hint ? [hint, fill(labels.then)] : [fill(labels.off), ''];
-    return photos.length >= max ? [fill(labels.taken), fill(labels.removeFirst)] : undefined;
+    return photos.length >= max ? [fill(labels.taken, { count: max }), fill(labels.removeFirst, { count: max })] : undefined;
   };
 
   /** What the empty place says. `held` is the number of files that somebody holds over the card. */
@@ -206,7 +211,7 @@ export function createWords({ locale = 'en-US', accept = ['JPG', 'PNG', 'WebP', 
       const text = fill(labels.room, { count: room });
       return [{ full: fill(labels.letGo, { count: Math.min(held, room) }), short: fill(labels.letGoShort) }, { full: text, short: text }];
     }
-    const title = fill(photos.length ? labels.dropMore : labels.drop);
+    const title = fill(photos.length ? labels.dropMore : labels.drop, { count: room });
     const more = fill(photos.length ? labels.more : labels.upTo, { count: room });
     return [{ full: title, short: title }, { full: more, short: photos.length ? fill(labels.moreShort, { count: room }) : more }];
   };
@@ -220,7 +225,7 @@ export function createWords({ locale = 'en-US', accept = ['JPG', 'PNG', 'WebP', 
     const faults: [names: string[], full: string, short: string][] = [
       [wrong, tell(labels.wrongType, wrong), tell(labels.wrongTypeShort, wrong)],
       [tooBig, tell(labels.over, tooBig), tell(labels.tooBig, tooBig)],
-      [leftOut, isFull ? `${fill(labels.taken)}. ${fill(labels.removeFirst)}.` : tell(labels.leftOut, leftOut), tell(labels.leftOutShort, leftOut)],
+      [leftOut, isFull ? `${fill(labels.taken, { count: max })}. ${fill(labels.removeFirst, { count: max })}.` : tell(labels.leftOut, leftOut), tell(labels.leftOutShort, leftOut)],
     ];
     const found = faults.filter(([names]) => names.length);
     if (!found.length) return { text: started };

@@ -41,6 +41,10 @@ export const defaultLabels = {
   /** Nothing to rank at all. */
   empty: 'Nothing sold yet',
   hint: 'The first sales bring the first places.',
+  /** Left and right of the times, and what a screen reader adds to a name. {time} is the first one, such as July. Only Nudge writes them. */
+  fell: 'Fell since {time}',
+  climbed: 'Climbed since {time}',
+  changed: '{change} since {time}',
   /** In the place of an amount. Only Soft, Sheet and Two-tone write it. */
   noNumber: 'No number',
   /** What a screen reader reads: the names of the two groups, and one name or one time. */

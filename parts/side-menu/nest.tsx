@@ -6,5 +6,5 @@ import './nest.css';
 
 /** One case with everything inside. Pages that belong together share a compartment. */
 export function SideMenuNest(props: SideMenuProps) {
-  return <MenuFrame look="side-menu-nest" {...props} />;
+  return <MenuFrame look="side-menu-nest" inCase {...props} />;
 }

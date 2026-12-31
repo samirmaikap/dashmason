@@ -1,6 +1,6 @@
 /* Sheet. */
 .board-sheet {
-  --corner: calc(var(--ui-radius) - 2px);
+  --corner: calc(var(--ui-radius) * 0.9);
 }
 
 .board-sheet .board-everyday-stages {

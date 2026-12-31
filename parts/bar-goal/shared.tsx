@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { readDays, readingOf } from './data';
 import type { BarGoalProps, Day } from './data';
 import { fix, shorten, widthOf } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { BarGoalLabels, BarGoalPoint, BarGoalProps, BarGoalSeries } from './data';
@@ -28,9 +29,9 @@ export function useBarGoal(props: BarGoalProps) {
     const measure = () => {
       const text = card.querySelector<SVGTextElement>('.bar-goal-sample text');
       // In a closed tab nothing has a size. The last one stays, so the chart is right in the moment the tab opens
-      if (!card.offsetWidth) return;
+      if (!card.clientWidth) return;
       setRoom((was) => {
-        const now = { width: card.offsetWidth, stretch: text ? Math.max(0.8, text.getComputedTextLength() / widthOf(sample, 100)) : 1 };
+        const now = { width: card.clientWidth, stretch: text ? Math.max(0.8, text.getComputedTextLength() / widthOf(sample, 100)) : 1 };
         return was.width === now.width && Math.abs(was.stretch - now.stretch) < 0.001 ? was : now;
       });
     };
@@ -203,7 +204,7 @@ export function Card({ chart, className, draw, isGoalBeside }: CardProps) {
       )}
       {drawing ? (
         <div className="bar-goal-plot" role="group" dir="ltr" aria-label={`${props.title}, ${goal.label} ${goal.round}`} style={{ height: fix(drawing.height) }} onClick={onClick} onKeyDown={onKeyDown}>
-          <svg aria-hidden="true">{drawing.shapes}</svg>
+          <svg data-ui-edge="" aria-hidden="true">{drawing.shapes}</svg>
           <svg aria-hidden="true">{drawing.words}</svg>
           {days.map(({ spoken }, i) => {
             const { on, left, top, width, height } = drawing.spots[i]!;

@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { readDays } from './data';
 import type { BarManyProps, Reading } from './data';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { BarManyLabels, BarManyProps, DayPoint } from './data';
@@ -141,7 +142,7 @@ export function Plot({ chart, height, children, words, places, spoken, at, onCho
   };
   return (
     <div ref={chart.setPlot} className="bar-many-plot" style={{ height }} role="group" dir="ltr" aria-label={`${chart.props.title}, ${chart.total.when}`}>
-      <svg className="bar-many-drawing" aria-hidden="true">
+      <svg data-ui-edge className="bar-many-drawing" aria-hidden="true">
         {children}
       </svg>
       <div aria-hidden="true">

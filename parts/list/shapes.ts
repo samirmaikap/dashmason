@@ -1,3 +1,4 @@
+import { soften } from '../shape';
 import type { Entry } from './shared';
 
 /** Where an entry stands in the drawing, in px. */
@@ -28,9 +29,10 @@ export const path = (words: TemplateStringsArray, ...values: number[]) =>
   words.reduce((all, word, i) => `${all}${+(values[i - 1] ?? 0).toFixed(2)}${word}`);
 
 export type Corners = number | [topLeft: number, topRight: number, bottomRight: number, bottomLeft: number];
-/** A box from one corner to the other. */
+/** A box from one corner to the other. One corner for all four follows the style, four of their own stay as they are. */
 export function box(x: number, y: number, right: number, bottom: number, corners: Corners) {
-  const [a, b, c, d] = typeof corners === 'number' ? [corners, corners, corners, corners] : corners;
+  const round = typeof corners === 'number' ? soften(corners) : corners;
+  const [a, b, c, d] = typeof round === 'number' ? [round, round, round, round] : round;
   return path`M${x + a} ${y}H${right - b}Q${right} ${y} ${right} ${y + b}V${bottom - c}Q${right} ${bottom} ${right - c} ${bottom}H${x + d}Q${x} ${bottom} ${x} ${bottom - d}V${y + a}Q${x} ${y} ${x + a} ${y}Z`;
 }
 

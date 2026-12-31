@@ -5,10 +5,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { Wrong, filesOf, findDesign, guide, list, readMix, tell } from './core.mjs';
+import { styles } from './look.mjs';
 import { add, build, change, page } from './whole.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { command } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
+const worn = Object.keys(styles()); // Clean alone is no choice, so nothing speaks of styles then
 const help = `${command} rules                      how a good dashboard is put together, read this first
 ${command} list                       all parts, and what each is for
 ${command} list stat table            the designs of these parts
@@ -16,7 +18,7 @@ ${command} guide stat table           an example and every prop of these parts
 ${command} show stat/soft             the code of a design, without writing anything
 ${command} add stat/soft table/soft   puts designs into your project
 ${command} build "<address>"           the dashboard behind an address of the website: every page of its
-                                  menu, in the colours you picked there, with example data
+                                  menu, in the look you picked there, with example data
 ${command} build "stat/soft, line-chart/soft, table/soft" --data data.json
                                   a page of your own: parts and your data.
                                   "table/soft | list/soft + pie/soft" puts the table on the left
@@ -31,7 +33,9 @@ ${command} mcp                        starts the MCP server
 
 --data -          reads the data from the command itself instead of a file (build, page)
 --to src          the folder to write into. Without it: src if there is one, else this folder
---colours berry   a ready pair of the website, or your colour such as 0f7b4f (build, change)
+${worn.length > 1 ? `--style ${worn[1].padEnd(9)} a style of the website, clean without it (build, change):
+                  ${worn.join(', ')}
+` : ''}--colours berry   a ready pair of the website, or your colour such as 0f7b4f (build, change)
 --theme dark      dark instead of light (build, change)
 --amount quiet    how strong the colour of the big areas is: white, quiet, soft, full (build, change)
 --industry hospitality
@@ -42,7 +46,7 @@ ${command} mcp                        starts the MCP server
 try {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { data: { type: 'string' }, to: { type: 'string' }, brand: { type: 'string' }, colours: { type: 'string' }, amount: { type: 'string' }, industry: { type: 'string' }, theme: { type: 'string' }, icons: { type: 'string' }, force: { type: 'boolean' }, help: { type: 'boolean' } },
+    options: { data: { type: 'string' }, to: { type: 'string' }, brand: { type: 'string' }, style: { type: 'string' }, colours: { type: 'string' }, amount: { type: 'string' }, industry: { type: 'string' }, theme: { type: 'string' }, icons: { type: 'string' }, force: { type: 'boolean' }, help: { type: 'boolean' } },
   });
   const [job = 'help', ...names] = values.help ? [] : positionals;
   const { data, help: _, ...options } = values;

@@ -1,3 +1,5 @@
+import { soften } from '../shape';
+
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
 export const round = (value: number) => Math.round(value * 100) / 100;
 
@@ -6,8 +8,10 @@ export const range = (count: number) => Array.from({ length: count }, (_, index)
 
 export type Box = { x: number; y: number; width: number; height: number };
 
-/** A box with its own radius for each corner: upper left, upper right, lower right, lower left. Always the same strokes, so one box can turn into another. */
-export function roundedBox({ x, y, width, height }: Box, a: number, b = a, c = a, d = a) {
+/** A box with its own radius for each corner: upper left, upper right, lower right, lower left. The style makes them sharper or rounder. Always the same strokes, so one box can turn into another. */
+export function roundedBox({ x, y, width, height }: Box, ...corners: [number, number?, number?, number?]) {
+  const [first, second = first, third = first, fourth = first] = corners;
+  const [a, b, c, d] = [soften(first), soften(second), soften(third), soften(fourth)];
   const [left, top, right, bottom] = [x, y, x + width, y + height].map(round) as [number, number, number, number];
   return [
     `M${round(x + a)} ${top}H${round(right - b)}Q${right} ${top} ${right} ${round(top + b)}`,

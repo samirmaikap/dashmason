@@ -1,7 +1,7 @@
 /* Sheet: one sheet with lines, and what you choose comes forward over its edges. */
 .date-sheet .date-all {
   border: 1.5px solid var(--edge);
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 .date-sheet .date-picks {
@@ -19,11 +19,11 @@
 }
 
 .date-sheet .date-picks button:first-child {
-  border-top-left-radius: calc(var(--ui-radius) - 4px);
+  border-top-left-radius: calc(var(--ui-radius) * 0.8);
 }
 
 .date-sheet .date-picks button:last-child {
-  border-top-right-radius: calc(var(--ui-radius) - 4px);
+  border-top-right-radius: calc(var(--ui-radius) * 0.8);
 }
 
 .date-sheet .date-picks button:hover,
@@ -74,7 +74,7 @@
   position: absolute;
   z-index: -1;
   inset: -1.5px -11px;
-  border-radius: calc(var(--ui-radius) - 4px);
+  border-radius: calc(var(--ui-radius) * 0.8);
   background: var(--here);
   box-shadow: var(--up);
 }
@@ -129,7 +129,7 @@
 }
 
 .date-sheet .date-field[data-field='time'][data-state='bad']::before {
-  border-radius: 0 0 calc(var(--ui-radius) - 4px) calc(var(--ui-radius) - 4px);
+  border-radius: 0 0 calc(var(--ui-radius) * 0.8) calc(var(--ui-radius) * 0.8);
 }
 
 .date-sheet .date-field .date-message:not(:empty) {

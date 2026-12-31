@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lookCss } from './look.mjs';
+import { cornersOf, lookCss, shapeOf } from './look.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { address, command: called, parts } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
@@ -104,16 +104,23 @@ function write(folder, { path, text }, force, report) {
   report.written.push(file);
 }
 
-export const base = ['theme.css', 'glide.ts', 'font.css', 'figtree.woff2', 'figtree-ext.woff2'];
+/** What lies beside the designs, as a style has it: the names of the colours, the movement, the corners that are drawn, and the letters. Each is [path, content]. */
+export function baseOf(style = 'clean') {
+  const own = (path) => readFileSync(join(here, '../parts', path), 'utf8'), font = style === 'clean' ? own('font.css') : readFileSync(join(here, 'font', `${style}.css`), 'utf8');
+  const letters = [...new Set(font.match(/[\w-]+\.woff2/g))].sort((a, b) => a.length - b.length).map((path) => [path, readFileSync(join(here, style === 'clean' ? '../parts' : 'font', path))]);
+  return [['theme.css', own('theme.css')], ['glide.ts', own('glide.ts')], ['shape.ts', shapeOf(own('shape.ts'), style)], ['font.css', font], ...letters];
+}
+/** The files of a design with the corners of a style. */
+export const inStyle = (files, style) => files.map((file) => (file.path.endsWith('.css') ? { ...file, text: cornersOf(file.text, style) } : file));
 
 /** Puts designs into <folder>/parts. */
-export async function add(designs, { project = '.', to = existsSync(join(project, 'src')) ? 'src' : '.', force = false } = {}) {
+export async function add(designs, { project = '.', to = existsSync(join(project, 'src')) ? 'src' : '.', force = false, style } = {}) {
   const own = designs.find((one) => one.own);
   if (own) throw new Wrong(`"${own.part.id}" is a part of your own. It has a place in the mix of "build" and nowhere else.`);
-  const fetched = await Promise.all(designs.map(filesOf));
+  const fetched = (await Promise.all(designs.map(filesOf))).map((files) => inStyle(files, style));
   const folder = resolve(project, to);
   const report = { folder, written: [], kept: [], imports: [] };
-  for (const path of base) write(join(folder, 'parts'), { path, text: readFileSync(join(here, '../parts', path)) }, force, report);
+  for (const [path, text] of baseOf(style)) write(join(folder, 'parts'), { path, text }, force, report);
   const once = new Map(fetched.flat().map((file) => [file.path, file]));
   for (const file of once.values()) write(join(folder, 'parts'), file, force, report);
 
@@ -146,7 +153,7 @@ export async function build(designs, data, { brand, theme = 'light', icons = 'lu
   const placed = (index) => designs[index].own || (designs[index].part.place !== 'loose' && data[keys[index]]);
   if (!keys.some((_, index) => placed(index))) throw new Wrong(`The data is an object with the props of every part under its name: { "${keys[0]}": { ... } }. "guide ${designs[0].part.id}" shows them.`);
 
-  const report = await add(designs.filter(({ own }) => !own), where);
+  const report = await add(designs.filter(({ own }) => !own), { ...where, style: look.style });
   const imports = [...report.imports];
   report.own = designs.filter(({ own }) => own).map(({ own }) => own);
   // What a part needs: the narrowest place it is drawn for, and a table 150 px for each column.

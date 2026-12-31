@@ -1,19 +1,24 @@
 /** Shapes and places in the drawing, in pixels from its upper left corner. No React in here. */
+import { soften } from '../shape';
 
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
 export const fix = (value: number) => Number(value.toFixed(2));
 
+/** A corner of the drawing. A style can make it sharper, but never rounder than there is room for. */
+export const sharpen = (corner: number) => Math.min(corner, soften(corner));
+
 /**
- * A bar from `from` to `to`, `thick` wide around the line `middle`, with a round end. Only `length` of it counts,
+ * A bar from `from` to `to`, `thick` wide around the line `middle`, with a round end, or a flat one with corners where the style wants sharper ones. Only `length` of it counts,
  * the rest lies under something else, so a bar that is shorter than its round end gets a flat curve. `isFlat`: it lies on its side.
  */
 export function roundEnd(middle: number, thick: number, from: number, to: number, length: number, isFlat = false) {
   const half = thick / 2;
   const side = to > from ? 1 : -1;
-  const curve = Math.min(half, length);
+  const corner = sharpen(half);
+  const curve = sharpen(Math.min(half, length));
   const spot = (across: number, along: number) => (isFlat ? `${fix(along)} ${fix(middle + across)}` : `${fix(middle + across)} ${fix(along)}`);
-  const arc = `A${isFlat ? `${fix(curve)} ${fix(half)}` : `${fix(half)} ${fix(curve)}`} 0 0 ${Number(isFlat === side > 0)}`;
-  return `M${spot(-half, from)}L${spot(-half, to - side * curve)}${arc} ${spot(0, to)}${arc} ${spot(half, to - side * curve)}L${spot(half, from)}Z`;
+  const arc = `A${isFlat ? `${fix(curve)} ${fix(corner)}` : `${fix(corner)} ${fix(curve)}`} 0 0 ${Number(isFlat === side > 0)}`;
+  return `M${spot(-half, from)}L${spot(-half, to - side * curve)}${arc} ${spot(corner - half, to)}L${spot(half - corner, to)}${arc} ${spot(half, to - side * curve)}L${spot(half, from)}Z`;
 }
 
 /** The largest number up to `top` that still fits. It fits from zero up to some number, and never again after that. */

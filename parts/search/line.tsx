@@ -6,6 +6,7 @@ import { fill, fitHint, Hidden, Marked, useBeforePaint, useSearch } from './shar
 import type { Column, SearchProps } from './shared';
 import { HIGH, isOn, round } from './shapes';
 import type { Drop, Piece, Room, Way } from './shapes';
+import '../shape'; // the lit edges of a style
 import './line.css';
 
 /** The line with the search and its filters, and the rows under it. Folders, Nest, Fold, Fuse, Level, Column and Headline give it their shapes. */
@@ -244,7 +245,7 @@ export function SearchLine<Row>({ way, ...props }: SearchProps<Row> & { way: Way
         onFocus={({ target }) => open !== null && target !== opener() && !target.closest('[data-panel]') && setOpen(null)}
         onBlur={({ currentTarget, relatedTarget }) => relatedTarget && !currentTarget.contains(relatedTarget) && setOpen(null)}
       >
-        <svg className="search-line-shapes" style={{ '--over': `url(#${id}over)` } as CSSProperties} aria-hidden="true">
+        <svg className="search-line-shapes" style={{ '--over': `url(#${id}over)` } as CSSProperties} data-ui-edge="" aria-hidden="true">
           {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing */}
           <filter id={`${id}over`} x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
             <feDropShadow className="search-line-shade" dx="0" dy="1" stdDeviation="5" />
@@ -321,7 +322,7 @@ export function SearchLine<Row>({ way, ...props }: SearchProps<Row> & { way: Way
             </ul>
           )}
         </div>
-        <svg className="search-line-shapes search-line-over" aria-hidden="true">
+        <svg className="search-line-shapes search-line-over" data-ui-edge="" aria-hidden="true">
           {open !== null && room?.drop && (
             <>
               <filter id={`${id}shade`} x={room.drop.x - 50} y={HIGH - 40} width={room.drop.width + 100} height={room.drop.height + 100} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">

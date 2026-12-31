@@ -1,6 +1,6 @@
 /* Soft: soft tiles, each with a round icon. */
 .stat-many-soft :is(.stat-many-front, .stat-many-tile) {
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--ui-card-2);
 }
 

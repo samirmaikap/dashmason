@@ -1,3 +1,4 @@
+import { soften } from '../shape';
 import type { Shape, Stage } from './set';
 
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
@@ -15,7 +16,7 @@ export function path(parts: TemplateStringsArray, ...values: (number | string)[]
 export type Corners = [number, number, number, number];
 
 export function roundedBox(x: number, y: number, width: number, height: number, corners: number | Corners) {
-  const [a, b, c, d] = typeof corners === 'number' ? [corners, corners, corners, corners] : corners;
+  const [a, b, c, d] = soften(typeof corners === 'number' ? [corners, corners, corners, corners] : corners);
   const right = x + width;
   const bottom = y + height;
   return path`M${x + a} ${y}H${right - b}A${b} ${b} 0 0 1 ${right} ${y + b}V${bottom - c}A${c} ${c} 0 0 1 ${right - c} ${bottom}H${x + d}A${d} ${d} 0 0 1 ${x} ${bottom - d}V${y + a}A${a} ${a} 0 0 1 ${x + a} ${y}Z`;

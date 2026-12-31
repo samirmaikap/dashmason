@@ -1,4 +1,5 @@
 /** Shapes and places in the drawing, in pixels from its upper left corner. No React in here. */
+import { soften } from '../shape';
 
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
 export const fix = (value: number) => Number(value.toFixed(2));
@@ -20,12 +21,15 @@ export function smooth(values: number[], place: number) {
   return Math.max(0, b + 0.5 * part * (c - a + part * (2 * a - 5 * b + 4 * c - d + part * (3 * (b - c) + d - a))));
 }
 
+/** A corner as round as the style wants it, and never rounder than it is drawn here: the pieces have no room for more. */
+export const cornerOf = (corner: number) => Math.min(corner, soften(corner));
+
 /**
  * The rim of a plate with round corners, seen from above, where `near` and `far` say how deep it lies in the room.
  * It runs from the left end along the front to the right end, and back. The first `front` spots are the front.
  */
 export function plate(left: number, right: number, near: number, far: number, corner: number) {
-  const radius = Math.min(corner, (right - left) / 2, (far - near) / 2);
+  const radius = Math.min(cornerOf(corner), (right - left) / 2, (far - near) / 2);
   const rim: Spot[] = [];
   const turn = (x: number, z: number, from: number) => {
     for (let i = 0; i <= 14; i++) {

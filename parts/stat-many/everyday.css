@@ -18,8 +18,9 @@
   display: grid;
   gap: 18px;
   padding: 16px;
-  border-radius: calc(var(--ui-radius) + 2px);
-  background: var(--ui-card);
+  border: var(--ui-border) solid var(--ui-line);
+  border-radius: calc(var(--ui-radius) * 1.1);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 

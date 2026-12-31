@@ -1,4 +1,5 @@
 /** Shapes in the drawing, in pixels from its upper left corner. No React in here. */
+import { soften } from '../shape';
 
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
 export const fix = (value: number) => Number(value.toFixed(2));
@@ -11,7 +12,7 @@ export const sum = (values: number[]) => values.reduce((sum, value) => sum + val
 export function box(x: number, y: number, width: number, height: number, corner = 0, foot = 0) {
   if (width <= 0 || height <= 0) return '';
   const most = Math.min(width / 2, foot ? height / 2 : height);
-  const [r, f] = [Math.min(corner, most), Math.min(foot, most)];
+  const [r, f] = [Math.min(soften(corner), most), Math.min(soften(foot), most)];
   const [right, floor] = [x + width, y + height];
   const turn = (radius: number, toX: number, toY: number) => (radius ? `A${fix(radius)} ${fix(radius)} 0 0 1 ${fix(toX)} ${fix(toY)}` : '');
   return `M${fix(x + r)} ${fix(y)}H${fix(right - r)}${turn(r, right, y + r)}V${fix(floor - f)}${turn(f, right - f, floor)}H${fix(x + f)}${turn(f, x, floor - f)}V${fix(y + r)}${turn(r, x + r, y)}Z`;
@@ -19,7 +20,7 @@ export function box(x: number, y: number, width: number, height: number, corner 
 
 /** One layer of a column with round shoulders, from `from` to `to` pixels below the top of the column. */
 export function layer(x: number, top: number, width: number, from: number, to: number, corner: number) {
-  const r = Math.min(corner, width / 2);
+  const r = Math.min(soften(corner), width / 2);
   const a = Math.max(0, from);
   /** How far the shoulder leaves the side at this depth. */
   const inset = (depth: number) => (depth < r ? r - Math.sqrt(r * r - (r - depth) ** 2) : 0);

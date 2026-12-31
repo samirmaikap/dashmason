@@ -1,4 +1,4 @@
-/* What Turn, Swarm and Deck have in common: the card, the buttons over the drawing and the colours from the newest to the oldest. */
+/* What Turn and Deck have in common: the card, the buttons over the drawing and the colours from the newest to the oldest. */
 .stat-live {
   /* 1 for a blue, 0 for hues far from it. Only a blue may take more colour while it gets darker, an orange would turn red */
   --blueness: clamp(0, 1 - max(h - 262, 262 - h) / 60, 1);
@@ -50,14 +50,14 @@
 
 .stat-live-card {
   position: relative;
-  background: var(--ui-card);
+  background: var(--ui-pane);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: calc(var(--ui-radius) * 1.6);
   box-shadow: var(--ui-shadow);
 }
 
 .stat-live-card > svg,
-.stat-live-dial svg,
-.stat-live-field svg {
+.stat-live-dial svg {
   display: block;
   overflow: visible;
 }

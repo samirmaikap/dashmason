@@ -1,6 +1,6 @@
 .upload-soft .upload-zone {
   padding: 14px 14px 14px 20px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--mist);
   outline: 2px dashed var(--edge);
   outline-offset: -2px;
@@ -15,7 +15,7 @@
 .upload-soft .upload-choose {
   height: 52px;
   padding: 0 20px 0 8px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 .upload-soft .upload-zone-plus {
@@ -41,7 +41,7 @@
   align-content: start;
   align-items: center;
   padding: 12px 4px 8px 12px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--mist);
 }
 

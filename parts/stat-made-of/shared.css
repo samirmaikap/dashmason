@@ -24,7 +24,8 @@
   cursor: pointer;
 }
 .made-card {
-  background: var(--ui-card);
+  border: var(--ui-border) solid var(--ui-line);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 

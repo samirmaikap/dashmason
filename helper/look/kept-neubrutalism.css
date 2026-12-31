@@ -1,0 +1,60 @@
+/* What stays of the style "Neubrutalism" beside a pair of colours. */
+:root,
+[data-theme='light'] {
+  --ui-soft: var(--pair-soft);
+  --ui-on-c1: #ffffff;
+  --ui-text: #111111;
+  --ui-on-c2: #111111;
+  --ui-on-c3: #111111;
+  --ui-on-c4: #111111;
+  --ui-line: #111111;
+  --ui-line-strong: #111111;
+  --ui-card-2: var(--pair-soft);
+  --ui-button: var(--ui-c2);
+  --ui-on-button: var(--pair-text);
+  --ui-shadow: 4px 4px 0 #111111;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #B42318;
+  --ui-bad-soft: #FFD6D1;
+  --ui-up: 8px 8px 0 #111111;
+  --ui-ice: var(--ui-c3);
+  --ui-mist: color-mix(in oklab, var(--ui-c3) 34%, var(--ui-card));
+  --ui-corner: 0.3;
+  --ui-radius: 6px;
+  --ui-radius-small: 6px;
+  --ui-border: 2px;
+  --ui-between: 76%;
+  --ui-badge: 18%;
+  --ui-lit-edge: url(#ui-edge);
+  --ui-lit-box: 0 0 0 2px #111111, 3px 3px 0 2px #111111;
+}
+[data-theme='dark'] {
+  --ui-soft: var(--pair-soft);
+  --ui-text: #F6F3E7;
+  --ui-line: #F6F3E7;
+  --ui-line-strong: oklch(0.96320 0.01618 95.23);
+  --ui-card-2: var(--pair-soft);
+  --ui-button: var(--ui-c2);
+  --ui-on-button: var(--pair-on-c2);
+  --ui-shadow: 4px 4px 0 var(--ui-c2);
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8A80;
+  --ui-bad-soft: #3A1614;
+  --ui-up: 8px 8px 0 var(--ui-c2);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.3;
+  --ui-radius: 6px;
+  --ui-radius-small: 6px;
+  --ui-border: 2px;
+  --ui-between: 88%;
+  --ui-badge: 10%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: 0 0 0 2px #F6F3E7, 3px 3px 0 2px #F6F3E7;
+}

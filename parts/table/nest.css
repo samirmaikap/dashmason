@@ -6,6 +6,7 @@
 .table-nest > div::before {
   border-radius: 24px;
   background: var(--deep);
+  box-shadow: var(--ui-lit-box);
 }
 .table-nest > div::after {
   margin: 44px 10px 10px;
@@ -25,14 +26,13 @@
 }
 
 /* A picked row lies on the sheet. Each cell draws its slice of the shadow, so it is as wide as the band and scrolls with it */
-.table-nest tbody tr {
-  --round: 11px;
-}
 .table-nest tbody tr > :first-child::after {
   left: 16px;
+  border-radius: 11px 0 0 11px;
 }
 .table-nest tbody tr > :last-child::after {
   right: 16px;
+  border-radius: 0 11px 11px 0;
 }
 .table-nest [data-picked] > *::before {
   inset-inline: -32px;

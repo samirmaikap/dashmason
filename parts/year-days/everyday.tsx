@@ -3,7 +3,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { clamp } from './data';
 import type { Day, Month, Year } from './data';
 import { widthOf } from './drawing';
-import { Table, useWidth, useYearDays } from './shared';
+import { monthsOn, Table, useWidth, useYearDays } from './shared';
 import type { YearDaysProps } from './shared';
 import './everyday.css';
 
@@ -152,7 +152,7 @@ type CalendarProps = {
  * Up and down go a week, Page Up and Page Down a month, Escape back to where it began. Pointing shows a day, a press keeps it.
  */
 function Calendar({ chart, point, box, children }: CalendarProps) {
-  const { title, days, months, isEmpty, chosen, choose, home, amount, compare } = chart;
+  const { title, days, isEmpty, chosen, choose, home, amount, compare } = chart;
   // A press with the mouse shows no ring. The next key brings it back
   const [isMouse, setMouse] = useState(false);
   if (isEmpty || !chosen)
@@ -177,15 +177,9 @@ function Calendar({ chart, point, box, children }: CalendarProps) {
     point(undefined);
     choose(index);
   };
-  /** The same day some months on, or the last one if that month is shorter. */
-  const monthsOn = (by: number) => {
-    const own = months[chosen.month + by]?.days;
-    if (!own) return by < 0 ? 0 : days.length - 1;
-    return (own.find(({ number }) => number === chosen.number) ?? own.at(chosen.number < own[0]!.number ? 0 : -1)!).index;
-  };
   const walk = (event: KeyboardEvent) => {
     setMouse(false);
-    const next = { ArrowUp: chosen.index - 7, ArrowDown: chosen.index + 7, PageUp: monthsOn(-1), PageDown: monthsOn(1), Escape: home }[event.key];
+    const next = { ArrowUp: chosen.index - 7, ArrowDown: chosen.index + 7, PageUp: monthsOn(chart, -1), PageDown: monthsOn(chart, 1), Escape: home }[event.key];
     if (next === undefined || event.ctrlKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     keep(clamp(next, 0, days.length - 1));

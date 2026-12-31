@@ -121,7 +121,7 @@
   --on-pale: var(--ui-text);
 }
 /* Where a part has more fills than these. */
-:root .stat-charts:not(.stat-night) .stat-charts-item[data-ground='deep'] {
+:root .stat-charts .stat-charts-item[data-ground='deep'] {
   --ground: light-dark(var(--ui-card), var(--ui-card-2));
   --on-ground: light-dark(var(--ui-text), var(--white));
   --bar: light-dark(var(--deep), var(--sky));
@@ -143,7 +143,7 @@
   --shade-4: light-dark(var(--ice), color-mix(in oklab, var(--sky) 50%, var(--ice)));
   --shade-5: light-dark(color-mix(in oklab, var(--ice) 25%, var(--white)), color-mix(in oklab, var(--ice) 40%, var(--white)));
 }
-:root .stat-charts:not(.stat-night) .stat-charts-item[data-ground='sky'] {
+:root .stat-charts .stat-charts-item[data-ground='sky'] {
   --ground: light-dark(var(--ui-card), var(--ui-card-2));
   --on-ground: light-dark(var(--ui-text), var(--white));
   --bar: light-dark(var(--deep), var(--sky));
@@ -165,7 +165,7 @@
   --shade-4: light-dark(var(--ice), color-mix(in oklab, var(--sky) 50%, var(--ice)));
   --shade-5: light-dark(color-mix(in oklab, var(--ice) 25%, var(--white)), color-mix(in oklab, var(--ice) 40%, var(--white)));
 }
-:root .stat-charts:not(.stat-night) .stat-charts-item[data-ground='ink'] {
+:root .stat-charts .stat-charts-item[data-ground='ink'] {
   --ground: light-dark(var(--ui-card), var(--ink));
   --on-ground: light-dark(var(--ui-text), var(--white));
   --bar: light-dark(var(--deep), var(--sky));
@@ -176,7 +176,7 @@
   --badge: light-dark(var(--deep), light-dark(var(--ice), var(--sky)));
   --on-badge: light-dark(var(--white), var(--dark));
 }
-:root .stat-charts:not(.stat-night) .stat-charts-item[data-ground='ice'] {
+:root .stat-charts .stat-charts-item[data-ground='ice'] {
   --ground: light-dark(var(--ui-card), var(--ice-ground, color-mix(in oklab, var(--ui-c1) 36%, var(--ui-card-2))));
   --on-ground: light-dark(var(--ui-text), light-dark(var(--dark), var(--white)));
   --bar: light-dark(var(--deep), light-dark(var(--deep), color-mix(in oklab, var(--sky) 60%, var(--deep))));
@@ -189,6 +189,7 @@
 }
 :root .side-menu-frame {
   --raised: light-dark(color-mix(in oklab, var(--on-deep) 18%, var(--deep)), oklch(from color-mix(in oklab, var(--on-deep) 18%, var(--deep)) min(l, 0.535) c h));
+  --room: light-dark(var(--lighter), oklch(from var(--lighter) min(l, 0.57) c h));
 }
 :root .upload:not(.upload-everyday, [data-off]) {
   --edge: light-dark(color-mix(in oklab, var(--pale) 38%, var(--deep)), var(--ui-c5));

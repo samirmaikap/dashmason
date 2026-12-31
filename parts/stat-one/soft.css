@@ -3,7 +3,7 @@
   --ground: var(--ui-card-2);
 
   padding: 20px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
   border-radius: calc(var(--ui-radius) * 1.2);
   box-shadow: var(--ui-shadow);
 }

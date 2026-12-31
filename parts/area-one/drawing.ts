@@ -1,4 +1,5 @@
 /** The shapes, from moments to paths. Nothing in here knows about React, words or colours. */
+import { soften } from '../shape';
 import { tidy } from './data';
 import type { Moment } from './data';
 
@@ -74,7 +75,7 @@ export type Head = { right: number; bottom: number };
 const FREE = 108; // Pixels over the area
 const LEAST = 40; // The least height of a layer: two lines of words
 const MOST = 4; // The most layers
-const CORNER = 16;
+const ROUND = soften(16);
 export const DOT = 9;
 
 /** Strata: the sum rises on the left, and on the right it lies there in layers, one for each stretch of time. */
@@ -122,8 +123,8 @@ export function drawStrata(moments: Moment[], width: number, height: number, hea
     const start = ends[i]!;
     const isLast = end === last;
     const [ground, top] = [y(from(i)), y(sums[end]!)];
-    const line = isLast ? shorten(curve.slice(start), CORNER) : curve.slice(start, end);
-    const corner = isLast ? `Q${write({ x: x(end), y: top }, { x: x(end) + CORNER, y: top })}` : '';
+    const line = isLast ? shorten(curve.slice(start), ROUND) : curve.slice(start, end);
+    const corner = isLast ? `Q${write({ x: x(end), y: top }, { x: x(end) + ROUND, y: top })}` : '';
     // Every layer goes on a little under the one before it, and out of the card on the right
     const under = i ? ground + 26 * sign : ground + (low < 0 || isDown ? 0 : 1);
     const begin = i ? '' : `M${write({ x: 0, y: under }, { x: 0, y: ground })}L`;

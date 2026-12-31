@@ -22,7 +22,7 @@ export function useSizes(card: RefObject<HTMLElement | null>, assumed: number) {
     if (!element) return;
     const elements = [...element.querySelectorAll<HTMLElement>('[data-part]')];
     const observer = new ResizeObserver(() => {
-      const width = element.offsetWidth;
+      const width = element.clientWidth;
       // In a hidden tab everything measures 0. Then the last sizes stay until there is room again
       if (!width) return;
       const parts = Object.fromEntries(elements.map((part) => [part.dataset.part, { width: part.offsetWidth, height: part.offsetHeight }]));

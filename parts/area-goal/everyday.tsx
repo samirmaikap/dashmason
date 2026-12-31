@@ -5,6 +5,7 @@ import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { fix, places, widthOf } from './drawing';
 import { Card, Figure, Steady, useAreaGoal, walk } from './shared';
 import type { AreaGoalProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 /** Soft, Sheet and Two-tone: one month is always in front, the newest one at first, and you point at a day. */
@@ -67,14 +68,15 @@ export function Lead({ chart, room }: { chart: Everyday; room: number }) {
   );
 }
 
-/** Some days of the drawing, above or below the goal. The path is the whole drawing: 10 wide for each day and 100 high. */
-export function Slice({ path, from, length, of, side, goal }: { path: string; from: number; length: number; of?: { from: number; length: number }; side: 'over' | 'under'; goal: number }) {
+/** Some days of the drawing, above or below the goal. The path is the whole drawing: 10 wide for each day and 100 high. `isLit`: with the edge of the style. */
+export function Slice({ path, from, length, of, side, goal, isLit }: { path: string; from: number; length: number; of?: { from: number; length: number }; side: 'over' | 'under'; goal: number; isLit?: boolean }) {
   const [top, height] = side === 'over' ? [0, goal] : [goal, fix(100 - goal)];
   const box = of ?? { from, length };
   if (height <= 0) return null;
   return (
     <svg
       className={`area-goal-slice is-${side}`}
+      data-ui-edge={isLit}
       viewBox={`${from * 10} ${top} ${length * 10} ${height}`}
       preserveAspectRatio="none"
       aria-hidden="true"
@@ -106,7 +108,7 @@ export function Plot({ chart, path }: { chart: Everyday; path: string }) {
       {!isEmpty && (
         <>
           <div className="area-goal-all">
-            <Slices path={path} {...all} goal={place.goal} />
+            <Slices path={path} {...all} goal={place.goal} isLit />
           </div>
           <Slices path={path} from={groups[front]!.from} length={groups[front]!.length} of={all} goal={place.goal} />
         </>

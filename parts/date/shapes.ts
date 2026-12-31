@@ -1,3 +1,5 @@
+import { soften } from '../shape';
+
 type Corner = readonly [x: number, y: number, radius: number];
 
 /** A shape with square corners, each rounded by its own radius, inner corners as well. They run clockwise. */
@@ -16,8 +18,15 @@ export function rounded(corners: Corner[]) {
   return `${parts.join('').replace('L', 'M')}Z`;
 }
 
-export const box = (left: number, top: number, right: number, bottom: number, radius: number) =>
+/** The same with corners as round as the style wants them. */
+export const softened = (corners: Corner[]) => rounded(corners.map(([x, y, radius]) => [x, y, soften(radius)] as const));
+
+/** A box that keeps its corners in every style. */
+export const plainBox = (left: number, top: number, right: number, bottom: number, radius: number) =>
   rounded([[left, top, radius], [right, top, radius], [right, bottom, radius], [left, bottom, radius]]);
+
+/** A box whose corners are as round as the style wants them. */
+export const box = (left: number, top: number, right: number, bottom: number, radius: number) => plainBox(left, top, right, bottom, soften(radius));
 
 export type Grid = {
   columns: number;
@@ -30,7 +39,8 @@ export type Grid = {
 };
 
 /** The days from the first to the last as one piece, over as many weeks as it takes. */
-export function stretchPath([first, last]: [number, number], { columns, width, row, inset, radius }: Grid) {
+export function stretchPath([first, last]: [number, number], { columns, width, row, inset, radius: drawn }: Grid) {
+  const radius = soften(drawn);
   const top = Math.floor(first / columns);
   const bottom = Math.floor(last / columns);
   const left = ((first % columns) * width) / columns;
@@ -38,9 +48,9 @@ export function stretchPath([first, last]: [number, number], { columns, width, r
   const begin = (week: number) => week * row + inset;
   const end = (week: number) => (week + 1) * row - inset;
 
-  if (top === bottom) return box(left, begin(top), right, end(top), radius);
+  if (top === bottom) return plainBox(left, begin(top), right, end(top), radius);
   // Two weeks that do not touch
-  if (bottom === top + 1 && left >= right) return box(left, begin(top), width, end(top), radius) + box(0, begin(bottom), right, end(bottom), radius);
+  if (bottom === top + 1 && left >= right) return plainBox(left, begin(top), width, end(top), radius) + plainBox(0, begin(bottom), right, end(bottom), radius);
 
   const upper: Corner[] = left > 0 ? [[0, begin(top + 1), radius], [left, begin(top + 1), radius]] : [];
   const lower: Corner[] = right < width ? [[width, end(bottom - 1), radius], [right, end(bottom - 1), radius]] : [];

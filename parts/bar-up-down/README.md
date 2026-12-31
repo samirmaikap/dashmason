@@ -41,21 +41,21 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | `currency` | Three letters, such as `'EUR'`. Only for money. | `'USD'` |
 | `locale` | How numbers and dates are written, such as `'de-DE'`. | `'en-US'` |
 | `timeZone` | The zone for times that end in `Z` or an offset. Other times are shown as you write them. | `'UTC'` |
-| `height` | Pixels of the drawing under the words. Orbit never gets smaller than half its size, and a row in Spine and Sheet never lower than its words need. | what the design looks best at |
-| `labels` | Your own words, any of: `won` and `lost` (Two-tone), `noData`, `empty`. | English |
+| `height` | Pixels of the drawing under the words. Orbit never gets smaller than half its size, and a month in Pawn, Spine and Sheet never lower than its words need. | what the design looks best at |
+| `labels` | Your own words, any of: `won` and `lost` (Two-tone, and Pawn as "8 won, 4 lost"), `noData`, `empty`. | English |
 
 Hours, days, weeks, months and years need no setting: the distance between the points decides how a date is written.
 
-One month is always chosen, and the words above say its date and its whole amount. In Depth, Orbit and Spine a press chooses another one, and Escape leads back to the first choice. In Soft, Sheet and Two-tone pointing is enough. The arrow keys walk through the months, Home and End go to the first and the last one. All months together take one press of Tab. Screen readers hear the date and the amount of every month.
+One month is always chosen, and the words above say its date and its whole amount. In Pawn the month itself carries the large amount, and the words above count how many were won and lost. They add the date or the whole amount where the drawing has no room for it. In Pawn, Orbit and Spine a press chooses another one, and Escape leads back to the first choice. In Soft, Sheet and Two-tone pointing is enough. The arrow keys walk through the months, Home and End go to the first and the last one. All months together take one press of Tab. Screen readers hear the date and the amount of every month.
 
-In Depth, Orbit and Spine the blue is deeper the larger the win is, measured against the best one. Depth, Orbit and Spine move for 420 ms when you choose another month, and not at all for a reader who asked for less movement.
+In Pawn, Orbit and Spine the blue is deeper the larger the win is, measured against the best one. All three move for 420 ms when you choose another month, and not at all for a reader who asked for less movement.
 
 ## What it cannot do
 
 - Several series beside each other. They are added up.
 - Something of your own on a click.
-- Very many entries. Up to 12 look good at 340 px and up to 31 still work. Then Spine and Sheet get high, a row for each of them.
-- All names of dates side by side in a narrow box: then every second or third one shows, or Soft and Two-tone write the first letter. Names of things are cut short with dots, and the whole name stands above when you choose them.
+- Very many entries. Up to 12 look good at 340 px and up to 31 still work. Then Pawn, Spine and Sheet get high, a row for each of them.
+- All names of dates side by side in a narrow box: then Orbit shows every second or third one, and Soft and Two-tone write the first letter. Names of things are cut short with dots, and the whole name stands above when you choose them.
 - Loading or error states.
 - Text from right to left inside the drawing: time always runs from left to right.
 - Old browsers. It needs `light-dark()`, container queries and relative colours. Tested on Linux in Chrome. Not tested in Firefox and Safari.

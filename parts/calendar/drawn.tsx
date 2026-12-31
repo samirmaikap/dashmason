@@ -8,6 +8,7 @@ import { answerKeys, dayPress, drag, eventPress, Icon, kindClass, NameInput, Pop
 import type { Calendar, CalendarProps, Step } from './shared';
 import { box, round } from './shapes';
 import type { Box, Point } from './shapes';
+import '../shape'; // the lit edges of a style
 import './drawn.css';
 
 type DrawnProps = CalendarProps & {
@@ -220,7 +221,7 @@ const Picture = memo(function Picture({ drawing, stop, held, ...calendar }: Pict
   const id = useId();
   return (
     <>
-      <svg className="cal-shapes" style={{ '--lift': `url(#${id}lift)` } as CSSProperties} aria-hidden="true">
+      <svg data-ui-edge className="cal-shapes" style={{ '--lift': `url(#${id}lift)` } as CSSProperties} aria-hidden="true">
         {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing */}
         <filter id={`${id}lift`} x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feDropShadow className="cal-shade" dx="0" dy="1" stdDeviation="5" />

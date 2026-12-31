@@ -147,7 +147,7 @@ export function propsOf(part, { daily, name }, { packs, industry, rows = 7, whos
       return {
         label: 'Today',
         dates: DAYS,
-        labels: { up: 'Up {change} on yesterday', down: 'Down {change} on yesterday' },
+        labels: { up: 'Up {change} on yesterday', down: 'Down {change} on yesterday', before: 'Yesterday {value}' },
         items: [
           { label: w`${'Money'}`, value: MONEY[6], format: 'money', change: change(MONEY), layers: CHANNELS.map((history, index) => ({ label: W[`ch${index + 1}`], history })), icon: own('money'), href: href('analytics') },
           { label: w`${'Many'}`, value: 142, change: change(ORDERS), history: ORDERS, icon: daily ? icon('one', own('bag')) : own('bag'), href: href('orders') },
@@ -437,10 +437,12 @@ export function propsOf(part, { daily, name }, { packs, industry, rows = 7, whos
       defaultOpen: byHand ? null : 'stock',
     }),
     upload: () => {
-      const file = (id, size, more) => ({ id, name: id, size: size * 1e6, ...more });
+      // These two are made of the photos, and our example photos show a mug, whatever the industry. Where the files are no photos, they show the names, as the website does
+      const seen = W.photo === 'photo' && ['patch', 'iris'].includes(name), key = (id) => ({ close: 'handle', wide: 'on-table', scan: 'shelf' })[id] ?? id, own = (id) => /^[a-z]+$/.test(key(id)) ? `.${key(id)}` : `['${key(id)}']`;
+      const file = (id, size, more) => ({ id, name: id, size: size * 1e6, ...(seen && { src: use('upload/photos', 'photos', `${own(id.split('.')[0])}.src`), focus: use('upload/photos', 'photos', `${own(id.split('.')[0])}.focus`) }), ...more });
       return {
         title: w`${'Photos'}`,
-        note: W.p5,
+        note: seen ? 'Stoneware mug, oat' : W.p5,
         name: 'photos',
         locale: 'en-GB',
         // In your product this is your own request. Here nothing leaves the page
@@ -494,7 +496,7 @@ export function propsOf(part, { daily, name }, { packs, industry, rows = 7, whos
     avatar: () => ({
       title: w`${'One'} #4824`,
       items: [['mira', 'Mira Okafor', W.own, 'here', 2], ['dev', 'Dev P.', W.r2, 'here', 1], ['ines', 'Ines Costa', w`${'Photos'}`, 'here', 4], ['maya', 'Maya Ortiz', W.r2, 'away', 6], ['theo', 'Theo Lindqvist', W.r1, 'away', 3], ['juno', 'Juno Park', W.help, 'away', 5], ['noor', 'Noor Haddad', W.help, 'invited', 3]].map((one, at, all) => (daily ? all[[0, 1, 2, 3, 6, 4, 5][at]] : one)) // the everyday ones show who is only invited among the first five
-        .map(([value, label, role, state, color]) => ({ value, label, role, state, color, face: use('avatar/faces', 'faces', `.${value}`) })),
+        .map(([value, label, role, state, color]) => ({ value, label, role, state, color, face: use('avatar/faces', 'faces', `.${value}`), ...(name === 'peek' && value === 'mira' && { you: true }) })),
       ...(daily && { defaultSelected: 'dev' }),
     }),
     progress: () => {

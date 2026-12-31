@@ -1,9 +1,9 @@
 /* Sheet: lines on one sheet. */
 .form-sheet .form-stage {
-  --inner: calc(var(--ui-radius) - 4px);
+  --inner: calc(var(--ui-radius) * 0.8);
 
   border: 1.5px solid var(--edge);
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 /* A line with a mistake has a colour, and stays inside the corners of the sheet */

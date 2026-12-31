@@ -60,7 +60,7 @@ export type Row = {
   main: number | null | undefined;
   other: number | null | undefined;
   otherTime: number;
-  /** Only for Stairs: half the width of a step, 0 to 50, and the time it begins at if it stands for a stretch of time. */
+  /** Only for Stairs and Chips: half the width of a step or a pile, 0 to 50. Only for Stairs: the time a step begins at, if it stands for a stretch of time. */
   half?: number;
   since?: number;
 };
@@ -263,6 +263,7 @@ export function createNumbers({ format = 'number', currency = 'USD', locale = 'e
   const scale = format === 'percent' ? 100 : 1;
   const value = new Intl.NumberFormat(locale, format === 'money' ? style : { ...style, maximumFractionDigits: format === 'percent' ? 1 : 2 });
   const compact = new Intl.NumberFormat(locale, { ...style, notation: 'compact', maximumSignificantDigits: 3 });
+  const whole = new Intl.NumberFormat(locale, { ...style, minimumFractionDigits: 0, maximumFractionDigits: 0 });
   const points = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 
   return {
@@ -270,6 +271,8 @@ export function createNumbers({ format = 'number', currency = 'USD', locale = 'e
     /** For the scale: $20K. Small change keeps its cents: $0.80. */
     compact: (amount: number) =>
       format === 'money' && Math.abs(amount) < 10 && !Number.isInteger(amount) ? value.format(amount) : compact.format(amount / scale),
+    /** A round amount without cents: $1,000. From a million on in short: $1M. */
+    round: (amount: number) => (amount >= 1e6 ? compact : Number.isInteger(amount) ? whole : value).format(amount / scale),
     /** The size of a difference, without a sign. */
     difference: (amount: number) => (format === 'percent' ? points : value).format(Math.abs(amount)),
     symbol: format === 'money' ? value.formatToParts(0).find((part) => part.type === 'currency')?.value : undefined,

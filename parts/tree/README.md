@@ -37,7 +37,7 @@ What each design needs beside `theme.css`:
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
-| Nest | the two files with the name of the design, such as `waves.tsx` and `waves.css`, and `shared.tsx`, `shared.css` |
+| Nest | the two files with the name of the design, such as `nest.tsx` and `nest.css`, and `shared.tsx`, `shared.css` |
 
 ## Props
 

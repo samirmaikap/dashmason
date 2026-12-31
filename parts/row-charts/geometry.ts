@@ -6,8 +6,6 @@ export const round = (value: number) => Number(value.toFixed(2));
 export const lerp = (from: number, to: number, part: number) => from + (to - from) * part;
 export const clamp = (value: number, least: number, most: number) => Math.max(least, Math.min(most, value));
 export const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
-/** What is left after going round and round: -1 of 7 is 6. */
-export const wrap = (value: number, count: number) => ((value % count) + count) % count;
 
 /** The numbers from `from` to `to`, in equal steps, both ends included. */
 export const steps = (from: number, to: number, count: number) => Array.from({ length: count + 1 }, (_, i) => lerp(from, to, i / count));

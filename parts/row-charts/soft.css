@@ -7,7 +7,7 @@
 .row-charts-soft tbody tr {
   --chart-ground: var(--ui-card-2);
   padding-right: 18px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--ui-card-2);
 }
 

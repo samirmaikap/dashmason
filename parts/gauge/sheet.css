@@ -6,11 +6,11 @@
 
 .gauge-sheet .gauge-card {
   --room: calc(100cqi - 100px);
-  --round: calc(var(--ui-radius) - 4px);
+  --round: calc(var(--ui-radius) * 0.8);
 
   background: var(--ui-card);
   border: 1.5px solid var(--edge);
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 .gauge-sheet .gauge-top {

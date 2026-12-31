@@ -1,5 +1,6 @@
 'use client';
 
+import { soften } from '../shape';
 import { clamp, fix, widthOf } from './drawing';
 import { EverydayCard, Season, usePointer } from './everyday';
 import type { BarManyProps } from './everyday';
@@ -26,7 +27,7 @@ export function BarManySheet(props: BarManyProps) {
   const x = keepIn((on + 0.5) * pitch - stem / 2, stem);
   const left = keepIn(x + stem / 2 - flag / 2, flag);
   // Where the stem stands at the end of the flag, that corner is not round
-  const corners = `16px 16px ${fix(clamp(0, left + flag - x - stem, 16))}px ${fix(clamp(0, x - left, 16))}px`;
+  const corners = `${fix(soften(16))}px ${fix(soften(16))}px ${fix(clamp(0, left + flag - x - stem, 16))}px ${fix(clamp(0, x - left, 16))}px`;
   return (
     <EverydayCard chart={chart} name="sheet" height={height}>
       <Season chart={chart} on={on} point={point} height={height}>

@@ -19,8 +19,9 @@
 }
 .bar-goal-card {
   overflow: hidden;
-  background: var(--ui-card);
-  border-radius: calc(var(--ui-radius) + 8px);
+  background: var(--ui-pane);
+  border: var(--ui-border) solid var(--ui-line);
+  border-radius: calc(var(--ui-radius) * 1.4);
   box-shadow: var(--ui-shadow);
 }
 

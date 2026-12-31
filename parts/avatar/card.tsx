@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { capital, isDrawn, step, Tint, useBeforePaint, usePhotos, useTeam } from './shared';
 import type { AvatarProps, Person, Photos } from './shared';
+import '../shape'; // the lit edges of a style
 import './card.css';
 
 /** So many people stand there before you ask for more. */
@@ -20,16 +21,16 @@ const Icon = ({ name }: { name: keyof typeof SIGNS }) => (
   </svg>
 );
 
-type FaceProps = { one: Person; tint: string; photos: Photos; isSmall?: boolean };
+type FaceProps = { one: Person; tint: string; photos: Photos; isSmall?: boolean; isLarge?: boolean };
 
 /** A drawn face, a photo, or the letters: until a photo is there, and when it does not load. */
-function Face({ one, tint, photos, isSmall }: FaceProps) {
+function Face({ one, tint, photos, isSmall, isLarge }: FaceProps) {
   const photo = photos(one);
   const filter = one.state === 'away' ? `url(#${tint})` : undefined;
   return (
     <span className="avatar-card-face" data-state={one.state} aria-hidden="true">
       {isDrawn(one) ? (
-        <svg viewBox={isSmall ? '8 -4 104 104' : '-10 -9 140 140'}>
+        <svg data-ui-edge={isLarge ? '' : undefined} viewBox={isSmall ? '8 -4 104 104' : '-10 -9 140 140'}>
           <g filter={filter}>{one.face!.draw(one.state)}</g>
         </svg>
       ) : (
@@ -114,7 +115,7 @@ function Card({ look, ...props }: AvatarProps & { look: string }) {
       </header>
       <div className="avatar-card-all">
         <div className="avatar-card-one">
-          <div className="avatar-card-portrait">{on ? <Face one={on} tint={tint} photos={photos} /> : <Nobody />}</div>
+          <div className="avatar-card-portrait">{on ? <Face one={on} tint={tint} photos={photos} isLarge /> : <Nobody />}</div>
           <div className="avatar-card-words">
             <b>{on ? on.label : team.labels.none}</b>
             {on?.role && <span>{on.role}</span>}

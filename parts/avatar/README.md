@@ -62,21 +62,23 @@ One person in `items`:
 | `state` | `'here'`, `'away'` or `'invited'`. Leave it out for everybody if you do not know it, and nothing is said about it. |
 | `photo` | An address of a picture. A person who is only invited shows no photo. |
 | `face` | A drawn person from `faces.tsx`. A `photo` comes first. |
-| `color` | The ground behind this person in the first seven: `1` to `5` for `--ui-c1` to `--ui-c5`, `6` for a pale coral. Without it they take turns. |
+| `you` | `true` for the person who looks at the page. Peek writes "You" on their tube, the other designs leave it out. |
+| `color` | The ground behind this person in the first eight: `1` to `5` for `--ui-c1` to `--ui-c5`, `6` for a pale coral. Without it they take turns. |
 
 `selected` and `open` can be left to the avatars, or held by you. Hand in `selected` and it only changes when you change it.
 
 ## Keys
 
-Tab stops once, at the one you are on. Arrows, Home and End go from one to the next in the order of your list. Then comes the "+6": Enter opens it. In the first seven it is a list, in which arrows go up and down and Escape closes it.
+Tab stops once, at the one you are on. Arrows, Home and End go from one to the next in the order of your list. Then comes the "+6": Enter opens it. In the first eight it is a list, in which arrows go up and down and Escape closes it.
 
 ## Good to know
 
 - Whoever is away is tinted in two colours of your theme, a photo too. Beside photos and initials a moon says away and an envelope says invited.
 - The initials stay until a photo is there, and when it does not load. Two people with the same initials: the second one gets "May" instead of "MO".
-- On a wide card fit seven people, on a phone 4 in Arches, 5 in Hand, Crowd, Cells and Bend, 6 in Arc and Hills. The others are behind the "+6". Crowd and Hills have at most three places for people who are here, and Hills three for people who are away. Soft, Sheet and Two-tone show five.
-- The first seven are made for a card of 300 px and more, and change to their wide drawing at 616 px. Soft, Sheet and Two-tone are made for 340 to 640 px.
-- Small, the first seven need a cell of 168 px. Give Arc 184 px from a hundred people on.
+- On a wide card fit seven people, on a phone 4 in Peek and Arches, 5 in Hand, Crowd, Cells and Bend, 6 in Arc and Hills. The others are behind the "+6". Crowd and Hills have at most three places for people who are here, and Hills three for people who are away. Soft, Sheet and Two-tone show five.
+- The first eight are made for a card of 300 px and more, and change to their wide drawing at 616 px. Soft, Sheet and Two-tone are made for 340 to 640 px.
+- In Peek the tubes glide when somebody else is chosen, or when a `state` changes. Whoever asked their system for less motion sees the end at once.
+- Small, the first eight need a cell of 168 px. Give Arc 184 px from a hundred people on.
 - Several small rows of Sheet, one directly after the other, join to one sheet.
 
 ## What it cannot do

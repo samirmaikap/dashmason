@@ -3,7 +3,7 @@
   --inner: 48px;
 
   padding: 24px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
   border-radius: calc(var(--ui-radius) + 12px);
   box-shadow: var(--ui-shadow);
 }
@@ -33,7 +33,7 @@
 .stat-goal-soft .stat-goal-money {
   overflow: hidden;
   background: var(--pale);
-  border-radius: calc(var(--high) / 2);
+  border-radius: 32px;
 }
 
 .stat-goal-soft .stat-goal-in,
@@ -60,7 +60,7 @@
   margin-top: 14px;
   padding: 14px 16px;
   background: var(--ui-card-2);
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 .stat-goal-soft:is([data-state='behind'], [data-state='missed']) .stat-goal-note {

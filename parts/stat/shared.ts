@@ -49,6 +49,19 @@ export const defaultLabels = {
   over: 'Over the {target} target',
   under: 'Under the {target} target',
   target: 'Target {target}',
+  /** Posts, on its plate: the entry before the newest one, such as "Yesterday {value}". Leave it out and the plate names the date. */
+  before: 'Before {value}',
+  /** Posts, on its plate: the entry before any other one. */
+  earlier: '{date} {value}',
+  noBefore: 'No earlier figure',
+  /** Posts, on an earlier day. */
+  upOn: 'Up {change} on {date}',
+  downOn: 'Down {change} on {date}',
+  /** Posts, how far a figure is from its target. A percentage is so many points away. */
+  points: '{number} points',
+  belowTarget: '{difference} below',
+  overTarget: '{difference} over',
+  onTarget: 'On target',
   /** Fuse, about the first three figures. */
   product: '{second} × {third} = {product}',
   rounded: '{product}. {name} is rounded, so this differs from {total} by {difference}',

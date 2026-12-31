@@ -11,6 +11,7 @@
 
   border-radius: 26px;
   background: var(--deep);
+  box-shadow: var(--ui-lit-box);
 }
 
 .side-menu-nest .side-menu-shape {
@@ -33,7 +34,8 @@
   position: absolute;
   inset: -5px 0 -5px 10px;
   border-radius: 16px;
-  background: color-mix(in oklab, var(--deep) 78%, var(--light));
+  background: var(--room);
+  box-shadow: var(--ui-lit-box);
 }
 
 .side-menu-nest .side-menu-link[aria-current]::before {

@@ -16,8 +16,9 @@
 }
 .page-numbers-bar[data-card] {
   padding: 24px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 .page-numbers-bar > header {
@@ -63,8 +64,7 @@
 .page-numbers-bar > [aria-busy] + nav {
   margin-top: 16px;
 }
-.page-numbers-bar nav > svg,
-.page-numbers-bar nav > * > [data-shape] {
+.page-numbers-bar nav > svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -72,11 +72,7 @@
   overflow: visible;
   pointer-events: none;
 }
-.page-numbers-bar nav > svg:not(:first-child) {
-  z-index: 999;
-}
 
-/* Every part carries its own shape, and may be a little wider than itself */
 .page-numbers-bar [data-state='seen'] {
   --fill: var(--deep);
   --ink: var(--deep-ink);
@@ -106,19 +102,17 @@
 .page-numbers-bar [data-failed] [data-state='flap'] {
   --fill: color-mix(in oklab, var(--ui-c4) 52%, light-dark(var(--ui-card), var(--ui-on-c1)));
 }
-.page-numbers-bar nav > svg path,
-.page-numbers-bar nav > * > [data-shape] path {
+.page-numbers-bar nav > svg path {
   fill: var(--fill);
 }
-.page-numbers-bar nav > button:hover:is([data-state='seen'], [data-state='next']):not([aria-disabled]) > [data-shape] path {
+.page-numbers-bar nav > svg [data-hot]:is([data-state='seen'], [data-state='next']) {
   fill: var(--hot);
 }
 
-/* The nearer to the page you are on, the further in front */
 .page-numbers-bar nav > :where(button, div:not([popover])) {
   position: absolute;
   top: 0;
-  z-index: var(--near);
+  z-index: 1;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -160,15 +154,12 @@
   font-size: 14px;
   font-weight: 500;
 }
-.page-numbers-bar nav > button > svg:not([data-shape], [data-dots]) {
+.page-numbers-bar nav > button > svg:not([data-dots]) {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.page-numbers-bar button[data-state='off'] {
-  z-index: 1;
 }
 .page-numbers-bar button[data-state='off'] > svg {
   opacity: 0.55;

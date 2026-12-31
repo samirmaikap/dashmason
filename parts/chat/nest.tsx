@@ -4,6 +4,7 @@ import type { ChatProps, Message } from './data';
 import { talksOf } from './data';
 import { Card, Entry, Field, File, fileOf, fit, largeSize, linesOf, Nothing, partOf, Photo, Reads, Swap, Typing, useCard } from './card';
 import type { CardState } from './card';
+import { soften } from '../shape';
 import './nest.css';
 
 const GAP = 10;
@@ -87,7 +88,7 @@ function Talk({ level = 0, ...props }: TalkProps) {
   if (!message) return null;
   const isAlone = !level && !rest.length;
   return (
-    <div className="chat-nest-talk chat-ground" data-side={message.to} data-depth={level || undefined} style={{ flexGrow: talk.length, borderRadius: radius - level * 6 }}>
+    <div className="chat-nest-talk chat-ground" data-side={message.to} data-depth={level || undefined} style={{ flexGrow: talk.length, borderRadius: soften(radius - level * 6) }}>
       <div className="chat-nest-message" style={{ paddingTop: isAlone ? undefined : 16 + Math.min(12, air / (level + talk.length) / 4) }}>
         <div data-part={partOf(message)}>
           <Entry card={card} message={message} {...entry} hasNoFile={isAlone} />

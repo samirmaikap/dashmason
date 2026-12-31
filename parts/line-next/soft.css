@@ -1,4 +1,7 @@
 /* Soft: everything lies in soft blocks. */
+.line-next-soft {
+  --block: var(--ui-card-2);
+}
 .line-next-soft .line-next-ends {
   padding: 10px 18px;
   background: var(--block);

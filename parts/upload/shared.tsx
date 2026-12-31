@@ -105,19 +105,20 @@ export function useUpload(props: UploadProps, max = 6) {
     added.filter(({ state }) => state === 'sending').forEach(deliver);
   };
 
-  /** After a photo is removed the keys go on with its neighbour, or with "Choose files". */
-  const [goal, setGoal] = useState<{ at: number } | null>(null);
+  /** After a photo is removed the keys go on with the same button of its neighbour, or with "Choose files". */
+  const [goal, setGoal] = useState<{ at: number; kind: string } | null>(null);
   useEffect(() => {
     if (!goal) return;
-    const buttons = card.current?.querySelectorAll<HTMLElement>('.upload-remove') ?? [];
+    const buttons = card.current?.querySelectorAll<HTMLElement>(goal.kind) ?? [];
     (buttons[Math.min(goal.at, buttons.length - 1)] ?? input.current)?.focus({ preventScroll: true });
   }, [goal]);
 
   const remove = (photo: Photo, button: HTMLElement) => {
-    const buttons = [...(card.current?.querySelectorAll('.upload-remove') ?? [])];
+    const kind = `.${button.classList[0]}`;
+    const buttons = [...(card.current?.querySelectorAll(kind) ?? [])];
     stops.current.get(photo.id)?.abort();
     change((all) => all.filter((each) => each.id !== photo.id));
-    setGoal({ at: buttons.indexOf(button) });
+    setGoal({ at: buttons.indexOf(button), kind });
     setMessage({ text: withCount(tell(photo.state === 'sending' ? labels.stopped : labels.removed, [photo.name])) });
   };
 
@@ -187,6 +188,7 @@ export function useUpload(props: UploadProps, max = 6) {
     isNarrow,
     /** So narrow that some designs need another order. */
     isTight: cardWidth < 442,
+    cardWidth,
     /** How wide the stage is: the card without its margins. */
     width: cardWidth - (isNarrow ? 32 : 48),
     words,
@@ -323,35 +325,46 @@ type ItemProps = {
 
 /** One photo with its words and buttons. */
 export function Item({ upload, photo, look = '', place, fact = upload.words.fact(photo), big = 15, room = Infinity, hasPicture, children }: ItemProps) {
-  const { words, labels } = upload;
-  const { fill } = words;
-  const { name } = photo;
-  const state = upload.stateOf(photo);
-  const isTooBig = words.isTooBig(photo);
-  const other = useRef<HTMLInputElement>(null);
   const size = Math.min(big, room / widthOf(fact.number));
   const isLong = widthOf(fact.number) * size + widthOf(fact.full.replace(fact.number, '')) * 15 > room;
   return (
     <li
       className={`upload-photo ${look}`}
       style={{ ...placed(place), '--big': `${size}px` } as CSSProperties}
-      data-state={state}
+      data-state={upload.stateOf(photo)}
       onClick={() => upload.select(photo)}
       onFocus={(event) => event.target.matches(':focus-visible') && upload.select(photo)}
     >
       {children}
-      <Name name={name}>{hasPicture && <Picture photo={photo} />}</Name>
+      <Name name={photo.name}>{hasPicture && <Picture photo={photo} />}</Name>
       <Fact text={isLong ? fact.short : fact.full} number={fact.number} />
-      {state === 'failed' && !upload.disabled && (
-        <button
-          type="button"
-          className="upload-replace"
-          aria-label={fill(isTooBig || !photo.file ? labels.replaceName : labels.retryName, { name })}
-          onClick={() => (isTooBig || !photo.file ? other.current?.click() : upload.deliver(photo))}
-        >
-          {fill(isTooBig || !photo.file ? labels.replace : labels.retry)}
-        </button>
-      )}
+      {upload.stateOf(photo) === 'failed' && <Replace upload={upload} photo={photo} />}
+      <Remove upload={upload} photo={photo} />
+    </li>
+  );
+}
+
+type ButtonProps = { upload: Upload; photo: Photo };
+
+/** Puts another file in the place of a photo, or sends it again if only the sending failed. With a sign in it, it says in its name what it does. */
+export function Replace({ upload, photo, children }: ButtonProps & { children?: ReactNode }) {
+  const { words, labels } = upload;
+  const { fill } = words;
+  const { name } = photo;
+  const other = useRef<HTMLInputElement>(null);
+  if (upload.disabled) return null;
+  const isFailed = upload.stateOf(photo) === 'failed';
+  const canRetry = isFailed && !words.isTooBig(photo) && photo.file;
+  return (
+    <>
+      <button
+        type="button"
+        className="upload-replace"
+        aria-label={fill(canRetry ? labels.retryName : isFailed ? labels.replaceName : labels.replaceIn, { name })}
+        onClick={() => (canRetry ? upload.deliver(photo) : other.current?.click())}
+      >
+        {children || fill(canRetry ? labels.retry : labels.replace)}
+      </button>
       <input
         ref={other}
         type="file"
@@ -362,14 +375,20 @@ export function Item({ upload, photo, look = '', place, fact = upload.words.fact
           event.currentTarget.value = '';
         }}
       />
-      {!upload.disabled && (
-        <button type="button" className="upload-remove" aria-label={fill(state === 'sending' ? labels.stop : labels.remove, { name })} onClick={(event) => upload.remove(photo, event.currentTarget)}>
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M4 4L12 12M12 4L4 12" />
-          </svg>
-        </button>
-      )}
-    </li>
+    </>
+  );
+}
+
+/** Takes a photo out, or stops it on its way. */
+export function Remove({ upload, photo }: ButtonProps) {
+  const { words, labels, stateOf } = upload;
+  if (upload.disabled) return null;
+  return (
+    <button type="button" className="upload-remove" aria-label={words.fill(stateOf(photo) === 'sending' ? labels.stop : labels.remove, { name: photo.name })} onClick={(event) => upload.remove(photo, event.currentTarget)}>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M4 4L12 12M12 4L4 12" />
+      </svg>
+    </button>
   );
 }
 
@@ -417,8 +436,8 @@ export function Fit({ text: { full, short } }: { text: Fitting }) {
   );
 }
 
-/** The photo itself, as a small square. What the browser cannot show, a TIF for one, has only its name. */
-function Picture({ photo: { src, file } }: { photo: Photo }) {
+/** The address of the photo itself, and how wide it is for its height once that is known. What the browser cannot show, a TIF for one, is `isBlind`. */
+export function usePicture({ src, file }: Photo) {
   const [own, setOwn] = useState<string>();
   useEffect(() => {
     if (src || !file) return;
@@ -428,22 +447,35 @@ function Picture({ photo: { src, file } }: { photo: Photo }) {
   }, [src, file]);
 
   const image = useRef<HTMLImageElement>(null);
-  const [broken, setBroken] = useState<string>();
-  const address = src ?? own;
+  const [seen, setSeen] = useState<{ address: string; ratio: number }>();
+  const address = src ?? (file && own);
   useEffect(() => {
-    image.current?.decode().catch(() => setBroken(address));
+    const picture = image.current;
+    if (!address || !picture) return;
+    picture.decode().then(
+      () => setSeen({ address, ratio: picture.naturalWidth / picture.naturalHeight || 1 }),
+      () => setSeen({ address, ratio: 0 }),
+    );
   }, [address]);
 
-  return address && address !== broken ? <img ref={image} className="upload-picture" src={address} alt="" draggable={false} /> : null;
+  const ratio = seen && seen.address === address ? seen.ratio : undefined;
+  return { image, address, ratio, isBlind: ratio === 0 || !(src || file) };
+}
+
+/** The photo itself, as a small square. What the browser cannot show has only its name. */
+function Picture({ photo }: { photo: Photo }) {
+  const { image, address, isBlind } = usePicture(photo);
+  return address && !isBlind ? <img ref={image} className="upload-picture" src={address} alt="" draggable={false} /> : null;
 }
 
 /** The next empty place. It takes a press as well as a drop. */
-export function DropPlace({ upload, place, look = '' }: { upload: Upload; place?: Place; look?: string }) {
+export function DropPlace({ upload, place, look = '', style, children }: { upload: Upload; place?: Place; look?: string; style?: CSSProperties; children?: ReactNode }) {
   if (!upload.room) return null;
   const [title, more] = upload.disabled && upload.shut ? upload.shut.map((text) => ({ full: text, short: text })) : upload.words.place(upload.photos, upload.held);
   return (
     <li className={`upload-place ${look}`} style={placed(place)}>
-      <label htmlFor={`${upload.id}-files`}>
+      <label htmlFor={`${upload.id}-files`} style={style}>
+        {children}
         {title && (
           <b>
             <Fit text={title} />

@@ -5,6 +5,7 @@ import type { Data, LineSeveralProps, Moment, Reading, Row } from './data';
 import { widthOf } from './drawing';
 import { Card, Choice, colourOf, inOrder, useChoices, useLineSeveral, useWidth } from './shared';
 import type { LineSeveralChart } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 /** The height of the drawing, as in everyday.css. */
@@ -118,7 +119,7 @@ function Plot({ chart, at, point }: { chart: LineSeveralChart; at: number; point
         </i>
       ))}
       <i className="line-several-guide" />
-      <svg viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+      <svg data-ui-edge="" viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
         {inOrder(lines, chosen).map(({ row, path }) => (
           <path key={row.name} className={`line-several-line ${colourOf(row)}${row === chosen ? ' is-on' : ''}`} d={path} />
         ))}

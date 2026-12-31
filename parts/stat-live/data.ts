@@ -25,8 +25,6 @@ export const defaultLabels = {
   wait: '{n} min wait',
   /** Several came in one minute. */
   several: '{n} at once',
-  /** Swarm: how many people one dot stands for. */
-  dot: 'One dot is {n}',
 };
 
 export type LiveProps = {
@@ -36,7 +34,7 @@ export type LiveProps = {
   items: LiveItem[];
   /** The time it is, an ISO date with its time. From there the card goes on by itself, one step at every full minute. */
   now: string;
-  /** How many people are here at this moment. Leave it out and the card does not speak of them. In Swarm every dot is one of them. */
+  /** How many people are here at this moment. Leave it out and the card does not speak of them. */
   people?: number;
   /** How `value` is written. Default: `number`. */
   format?: 'number' | 'money';
@@ -106,14 +104,12 @@ export type Hour = {
   from: string;
   now: string;
   labels: LiveLabels;
-  /** A whole number as the locale writes it. */
-  number: (value: number) => string;
 };
 
 export const fill = (label: string, n: string) => label.replaceAll('{n}', n);
 
-/** The last sixty minutes in words. `passed` is how many minutes went by since `now`. `isEach` gives every item its own moment, also when several share a minute. */
-export function readHour(props: LiveProps, passed = 0, isEach?: (count: number) => boolean): Hour {
+/** The last sixty minutes in words. `passed` is how many minutes went by since `now`. */
+export function readHour(props: LiveProps, passed = 0): Hour {
   const { items, people, format = 'number', locale = 'en-US', currency = 'USD', timeZone = 'UTC' } = props;
   const labels = { ...defaultLabels, ...props.labels };
   const read = clockReader(timeZone);
@@ -129,10 +125,9 @@ export function readHour(props: LiveProps, passed = 0, isEach?: (count: number) 
     .filter(({ ago }) => ago < 60)
     .sort((a, b) => b.ago - a.ago || Date.parse(a.item.at) - Date.parse(b.item.at));
   const groups: { ago: number; items: LiveItem[] }[] = [];
-  const isAlone = isEach?.(recent.length);
   for (const { item, ago } of recent) {
     const last = groups.at(-1);
-    if (last?.ago === ago && !isAlone) last.items.push(item);
+    if (last?.ago === ago) last.items.push(item);
     else groups.push({ ago, items: [item] });
   }
 
@@ -172,7 +167,6 @@ export function readHour(props: LiveProps, passed = 0, isEach?: (count: number) 
     from: timeOf(60),
     now: timeOf(0),
     labels,
-    number: whole.format,
   };
 }
 

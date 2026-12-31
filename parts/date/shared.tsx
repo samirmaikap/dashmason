@@ -8,6 +8,7 @@ import { useLetters, useWidth } from './letters';
 import { read } from './read';
 import { stretchPath } from './shapes';
 import type { Grid } from './shapes';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { DateField, DateLabels, DatePick, DateProps, DateValue } from './data';
@@ -661,9 +662,9 @@ const DayButton = ({ dates, day, children }: { dates: Dates; day: Day; children:
   </button>
 );
 
-/** One piece under the days or the fields. */
-export const Shape = ({ path, look = 'date-chosen', state }: { path: string; look?: string; state?: Question['state'] }) => (
-  <svg className={`date-shape ${look}`} data-state={state} aria-hidden="true">
+/** One piece under the days or the fields. With `isLit` its edge has the light of the style, if there is one. */
+export const Shape = ({ path, look = 'date-chosen', state, isLit }: { path: string; look?: string; state?: Question['state']; isLit?: boolean }) => (
+  <svg className={`date-shape ${look}`} data-state={state} data-ui-edge={isLit ? '' : undefined} aria-hidden="true">
     <path d={path} />
   </svg>
 );

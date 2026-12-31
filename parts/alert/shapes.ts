@@ -1,3 +1,4 @@
+import { soften } from '../shape';
 import type { Tone } from './shared';
 
 export type Box = { x: number; y: number; w: number; h: number };
@@ -24,7 +25,7 @@ export type Space = {
   isCalm: boolean;
 };
 
-/** A name for the stylesheet and a path, from back to front. */
+/** A name for the stylesheet and a path, from back to front. With `cut` in its name nothing of it goes beyond its outline, not even the edge of a style. */
 export type Shape = [part: string, path: string];
 
 export const NOTHING = 'M0 0';
@@ -46,8 +47,11 @@ export const outline = (corners: Corner[]) =>
     })
     .join('')}Z`;
 
-/** A box with one radius, or with one for each corner. */
-export const box = (x: number, y: number, w: number, h: number, a = 0, b = a, c = a, d = a) =>
+/** A box with one radius, or with one for each corner. They follow the style. */
+export const box = (x: number, y: number, w: number, h: number, a = 0, b = a, c = a, d = a) => still(x, y, w, h, soften(a), soften(b), soften(c), soften(d));
+
+/** A box whose corners are the same in every style. */
+export const still = (x: number, y: number, w: number, h: number, a = 0, b = a, c = a, d = a) =>
   w <= 0 || h <= 0 ? NOTHING : outline([[x, y, a], [x + w, y, b], [x + w, y + h, c], [x, y + h, d]]);
 
 /** A box whose ends are round. */

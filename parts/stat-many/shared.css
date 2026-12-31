@@ -40,8 +40,18 @@
   position: relative;
   overflow: hidden;
   border-radius: calc(var(--ui-radius) * 2.2);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
+}
+
+/* The border lies over the drawing, which goes up to the rim */
+.stat-many-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--ui-border) solid var(--ui-line);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .stat-many-plate > svg {

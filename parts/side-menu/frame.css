@@ -8,6 +8,8 @@
   --on-pale: light-dark(var(--ui-on-c3), var(--ui-on-c5));
   /* A step lighter than the menu, but never so light that its white letters fade */
   --raised: oklch(from color-mix(in oklab, var(--on-deep) 18%, var(--deep)) min(l, 0.535) c h);
+  --lighter: color-mix(in oklab, var(--deep) 78%, var(--light));
+  --room: oklch(from var(--lighter) min(l, 0.57) c h);
   /* The mouse on a row: darker where the words are white on a colour, lighter in the dark */
   --shade: light-dark(color-mix(in oklab, var(--ui-c5) 28%, transparent), color-mix(in oklab, var(--on-deep) 14%, transparent));
   --under: light-dark(color-mix(in oklab, var(--ui-c5) 34%, transparent), color-mix(in oklab, var(--ui-page) 60%, transparent));
@@ -168,9 +170,23 @@
   scrollbar-color: color-mix(in oklab, currentColor 45%, transparent) transparent;
 }
 
+/* A list with room for all rows does not scroll. So the edge that a style draws around a shape in it may reach out */
+.side-menu-frame:not([style*='--cut']) .side-menu-list {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
 .side-menu-frame .side-menu-groups {
+  position: relative;
   min-height: 100%;
   padding: 12px 0;
+}
+
+/* All shapes behind the groups, as one drawing: a style draws one edge around them */
+.side-menu-behind {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
 }
 
 .side-menu-frame .side-menu-group {

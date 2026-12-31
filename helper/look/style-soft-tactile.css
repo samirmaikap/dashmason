@@ -1,0 +1,94 @@
+/* The style "Soft Tactile". Its first colours: #9a4707, #994b0f */
+:root,
+[data-theme='light'] {
+  --ui-brand: #9a4707;
+  --ui-c1: #A64D08;
+  --ui-on-c1: #FFFFFF;
+  --ui-c2: #f2b271;
+  --ui-on-c2: #2B2520;
+  --ui-c3: #f4dfc8;
+  --ui-on-c3: #2B2520;
+  --ui-c4: #f58a8a;
+  --ui-on-c4: #2B2520;
+  --ui-c5: #3a2a1d;
+  --ui-on-c5: #ffffff;
+  --ui-page: #ECE6DF;
+  --ui-card: #FBF9F6;
+  --ui-card-2: #EFE9E2;
+  --ui-text: #2B2520;
+  --ui-muted: #675D54;
+  --ui-line: #DDD5CC;
+  --ui-line-strong: #8a7f74;
+  --ui-button: #2B2520;
+  --ui-on-button: #FFFFFF;
+  --ui-lead: #9a4707;
+  --ui-soft: #FBE8D4;
+  --ui-done: #A64D08;
+  --ui-on-done: #FFFFFF;
+  --ui-shadow: 0 0 0 transparent;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #B42318;
+  --ui-bad-soft: #FCE8E6;
+  --ui-up: 0 12px 28px rgba(70,45,20,.16);
+  --ui-ice: var(--ui-c3);
+  --ui-mist: color-mix(in oklab, var(--ui-c3) 34%, var(--ui-card));
+  --ui-corner: 0.75;
+  --ui-radius: 14px;
+  --ui-radius-small: 10px;
+  --ui-border: 0px;
+  --ui-between: 82%;
+  --ui-badge: 11%;
+  --ui-lit-edge: url(#ui-edge);
+  --ui-lit-box: inset 0 1.5px 0.8px rgb(255 255 255 / 0.42), inset 0 -2.5px 1.6px rgb(40 20 10 / 0.28), 0 2px 5px rgb(40 20 10 / 0.26);
+}
+[data-theme='dark'] {
+  --ui-brand: #994b0f;
+  --ui-c1: #994b0f;
+  --ui-on-c1: #ffffff;
+  --ui-c2: #f2a04f;
+  --ui-on-c2: #1E1A17;
+  --ui-c3: #fbe8d4;
+  --ui-on-c3: #1E1A17;
+  --ui-c4: #ff8f8f;
+  --ui-on-c4: #1E1A17;
+  --ui-c5: #6c5948;
+  --ui-on-c5: #ffffff;
+  --ui-page: #1E1A17;
+  --ui-card: #2A2521;
+  --ui-card-2: #37312B;
+  --ui-text: #F2ECE5;
+  --ui-muted: #c6bbb0;
+  --ui-line: #3E372F;
+  --ui-line-strong: #8a7e72;
+  --ui-button: #F2ECE5;
+  --ui-on-button: #1E1A17;
+  --ui-lead: #994b0f;
+  --ui-soft: #46301D;
+  --ui-done: #F2A04F;
+  --ui-on-done: #1E1A17;
+  --ui-shadow: 0 0 0 transparent;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8A80;
+  --ui-bad-soft: #3A1614;
+  --ui-up: 0 12px 28px rgba(70,45,20,.16);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.75;
+  --ui-radius: 14px;
+  --ui-radius-small: 10px;
+  --ui-border: 0px;
+  --ui-between: 82%;
+  --ui-badge: 10%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: inset 0 1.5px 0.8px rgb(255 255 255 / 0.252), inset 0 -2.5px 1.6px rgb(40 20 10 / 0.28), 0 2px 5px rgb(40 20 10 / 0.26);
+  --ui-c2-dim: 0.229;
+}
+:root:has(#ui-edges) [data-ui-edge] {
+  filter: var(--ui-lit-edge);
+}

@@ -1,6 +1,8 @@
 /* All shapes hang downwards from their owner, the button or the row: y = 0 is its lower edge, x = 0 the left side of the menu.
    A menu that opens upwards is the same drawing, turned over. */
 
+import { soften } from '../shape';
+
 export type Stand = {
   /** The menu. */
   width: number;
@@ -39,9 +41,11 @@ const LINE = 44;
 export const range = (count: number) => Array.from({ length: count }, (_, at) => at);
 const n = (value: number) => Number(value.toFixed(2));
 
-/** A box with its own radius for each corner: top left, top right, bottom right, bottom left. */
-export const box = (x: number, y: number, w: number, h: number, a: number, b = a, c = a, d = a) =>
-  `M${n(x + a)} ${n(y)}H${n(x + w - b)}Q${n(x + w)} ${n(y)} ${n(x + w)} ${n(y + b)}V${n(y + h - c)}Q${n(x + w)} ${n(y + h)} ${n(x + w - c)} ${n(y + h)}H${n(x + d)}Q${n(x)} ${n(y + h)} ${n(x)} ${n(y + h - d)}V${n(y + a)}Q${n(x)} ${n(y)} ${n(x + a)} ${n(y)}Z`;
+/** A box with its own radius for each corner: top left, top right, bottom right, bottom left. As round as the style wants them. */
+export const box = (x: number, y: number, w: number, h: number, ...corners: [a: number, b?: number, c?: number, d?: number]) => {
+  const [a, b = a, c = a, d = a] = corners.map((corner) => corner && soften(corner)) as typeof corners;
+  return `M${n(x + a)} ${n(y)}H${n(x + w - b)}Q${n(x + w)} ${n(y)} ${n(x + w)} ${n(y + b)}V${n(y + h - c)}Q${n(x + w)} ${n(y + h)} ${n(x + w - c)} ${n(y + h)}H${n(x + d)}Q${n(x)} ${n(y + h)} ${n(x)} ${n(y + h - d)}V${n(y + a)}Q${n(x)} ${n(y)} ${n(x + a)} ${n(y)}Z`;
+};
 
 /** The owner. Its lower corners are square where the menu hangs from them. */
 export const owner = ({ from, to, tall, width }: Stand) => box(from, -tall, to - from, tall, 12, 12, to <= width ? 0 : 12, from >= 0 ? 0 : 12);

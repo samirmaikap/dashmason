@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { initialsOf, Ink, markOf, NOTHING_DRAWN, Spoken, steady, useBeforePaint, useFile, Words } from './shared';
 import type { File, Labels, Mark, ViewerProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 const ICONS = {
@@ -43,7 +44,7 @@ const Hand = ({ mark }: { mark: Mark }) =>
       {mark.text}
     </span>
   ) : (
-    <svg className="viewer-hand" viewBox={`0 0 ${mark.width} ${mark.height}`} style={{ aspectRatio: `${mark.width} / ${mark.height}` }} aria-hidden="true">
+    <svg className="viewer-hand" viewBox={`0 0 ${mark.width} ${mark.height}`} style={{ aspectRatio: `${mark.width} / ${mark.height}` }} aria-hidden="true" data-ui-edge={mark.width > 2 * mark.height ? '' : undefined}>
       <path d={mark.path} />
     </svg>
   );

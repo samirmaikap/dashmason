@@ -44,8 +44,8 @@ The chart is as wide as the box you put it in, from 340 px up. Set `--ui-brand` 
 | `locale` | How numbers and times are written, such as `'de-DE'`. | `'en-US'` |
 | `timeZone` | The zone for times that end in `Z` or an offset. Other times are shown as you write them. | `'UTC'` |
 | `parts` | Only Contours: what `series` is made of, `[{ name, share }]`, from the top layer down. The shares are set against each other, so 42 and 26 or 0.42 and 0.26 are the same. | one layer |
-| `height` | Pixels from the lowest to the highest value. | 200, in a narrow box 170, Night 228 |
-| `labels` | Your own words, any of: `ahead`, `behind`, `same`, `notYet`, `noData`, `empty`, `time`, and for Stairs `by` and `stretch`. `{amount}` stands for the difference, `{time}`, `{from}` and `{to}` for times. | English |
+| `height` | Pixels from the lowest to the highest value. | 200, in a narrow box 170, Chips 265 |
+| `labels` | Your own words, any of: `ahead`, `behind`, `same`, `notYet`, `noData`, `empty`, `time`, and for Stairs `by` and `stretch`. `{amount}` stands for the difference, `{time}`, `{from}` and `{to}` for times. Chips writes the amount large, above the other words, where `ahead` and `behind` begin with `{amount}`. | English |
 
 Hours, days, weeks, months and years need no setting: the distance between the points decides how a time is written.
 
@@ -59,13 +59,16 @@ Pointing, tapping or the arrow keys read the value at a time. Home and End go to
 - Zooming, scrolling, or picking a range of time.
 - Loading or error states.
 - Names on the lines where nothing is free: a name is left out rather than laid over a line. The words above the drawing always have it.
-- Two shapes that cross again and again (Two-tone and Night): the second shape stays in front, and the edge of the main one is drawn over it.
-- Night draws its hills on past the first and the last number, up to the edge of the card, so the lamp has room there. That last bit of hill shows no numbers.
+- Two shapes that cross again and again (Two-tone): the second shape stays in front, and the edge of the main one is drawn over it.
+- Chips works out what one disc stands for: 1, 2 or 5 with zeros, so that the tallest pile has 8 to 20 discs, and writes it at the top left. Fewer than 8 only where the numbers are whole and small, for half a parcel is no parcel.
+- Chips shows one line as plain piles. With `compareWith` the lower part of a pile is what both lines have, and above it stands the difference, coral at the chosen time. The names of the lines stand only above the drawing.
+- Chips has one pile for each point, all equally wide. A first point at zero gets no pile. From about 60 points on the discs are too narrow for their edges, and from about 150 on the coral of one pile is hard to see.
+- While you look at a time to come, Chips keeps the last number and its difference in view. Screen readers hear "Not yet" for that time, as in the other designs.
 - Amounts below zero in Nest and Horn: a shape cannot be thinner than nothing, so only the words above the drawing show them.
 - More than five `parts` in Contours: the colours begin again.
 - Contours gives every part the same share at all times. It does not know how the parts changed over the day.
 - Corner needs a free corner at the top left. Where the lines come too close to the words, the words go above the drawing.
 - Stairs shows a line that begins at zero as what came in from one point to the next, so its first step ends at the second point. Any other line has one step for each point.
 - Two points at the same time: the last one counts. Points with a time that cannot be read are left out.
-- Old browsers. It needs `light-dark()`, container queries and relative colours. Tested on Linux in Chrome, in Firefox and in WebKit, the engine of Safari. Not tested in Safari itself.
+- Old browsers. It needs `light-dark()`, container queries and relative colours. Tested on Linux in Chrome, in Firefox and in WebKit, the engine of Safari. Not tested in Safari itself. Chips was tested in Chrome only.
 - Text from right to left inside the drawing: time always runs from left to right.

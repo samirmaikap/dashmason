@@ -5,14 +5,14 @@
   --tray: light-dark(oklch(from var(--ui-c3) calc(l + (1 - l) * 0.55) calc(c * 0.5) h), oklch(from var(--ui-card) calc(l + 0.06) calc(c + 0.012) h));
   --mist: light-dark(oklch(from var(--ui-c3) calc(l - 0.07) calc(c + 0.02) h), oklch(from var(--ui-card) calc(l + 0.25) calc(c + 0.04) h));
   --ring: light-dark(var(--ui-c1), var(--ui-c2));
-  --corner: min(14px, calc(var(--ui-radius) * 0.8));
   --glide: 0.32s cubic-bezier(0.3, 0.8, 0.3, 1);
 
   position: relative;
   box-sizing: border-box;
   padding: 18px 32px 32px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
   color: var(--ui-text);
   font: 500 15px/20px var(--ui-font);
@@ -140,7 +140,7 @@
   gap: 8px;
   height: 42px;
   padding: 0 18px 0 13px;
-  border-radius: var(--corner);
+  border-radius: min(14px, calc(var(--ui-radius) * 0.8));
   background: var(--tray);
   font-weight: 600;
   white-space: nowrap;
@@ -232,7 +232,7 @@
   flex: none;
   height: 40px;
   padding: 0 16px;
-  border-radius: var(--corner);
+  border-radius: min(14px, calc(var(--ui-radius) * 0.8));
   background: var(--ui-button);
   color: var(--ui-on-button);
   font-weight: 600;
@@ -685,17 +685,17 @@ button.bill-pick:hover {
   --right: 20px;
 }
 
-:is(.bill-tower, .bill-stairs-total, .bill-arc-total):has(.bill-pay) {
+:is(.bill-tower, .bill-arc-total):has(.bill-pay) {
   grid-template-columns: auto auto;
   justify-content: start;
   column-gap: 22px;
 }
 
-[data-narrow] :is(.bill-tower, .bill-stairs-total):has(.bill-pay) {
+[data-narrow] .bill-tower:has(.bill-pay) {
   column-gap: 14px;
 }
 
-:is(.bill-tower, .bill-stairs-total, .bill-arc-total):has(.bill-pay) > :is(.bill-name, strong) {
+:is(.bill-tower, .bill-arc-total):has(.bill-pay) > :is(.bill-name, strong) {
   grid-column: 1 / 3;
 }
 

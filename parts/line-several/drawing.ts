@@ -4,7 +4,6 @@ export type Point = [x: number, y: number];
 
 const round = (value: number) => +value.toFixed(2);
 export const at = (x: number, y: number) => `${round(x)} ${round(y)}`;
-export const mix = (from: number, to: number, part: number) => from + (to - from) * part;
 
 /** About how wide a text is, rather too wide than too narrow. It needs no browser, so a server draws the same. */
 export function widthOf(text: string, size: number, bold = false): number {
@@ -51,13 +50,8 @@ export function curveThrough(points: Point[], slope = 0): (x: number) => number 
   };
 }
 
-const ease = (part: number) => {
-  const t = Math.max(0, Math.min(1, part));
-  return t * t * t * (t * (6 * t - 15) + 10);
-};
-
-/** A band along a curve, `half` thick on each side. With round ends the last piece turns, so that the end sits square on it. */
-export function bandAlong(y: (x: number) => number, from: number, to: number, half: number, isRound = true): string {
+/** A band along a curve, `half` thick on each side. */
+export function bandAlong(y: (x: number) => number, from: number, to: number, half: number): string {
   const arc = `A${round(half)} ${round(half)} 0 0 1 `;
   // One number is a round spot
   if (to - from < 1) return `M${at(from - half, y(from))}${arc}${at(from + half, y(from))}${arc}${at(from - half, y(from))}Z`;
@@ -68,17 +62,9 @@ export function bandAlong(y: (x: number) => number, from: number, to: number, ha
     const x = from + ((to - from) * i) / count;
     const climb = y(x + 0.25) - y(x - 0.25);
     const length = Math.hypot(1, 2 * climb);
-    const turned = isRound ? ease(1 - (to - x) / (half * 3.6)) : 0;
-    const aside = ((2 * climb) / length) * half * turned;
-    const up = half * mix(length ** 0.7, 1 / length, turned);
-    upper.push(at(x + aside, y(x) - up));
-    lower.unshift(at(x - aside, y(x) + up));
+    const up = half * length ** 0.7;
+    upper.push(at(x, y(x) - up));
+    lower.unshift(at(x, y(x) + up));
   }
-  return isRound ? `M${upper.join('L')}${arc}${lower.join('L')}${arc}${upper[0]}Z` : `M${upper.join('L')}L${lower.join('L')}Z`;
-}
-
-/** The curve as a plain line. */
-export function lineAlong(y: (x: number) => number, from: number, to: number): string {
-  const count = Math.max(1, Math.ceil((to - from) / 2));
-  return `M${Array.from({ length: count + 1 }, (_, i) => from + ((to - from) * i) / count).map((x) => at(x, y(x))).join('L')}`;
+  return `M${upper.join('L')}L${lower.join('L')}Z`;
 }

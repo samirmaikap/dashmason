@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Head, useTabs } from './shared';
 import type { TabsProps } from './shared';
 import type { Box } from './shapes';
+import '../shape'; // the lit edges of a style
 import './drawn.css';
 
 /** What a drawing is made from. All sizes are in pixels. */
@@ -113,7 +114,14 @@ export function DrawnTabs({ look, draw, icons, vertical, ring, ...props }: TabsP
     >
       <Head id={id} title={title} note={note} />
       <div ref={measured} className="tabs-drawing" style={{ height: drawing.height }}>
-        <svg className="tabs-shapes" width={size.width} height={drawing.height} style={{ '--lifted': `url(#${id}lifted)` } as CSSProperties} aria-hidden="true">
+        <svg
+          className="tabs-shapes"
+          width={size.width}
+          height={drawing.height}
+          style={{ '--lifted': `url(#${id}lifted)` } as CSSProperties}
+          data-ui-edge={drawing.words ? undefined : ''}
+          aria-hidden="true"
+        >
           {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing */}
           <filter id={`${id}lifted`} x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
             <feDropShadow className="tabs-lifted" dx="0" dy="1" stdDeviation="5" />

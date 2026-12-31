@@ -21,7 +21,8 @@
 }
 .bar-many-card {
   overflow: hidden;
-  background: var(--ui-card);
+  background: var(--ui-pane);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-shadow);
 }

@@ -39,10 +39,10 @@ export const shift = (from: number, to: number, end: number) => Math.max(8 - fro
 
 /**
  * How strong a day is among the others, from 0 to 1.
- * The one per cent at the bottom and the three at the top do not stretch the scale.
+ * The few at the bottom, one per cent if nothing else is said, and the three per cent at the top do not stretch the scale.
  */
-export function strengthIn({ sizeAt }: Year) {
-  const low = sizeAt(0.01);
+export function strengthIn({ sizeAt }: Year, few = 0.01) {
+  const low = sizeAt(few);
   const span = sizeAt(0.97) - low;
   return ({ size }: Day) => (span > 0 ? Math.max(0, Math.min(1, (size - low) / span)) : 0.36);
 }

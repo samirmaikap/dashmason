@@ -41,6 +41,13 @@
   flex-direction: column;
 }
 
+/* What lies in another one has no edge of its own */
+.chat-nest-talk:not([data-depth]),
+.chat-nest-main,
+.chat-nest-write {
+  box-shadow: var(--ui-lit-box);
+}
+
 .chat-nest-talk > .chat-nest-talk {
   margin: 0 8px 8px;
 }
@@ -131,6 +138,11 @@
   padding: 0 10px 10px;
   border-radius: 36px;
   background: var(--ground);
+  box-shadow: var(--ui-lit-box);
+}
+
+[data-question] > :is(.chat-nest-main, .chat-nest-write) {
+  box-shadow: none;
 }
 
 [data-question] > .chat-nest-main {

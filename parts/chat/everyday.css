@@ -60,7 +60,8 @@
 .chat-everyday-card {
   position: relative;
   padding: 24px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-shadow);
 }
@@ -267,7 +268,7 @@
 .chat-everyday-bubble {
   max-width: min(560px, 100%);
   padding: 8px 16px 12px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 .chat-everyday-bubble > .chat-everyday-link {

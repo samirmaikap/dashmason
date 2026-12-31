@@ -6,6 +6,7 @@ import { fix, shorten } from './drawing';
 import type { Spot } from './drawing';
 import { Sample, dayLine, entryAfter, linesOf, vars, widest } from './shared';
 import type { BarAverage } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 const icons = { up: 'M6 18L18 6M9 6h9v9', down: 'M6 6l12 12M18 9v9H9', level: 'M6 12h12' };
@@ -122,7 +123,7 @@ export function AverageLine({ chart: { entries, top, chosen }, isDown }: { chart
   const place = (chosen + 0.5) / count;
   return (
     <div className="bar-average-path" aria-hidden="true">
-      <svg viewBox={isDown ? `0 0 1 ${count}` : `0 0 ${count} 1`} preserveAspectRatio="none">
+      <svg data-ui-edge viewBox={isDown ? `0 0 1 ${count}` : `0 0 ${count} 1`} preserveAspectRatio="none">
         <path className="bar-average-halo" d={d} />
         <path d={d} />
       </svg>
@@ -146,7 +147,7 @@ export function namesOf({ entries, chosen, wide, hasDates }: BarAverage, pitch: 
   return names.map((name, i) => (i === chosen || (Math.abs(i - chosen) >= step && (entries.length - 1 - i) % step === 0) ? name : '\u00a0'));
 }
 
-/** How the days stand side by side: the space between them, and how high the highest one is. */
+/** How the days stand side by side: the space between them, how high the highest one is, and the roundest corner that a day has room for. */
 export function columnsOf({ entries, width, props }: BarAverage, isAiry: boolean, below: number) {
   const count = entries.length;
   const narrow = isNarrow(width);
@@ -155,7 +156,7 @@ export function columnsOf({ entries, width, props }: BarAverage, isAiry: boolean
   const inner = width - sidesOf(width);
   const pitch = (inner + gap) / count;
   const tall = props.height ? Math.max(80, props.height - below) : narrow ? 190 : 220;
-  return { pitch, room: pitch - gap, style: vars({ '--count': count, '--gap': `${gap}px`, '--tall': `${tall}px`, '--round': `${Math.min(isAiry ? 20 : 14, (pitch - gap) * 0.42)}px` }) };
+  return { pitch, room: pitch - gap, style: vars({ '--count': count, '--gap': `${gap}px`, '--tall': `${tall}px`, '--round': `${(pitch - gap) * 0.42}px` }) };
 }
 
 /** Holds the place where there is nothing to draw. */

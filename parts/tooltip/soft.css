@@ -105,6 +105,7 @@
 /* ---- The note ---- */
 
 .tooltip-soft-note {
+  --up: 0 10px 26px light-dark(color-mix(in srgb, var(--ui-c1) 20%, transparent), color-mix(in srgb, var(--ui-page) 70%, transparent));
   --tooltip-gap: 12px;
   position: absolute;
   top: 0;
@@ -119,7 +120,7 @@
   padding: 9px 16px;
   border-radius: 16px;
   background: var(--ui-card);
-  box-shadow: 0 0 0 2px var(--ui-c1), 0 10px 26px light-dark(color-mix(in srgb, var(--ui-c1) 20%, transparent), color-mix(in srgb, var(--ui-page) 70%, transparent));
+  box-shadow: 0 0 0 2px var(--ui-c1), var(--up);
   color: var(--ui-text);
   font: 600 15px/20px var(--ui-font);
   letter-spacing: normal;

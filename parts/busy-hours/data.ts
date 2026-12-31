@@ -206,8 +206,6 @@ export function readWeek(props: BusyHoursProps) {
     days,
     /** Where most is going on. Undefined when there is nothing at all. */
     best,
-    /** The same number, short: '1.3K'. */
-    brief: (value: number) => compact.format(value),
     clock,
     empty: labels.empty,
     title,

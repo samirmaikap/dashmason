@@ -11,6 +11,7 @@ import type { Measure } from './hooks';
 import { usa } from './land';
 import { gather } from './spots';
 import type { Spot } from './spots';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 /** The map in a card of 1100 px. The server draws with it, the browser measures. */
@@ -144,7 +145,7 @@ export function EverydayMap({ look, ...props }: MapProps & { look: Look }) {
         )}
 
         <div ref={map} className="map-everyday-map" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onClick={onClick}>
-          <svg className="map-everyday-land" aria-hidden="true">
+          <svg className="map-everyday-land" data-ui-edge="" aria-hidden="true">
             <path d={shapePath(tidy(places.shore.map(at), 7), 12 * Math.min(zoom, 4))} />
           </svg>
           <div aria-hidden="true">

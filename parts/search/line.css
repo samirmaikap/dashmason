@@ -15,8 +15,9 @@
 
   container-type: inline-size;
   padding: 24px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
   color: var(--ui-text);
   font: 400 15px/24px var(--ui-font);

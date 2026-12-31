@@ -1,0 +1,48 @@
+/* What stays of the style "Playful Clay" beside a pair of colours. */
+:root,
+[data-theme='light'] {
+  --ui-soft: var(--pair-soft);
+  --ui-on-c1: #ffffff;
+  --ui-shadow: 0 10px 24px rgba(116,36,189,.16),inset 4px 4px 8px rgba(255,255,255,.95),inset -5px -6px 12px rgba(116,36,189,.14);
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #B3261E;
+  --ui-bad-soft: #FFDAD6;
+  --ui-up: 0 16px 36px rgba(58,32,112,.22),inset 3px 3px 6px rgba(255,255,255,.9);
+  --ui-ice: var(--ui-c3);
+  --ui-mist: color-mix(in oklab, var(--ui-c3) 34%, var(--ui-card));
+  --ui-corner: 1.35;
+  --ui-radius: 28px;
+  --ui-radius-small: 16px;
+  --ui-border: 0px;
+  --ui-between: 76%;
+  --ui-mid-top: .49;
+  --ui-badge: 17%;
+  --ui-lit-edge: url(#ui-edge);
+  --ui-lit-box: inset 5px 6px 8px rgb(255 255 255 / 0.5), inset -6px -8px 12px rgb(42 10 80 / 0.26), 0 7px 14px rgb(74 26 134 / 0.22);
+}
+[data-theme='dark'] {
+  --ui-soft: var(--pair-soft);
+  --ui-c1: oklch(from var(--pair-c1) calc(l - 0.07) c h);
+  --ui-lead: var(--ui-c1);
+  --ui-shadow: 0 12px 26px rgba(8,4,24,.5),inset 3px 3px 7px rgba(255,255,255,.12),inset -5px -6px 12px rgba(10,4,30,.45);
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF9B92;
+  --ui-bad-soft: #4A1E24;
+  --ui-up: 0 18px 40px rgba(6,2,20,.65),inset 3px 3px 6px rgba(255,255,255,.12);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 1.35;
+  --ui-radius: 28px;
+  --ui-radius-small: 16px;
+  --ui-border: 0px;
+  --ui-between: 85%;
+  --ui-badge: 11%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: inset 5px 6px 8px rgb(255 255 255 / 0.3), inset -6px -8px 12px rgb(42 10 80 / 0.26), 0 7px 14px rgb(74 26 134 / 0.22);
+}

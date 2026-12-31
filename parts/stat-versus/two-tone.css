@@ -29,7 +29,7 @@
 .stat-versus-two-tone .stat-versus-everyday-body {
   margin-top: 3px;
   padding: 22px 14px 14px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
   border-radius: var(--joint) var(--joint) var(--corner) var(--corner);
   box-shadow: var(--ui-shadow);
 }

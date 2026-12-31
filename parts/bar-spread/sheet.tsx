@@ -1,5 +1,6 @@
 'use client';
 
+import { soften } from '../shape';
 import { clamp, fix, widthOf } from './drawing';
 import { Columns, EverydayCard, ownCount } from './everyday';
 import type { BarSpreadProps } from './everyday';
@@ -30,7 +31,7 @@ export function BarSpreadSheet(props: BarSpreadProps) {
   const foot = Math.min(most, footOf(name));
   const left = keepIn(x + stem / 2 - foot / 2, foot);
   // Where the stem stands at the end of the foot, that corner is not round
-  const corners = `${fix(clamp(0, x - left, 14))}px ${fix(clamp(0, left + foot - x - stem, 14))}px 14px 14px`;
+  const corners = `${fix(clamp(0, x - left, 14))}px ${fix(clamp(0, left + foot - x - stem, 14))}px ${fix(soften(14))}px ${fix(soften(14))}px`;
   return (
     <EverydayCard chart={chart} name="sheet" height={height} aside={group?.share}>
       <div className="bar-spread-frame" style={{ padding: `14px ${side}px 12px` }}>

@@ -1,3 +1,5 @@
+import { soften } from '../shape';
+
 /** Where something stands, in pixels from the upper left corner of the drawing. */
 export type Box = { x: number; y: number; width: number; height: number };
 
@@ -25,13 +27,13 @@ export function outline(corners: Corner[]) {
   return `${commands.join('')}Z`;
 }
 
-/** A box with its own radius for each corner: upper left, upper right, lower right, lower left. */
+/** A box with its own radius for each corner: upper left, upper right, lower right, lower left. They are as round as the style wants them. */
 export function roundedBox({ x, y, width, height }: Box, a: number, b = a, c = a, d = a) {
   return outline([
-    [x, y, a],
-    [x + width, y, b],
-    [x + width, y + height, c],
-    [x, y + height, d],
+    [x, y, soften(a)],
+    [x + width, y, soften(b)],
+    [x + width, y + height, soften(c)],
+    [x, y + height, soften(d)],
   ]);
 }
 

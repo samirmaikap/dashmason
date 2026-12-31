@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, Dots, Drawing, Figure, Gap, Grid, Guide, Names, Plot, Sign, Title, useLineChart } from './shared';
+import { Card, Dots, Drawing, Figure, Gap, Grid, Guide, Names, Plot, Shapes, Sign, Title, useLineChart } from './shared';
 import type { LineChartProps } from './shared';
 import './soft.css';
 
@@ -27,11 +27,13 @@ export function LineSoft(props: LineChartProps) {
         <Plot chart={chart}>
           <Grid chart={chart} />
           <Guide chart={chart} />
-          <Drawing>
-            <path className="line-area is-main" d={chart.main.area} />
-            <path className="line-stroke is-other" d={chart.other.line} />
-            <path className="line-stroke is-main" d={chart.main.line} />
-          </Drawing>
+          <Shapes>
+            <Drawing>
+              <path className="line-area is-main" d={chart.main.area} />
+              <path className="line-stroke is-other" d={chart.other.line} />
+              <path className="line-stroke is-main" d={chart.main.line} />
+            </Drawing>
+          </Shapes>
           <Names chart={chart} />
           <Dots chart={chart} />
         </Plot>

@@ -43,11 +43,11 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | `currency` | Three letters, such as `'EUR'`. Only for money. | `'USD'` |
 | `locale` | How numbers, days and hours are written: `'1 PM'` in `'en-US'`, `'13:00'` in `'en-GB'` and `'de-DE'`. | `'en-US'` |
 | `timeZone` | The zone for times that end in `Z` or an offset. Other times are shown as you write them. | `'UTC'` |
-| `labels` | Your own words, any of: `most`, `equal`, `other` (Reel and Unfurl), `where` (Soft, Sheet, Two-tone), `empty`. `{amount}`, `{when}` and `{count}` are filled in. | English |
+| `labels` | Your own words, any of: `most`, `equal`, `other` (Unfurl), `where` (Soft, Sheet, Two-tone), `empty`. `{amount}`, `{when}` and `{count}` are filled in. | English |
 
 The week starts with the day of your first point. From a week on, all seven days show, and a day without points is a closed one. Less than a week shows only its own days.
 
-One hour is always chosen, at first the busiest one. When two hours have the same number, that is the one of the earlier day. In Reel and Unfurl a press chooses another hour. In Soft, Sheet and Two-tone pointing shows it and a press keeps it. Escape leads back to the busiest one.
+One hour is always chosen, at first the busiest one. When two hours have the same number, that is the one of the earlier day. In Unfurl a press chooses another hour. In Soft, Sheet and Two-tone pointing shows it and a press keeps it. Escape leads back to the busiest one.
 
 | | Left and Right | Up and Down | Home and End |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ One hour is always chosen, at first the busiest one. When two hours have the sam
 
 The whole chart takes one press of Tab. Screen readers hear the day, the hour and the amount. The wheel of the mouse scrolls the page and never turns the chart.
 
-Reel and Unfurl move for less than half a second when you choose another hour, and not at all for a reader who asked for less movement.
+Unfurl moves for less than half a second when you choose another hour, and not at all for a reader who asked for less movement.
 
 ## What it cannot do
 
@@ -63,7 +63,7 @@ Reel and Unfurl move for less than half a second when you choose another hour, a
 - Half hours, or a month day by day. It is always one week by the hour.
 - Averages. Points of the same hour are added up, so divide them first if you want the average.
 - Something of your own on a click.
-- Every number at once. Reel shows one hour of all days, and the others one hour and one day.
+- Every number at once. Unfurl shows the hours of one day, and the others one hour and one day.
 - Numbers below zero are written, and drawn like an hour with nothing.
 - Loading or error states.
 - Text from right to left inside the drawing: hours always run from left to right.

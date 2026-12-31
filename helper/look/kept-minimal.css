@@ -1,0 +1,64 @@
+/* What stays of the style "Minimal" beside a pair of colours. */
+:root,
+[data-theme='light'] {
+  --ui-soft: var(--pair-soft);
+  --ui-on-c1: #ffffff;
+  --ui-text: #141414;
+  --ui-on-c2: #141414;
+  --ui-on-c3: #141414;
+  --ui-on-c4: #141414;
+  --ui-page: #F4F4F1;
+  --ui-card: #FFFFFF;
+  --ui-card-2: #ECECE8;
+  --ui-muted: #5C5C58;
+  --ui-line: #E2E2DD;
+  --ui-line-strong: oklch(0.63827 0.00879 106.65);
+  --ui-button: #141414;
+  --ui-on-button: #FFFFFF;
+  --ui-shadow: 0 0 0 transparent;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #B42318;
+  --ui-bad-soft: #FCE8E6;
+  --ui-up: 0 8px 24px rgba(20,20,20,.10);
+  --ui-ice: var(--ui-c3);
+  --ui-mist: color-mix(in oklab, var(--ui-c3) 34%, var(--ui-card));
+  --ui-corner: 0.5;
+  --ui-radius: 10px;
+  --ui-radius-small: 8px;
+  --ui-border: 1px;
+  --ui-between: 66%;
+  --ui-badge: 18%;
+  --ui-lit-box: 0 0 0 transparent;
+}
+[data-theme='dark'] {
+  --ui-soft: var(--pair-soft);
+  --ui-text: #EDEDEA;
+  --ui-page: #0B0B0C;
+  --ui-card: #151516;
+  --ui-card-2: #212123;
+  --ui-muted: #A1A19C;
+  --ui-line: #29292B;
+  --ui-line-strong: oklch(0.53696 0.00612 106.60);
+  --ui-button: #EDEDEA;
+  --ui-on-button: #0B0B0C;
+  --ui-shadow: 0 0 0 transparent;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8A80;
+  --ui-bad-soft: #3A1614;
+  --ui-up: 0 8px 24px rgba(20,20,20,.10);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.5;
+  --ui-radius: 10px;
+  --ui-radius-small: 8px;
+  --ui-border: 1px;
+  --ui-between: 85%;
+  --ui-badge: 9%;
+  --ui-lit-box: 0 0 0 transparent;
+}

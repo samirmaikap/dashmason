@@ -1,4 +1,5 @@
 /** The shapes of the seven drawings, as paths. */
+import { soften } from '../shape';
 
 export type Box = { x: number; y: number; width: number; height: number };
 export type Point = [x: number, y: number];
@@ -22,10 +23,10 @@ export function polygon(points: (Point | [...Point, radius: number])[], radius: 
 }
 type Side = { length: number; x: number; y: number };
 
-/** The four corners in the order of a clock, beginning at the top left. */
+/** The four corners in the order of a clock, beginning at the top left. One number for all four follows the style, a list stays as it is. */
 export type Corners = [number, number, number, number];
 export function box({ x, y, width, height }: Box, radius: number | Corners) {
-  const [a, b, c, d] = typeof radius === 'number' ? [radius, radius, radius, radius] : radius;
+  const [a, b, c, d] = typeof radius === 'number' ? (Array(4).fill(soften(radius)) as Corners) : radius;
   return polygon([[x, y, a], [x + width, y, b], [x + width, y + height, c], [x, y + height, d]], 0);
 }
 

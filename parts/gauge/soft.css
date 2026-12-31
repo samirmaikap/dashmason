@@ -6,7 +6,7 @@
 
   display: grid;
   padding: 24px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
   border-radius: calc(var(--ui-radius) + 12px);
   box-shadow: var(--ui-shadow);
 }
@@ -121,7 +121,7 @@
   margin-top: 12px;
   padding: 14px 16px;
   background: var(--ui-card-2);
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 .gauge-soft[data-state='bad'] .gauge-note {

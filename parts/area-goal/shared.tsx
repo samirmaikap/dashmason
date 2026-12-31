@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { fill, readGoal } from './data';
 import type { AreaGoalProps, GoalLabels } from './data';
 import { sizeFor, widthOf } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { AreaGoalProps, GoalLabels, GoalPoint } from './data';

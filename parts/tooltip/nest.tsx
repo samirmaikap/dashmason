@@ -1,3 +1,4 @@
+import { soften } from '../shape';
 import { DrawnTooltip } from './drawn';
 import type { TooltipProps } from './shared';
 import { box, outline, startOf } from './shapes';
@@ -7,8 +8,9 @@ const WAY: Way = {
   opensAbove: true,
   draw: (space) => {
     const { a, b, w, h, isAbove, top } = space;
-    const word = box(0, 0, a, b, [9, 9, 9, 9]);
-    if (isAbove) return { x: 0, y: -h, note: box(-4, -h - 2, Math.max(w, a) + 8, h + b + 6, [13, 13, 13, 13]), word };
+    const [inner, outer] = [soften(9), soften(13)];
+    const word = box(0, 0, a, b, [inner, inner, inner, inner]);
+    if (isAbove) return { x: 0, y: -h, note: box(-4, -h - 2, Math.max(w, a) + 8, h + b + 6, [outer, outer, outer, outer]), word };
     const x = startOf(space, 2);
     const begin = Math.min(-4, top - 2);
     const end = Math.max(b + 4, top + h + 2);

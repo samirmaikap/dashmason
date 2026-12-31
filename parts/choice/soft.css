@@ -7,7 +7,7 @@
 .choice-soft .choice-everyday-item {
   min-height: 58px;
   padding: 8px 16px 8px 15px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: 18px;
   background: var(--ui-card-2);
 }
 
@@ -53,7 +53,7 @@
 .choice-soft .choice-everyday-button {
   height: 52px;
   padding: 0 20px 0 8px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: 18px;
   background: var(--ui-c1);
 }
 

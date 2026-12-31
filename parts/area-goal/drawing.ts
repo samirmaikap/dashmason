@@ -1,3 +1,5 @@
+import { soften } from '../shape';
+
 /** Shapes and places in the drawing. No React in here. */
 
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
@@ -107,7 +109,7 @@ function outline(cells: Cell[], [left, top]: Spot, size: number, inset: number, 
         return [{ spot, before, after, isOuter: before[0] * after[1] - before[1] * after[0] > 0 }];
       });
       const drawn = corners.map(({ spot, before, after, isOuter }, i) => {
-        const r = Math.min(radius, distance(spot, corners.at(i - 1)!.spot) / 2, distance(spot, corners[(i + 1) % corners.length]!.spot) / 2);
+        const r = Math.min(soften(radius), distance(spot, corners.at(i - 1)!.spot) / 2, distance(spot, corners[(i + 1) % corners.length]!.spot) / 2);
         return `${fix(spot[0] - before[0] * r)} ${fix(spot[1] - before[1] * r)}A${fix(r)} ${fix(r)} 0 0 ${isOuter ? 1 : 0} ${fix(spot[0] + after[0] * r)} ${fix(spot[1] + after[1] * r)}`;
       });
       lines.push(`M${drawn.join('L')}Z`);
@@ -264,7 +266,7 @@ export function ledge({ width, height, goal, days, groups, list }: LedgeInput) {
     const { wide } = shape(weights);
     const side = EVEN.map((at): Spot => [wide(at) * scale, top + at * tall]);
     const corner = side[0]!;
-    const radius = Math.min(12, corner[0] / 2, tall / 2);
+    const radius = Math.min(soften(12), corner[0] / 2, tall / 2);
     const [start, ...rest] = trim(side, radius);
     const at = ([x, y]: Spot) => `${fix(x)} ${fix(y)}`;
     return `M0 ${top}L${at([corner[0] - radius, top])}Q${at(corner)} ${at(start!)}${rest.map((spot) => `L${at(spot)}`).join('')}L0 ${fix(top + tall)}Z`;

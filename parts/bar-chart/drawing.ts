@@ -1,4 +1,5 @@
 /** Shapes and places in the drawing, in pixels from its upper left corner. No React in here. */
+import { soften } from '../shape';
 
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
 export const fix = (value: number) => Number(value.toFixed(2));
@@ -13,7 +14,7 @@ export const steps = (from: number, to: number, count: number) => Array.from({ l
 /** A bar with round corners at the top. A low bar gets smaller corners. */
 export function roundTop(x: number, y: number, width: number, height: number, corner: number) {
   if (height <= 0 || width <= 0) return '';
-  const r = Math.min(corner, width / 2, height);
+  const r = Math.min(soften(corner), width / 2, height);
   const [left, right, top] = [fix(x), fix(x + width), fix(y)];
   return `M${left} ${fix(y + height)}V${fix(y + r)}Q${left} ${top} ${fix(x + r)} ${top}H${fix(x + width - r)}Q${right} ${top} ${right} ${fix(y + r)}V${fix(y + height)}Z`;
 }

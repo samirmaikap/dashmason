@@ -1,5 +1,7 @@
 /** The outlines of the eight popups that are one piece with their row. No React in here. */
 
+import { soften } from '../shape';
+
 /** A part of the popup in pixels, from the top left corner of the popup. */
 export type Box = { x: number; y: number; width: number; height: number; bottom: number };
 
@@ -43,7 +45,12 @@ export const path = (strings: TemplateStringsArray, ...values: (number | string)
 /** The corners from the top left one clockwise, one number for all of them or one for each. */
 type Corners = number | [number, number, number, number];
 
-export function box(x: number, y: number, width: number, height: number, corners: Corners = 0): string {
+/** A box whose corners are as round as the style wants them. */
+export const box = (x: number, y: number, width: number, height: number, corners: Corners = 0) =>
+  fixedBox(x, y, width, height, typeof corners === 'number' ? soften(corners) : (soften(corners) as Corners));
+
+/** A box that keeps its corners in every style. */
+export function fixedBox(x: number, y: number, width: number, height: number, corners: Corners): string {
   const [a, b, c, d] = typeof corners === 'number' ? [corners, corners, corners, corners] : corners;
   const [right, bottom] = [x + width, y + height];
   return path`M${x + a} ${y}H${right - b}Q${right} ${y} ${right} ${y + b}V${bottom - c}Q${right} ${bottom} ${right - c} ${bottom}H${x + d}Q${x} ${bottom} ${x} ${bottom - d}V${y + a}Q${x} ${y} ${x + a} ${y}Z`;

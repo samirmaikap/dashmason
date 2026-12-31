@@ -5,6 +5,7 @@ import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { readSteps } from './data';
 import type { FunnelProps, Run, Weight } from './data';
 import { fix, sum, widthOf, wrap } from './drawing';
+import { soften } from '../shape';
 import './shared.css';
 
 export type { FunnelItem, FunnelLabels, FunnelProps, Step } from './data';
@@ -28,9 +29,9 @@ export function useFunnel(props: FunnelProps) {
     const measure = () => {
       const text = card.querySelector<SVGTextElement>('.funnel-sample text');
       // In a closed tab nothing has a size. The last one stays, so the chart is right in the moment the tab opens
-      if (!card.offsetWidth) return;
+      if (!card.clientWidth) return;
       setRoom((was) => {
-        const now = { width: card.offsetWidth, stretch: text ? Math.max(0.8, text.getComputedTextLength() / widthOf(sample, 100, 600)) : 1 };
+        const now = { width: card.clientWidth, stretch: text ? Math.max(0.8, text.getComputedTextLength() / widthOf(sample, 100, 600)) : 1 };
         return was.width === now.width && Math.abs(was.stretch - now.stretch) < 0.001 ? was : now;
       });
     };
@@ -171,7 +172,7 @@ export function Card({ chart, className, draw }: { chart: Funnel; className: str
         {drawing.title.lines.join('\n')}
       </h3>
       <div className="funnel-plot" role="group" aria-label={title} style={{ height: fix(drawing.height) }} onClick={onClick} onKeyDown={onKeyDown}>
-        <svg aria-hidden="true">{drawing.shapes}</svg>
+        <svg data-ui-edge="" aria-hidden="true">{drawing.shapes}</svg>
         <svg aria-hidden="true">{drawing.words}</svg>
         {drawing.spots.map(({ left, top, width, height, on }, i) => (
           <button
@@ -265,6 +266,9 @@ export function headOf(scene: Scene, x: number, room: number) {
   };
 }
 
+/** The field and the marks in the row take on the style twice as much as the card does: in a style with small corners they are square. */
+const corner = (radius: number, height: number) => fix(Math.min(height / 2, soften(soften(radius))));
+
 /** What stands in the row for one step: its number, how many leave after it, and its colours with the room each of them gets. */
 export type Cell = { value: string; loss?: string; tones: [colour: string, part: number][] };
 
@@ -320,7 +324,7 @@ export function rowOf({ steps, choice, width, pad, wide }: Scene, top: number, c
       let next = x;
       return (
         <g key={i} data-step={i}>
-          <rect className="funnel-chosen" x={fix(left)} y={fix(top)} width={fix(width)} height={fix(height)} rx={16} opacity={fix(choice[i]!)} />
+          <rect className="funnel-chosen" x={fix(left)} y={fix(top)} width={fix(width)} height={fix(height)} rx={corner(16, height)} opacity={fix(choice[i]!)} />
           <Line x={x} y={top + 22.4} size={size} on="card">
             {[[value, 700]]}
           </Line>
@@ -332,7 +336,7 @@ export function rowOf({ steps, choice, width, pad, wide }: Scene, top: number, c
           {tones.map(([colour, part], k) => {
             const from = next;
             next += (28 * part) / all;
-            return <rect key={k} x={fix(from)} y={fix(top + 39.8)} width={fix(next - from - (k < tones.length - 1 ? 2 : 0))} height={6} rx={3} style={{ fill: colour }} />;
+            return <rect key={k} x={fix(from)} y={fix(top + 39.8)} width={fix(next - from - (k < tones.length - 1 ? 2 : 0))} height={6} rx={corner(3, 6)} style={{ fill: colour }} />;
           })}
           <Lines lines={name.lines} x={x} top={top + 60.6} pitch={15.6} size={13} on="card" />
         </g>

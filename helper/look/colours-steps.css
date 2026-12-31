@@ -151,8 +151,8 @@
 :root .search-line-shapes [data-tone~=pale][data-tone~=alt] {
   --fill: light-dark(oklch(from var(--pale) calc(l - 0.04) c h), oklch(from var(--pale) calc(l + 0.045) c h));
 }
-:root .side-menu-nest .side-menu-group::before {
-  background: light-dark(oklch(from var(--deep) calc(l - 0.065) c h), oklch(from var(--deep) calc(l + 0.08) c h));
+:root .side-menu-frame {
+  --lighter: light-dark(oklch(from var(--deep) calc(l - 0.04) c h), oklch(from var(--deep) calc(l + 0.05) c h));
 }
 :root .tabs-nest .tabs-shape[data-state=closed] {
   --fill: oklch(from var(--closed) calc(l - 0.05) c h);

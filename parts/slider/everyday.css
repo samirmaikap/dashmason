@@ -44,7 +44,7 @@
 .slider-bar {
   bottom: 0;
   height: 12px;
-  border-radius: 12px;
+  border-radius: 99px;
   background: var(--pale);
 }
 .slider-bar.is-chosen {

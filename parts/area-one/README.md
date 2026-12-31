@@ -42,7 +42,7 @@ The card is as wide as the box you put it in, from 340 px up. Set `--ui-brand` o
 | `currency` | Three letters, such as `'EUR'`. Only for money. | `'USD'` |
 | `locale` | How numbers and times are written, such as `'de-DE'`. | `'en-US'` |
 | `timeZone` | The zone for times that end in `Z` or an offset. Other times are shown as you write them. | `'UTC'` |
-| `height` | Pixels. Of the whole card in Strata, of the drawing in the other three. | 452, and 230 or 180 in a narrow box |
+| `height` | Pixels. Of the whole card in Strata, without its line, of the drawing in the other three. | 452, and 230 or 180 in a narrow box |
 | `labels` | Your own words, any of: `empty`, `stretch`, `until`, `time`, `amount`, `layers`. `{from}`, `{to}` and `{time}` stand for times, `{title}` for the title. | English |
 
 Times are moments: with points at 00:00 and 02:00 the first step is what came in between them. Dates, months and years stand for the whole of them, and the sum begins at zero before the first one.

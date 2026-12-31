@@ -1,4 +1,7 @@
 /* Two-tone: figure over figure, colour over colour. */
+.area-one-two-tone {
+  --block: var(--ui-card-2);
+}
 .area-one-two-tone .area-one-head {
   grid-template-columns: 3fr 2fr;
   align-items: stretch;

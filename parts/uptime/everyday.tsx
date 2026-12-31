@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import type { Piece, UptimeProps } from './data';
 import { freeMonths } from './drawing';
 import { Sample, pieceAfter, useUptime } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 const icons = { good: 'M5 12.5l4.5 4.5L19 7.5', down: 'M12 5v8M11.4 18a.6.6 0 1 0 1.2 0a.6.6 0 1 0-1.2 0' };
@@ -126,7 +127,7 @@ const Sign = ({ isDown }: { isDown: boolean }) => (
 function Days({ isDown }: { isDown: boolean[] }) {
   const lines = (down: boolean) => isDown.map((one, day) => (one === down ? `M${day + 0.5} ${down ? '5V31' : '12V24'}` : '')).join('');
   return (
-    <svg viewBox={`0 0 ${isDown.length} 36`} preserveAspectRatio="none" aria-hidden="true">
+    <svg data-ui-edge viewBox={`0 0 ${isDown.length} 36`} preserveAspectRatio="none" aria-hidden="true">
       <path className="uptime-good" d={lines(false)} />
       <path className="uptime-down" d={lines(true)} />
     </svg>

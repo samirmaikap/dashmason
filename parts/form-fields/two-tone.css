@@ -1,7 +1,7 @@
 /* Two-tone: two blocks for each question. The ::before is the block of the answer. */
 .form-two-tone {
   --joint: calc(var(--ui-radius) / 4);
-  --round: calc(var(--ui-radius) - 4px);
+  --round: calc(var(--ui-radius) * 0.8);
 }
 
 .form-two-tone .form-stage {

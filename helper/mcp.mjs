@@ -6,7 +6,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { Wrong, filesOf, findDesign, guide, list, tell } from './core.mjs';
-import { AMOUNTS } from './look.mjs';
+import { AMOUNTS, styles } from './look.mjs';
 import { add, build, change, page } from './whole.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -34,16 +34,18 @@ tool('guide', 'An example and every prop of these parts. All designs of a part t
 tool('show_design', 'The code of one design, without writing anything.', { design: z.string().describe('part/design, such as stat/soft') }, async ({ design }) => (await filesOf(findDesign(design))).map(({ path, text }) => `/* ${path} */\n${text}`).join('\n'));
 tool('add_designs', 'Puts designs into a React project.', { project, designs: z.array(z.string()).min(1), to, force }, async ({ designs, ...where }) => tell(await add(designs.map(findDesign), where)), false);
 const colours = z.string().optional().describe('A ready pair of the website such as berry, or one colour such as #0f7b4f. All others follow from it');
+const style = z.enum(Object.keys(styles())).optional().describe('A style of the website: corners, lines, shadows, letters and colours of its own. Without it: clean');
 const theme = z.enum(['light', 'dark']).optional();
 const amount = z.enum(AMOUNTS).optional().describe('How strong the colour of the big areas is');
 const industry = z.string().optional().describe('The words of the example data, such as hospitality');
 const icons = z.string().optional().describe('The package the icons come from. Without it: lucide-react');
 const props = z.record(z.string(), z.any());
 
-tool('build_dashboard', 'Writes a dashboard into a React project. With the address of a dashboard from the website as mix: every page of its menu, in the designs and colours picked there, with example data. Colours, theme, amount or industry given here win over the address. With a mix of designs and data: one page with your data as typed props.', {
+tool('build_dashboard', 'Writes a dashboard into a React project. With the address of a dashboard from the website as mix: every page of its menu, in the designs and colours picked there, with example data. Style, colours, theme, amount or industry given here win over the address. With a mix of designs and data: one page with your data as typed props.', {
   project,
   mix: z.string().describe('The address from the website, whole and unchanged. Or designs with commas between them, in the order of the page: "table/soft | list/soft + pie/soft" puts the table on the left and the list above the pie on the right, own/plan keeps a place for a part of your own'),
   data: z.record(z.string(), props).optional().describe('Not needed with an address. The props of every part under its name: { "stat": { "items": [...] } }. "guide" shows them'),
+  style,
   colours,
   brand: z.string().optional().describe('The same as colours'),
   theme,
@@ -62,9 +64,10 @@ tool('add_page', 'One more page for a dashboard that build_dashboard wrote, in t
   to,
   force,
 }, ({ page: name, parts, data, ...options }) => page(name, parts, data, options), false);
-tool('change_dashboard', 'Another design for a part, other colours, light or dark, or another strength of colour, for a dashboard that build_dashboard wrote. Everything else stays, also what the project has changed.', {
+tool('change_dashboard', 'Another design for a part, another style, other colours, light or dark, or another strength of colour, for a dashboard that build_dashboard wrote. Everything else stays, also what the project has changed.', {
   project,
   designs: z.array(z.string()).optional().describe('Such as ["table/soft"]. Every page takes it. ["chart=bar-chart/soft"] is the chart of the front page alone'),
+  style,
   colours,
   theme,
   amount,

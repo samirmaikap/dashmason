@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { Arrow, Dots } from './parts';
 import type { Bar, PageList, Part, State } from './parts';
+import { soften } from '../shape';
 import { useBeforePaint, usePages } from './shared';
 import type { PageNumbersProps } from './shared';
 import './bar.css';
@@ -41,6 +42,7 @@ export function PagesBar({ look, lay, draw, over, ...props }: Design & PageNumbe
   const nav = useRef<HTMLElement>(null);
   const { width, measure } = useRoom(nav);
   const [open, setOpen] = useState<{ part: string; list: PageList }>();
+  const [hot, setHot] = useState<string>();
   const toHere = useRef(false);
 
   // After a press on a page its button is gone, and the page you are on takes the focus
@@ -93,12 +95,8 @@ export function PagesBar({ look, lay, draw, over, ...props }: Design & PageNumbe
     else if (to !== undefined && to !== page) turn(to);
   };
 
-  const layer = (shapes: Shape[]) =>
-    shapes.some(Boolean) && (
-      <svg viewBox={`0 0 ${width} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
-        {shapes.map((each, i) => each && <path key={i} data-state={paint(each[0])} d={each[1]} />)}
-      </svg>
-    );
+  const plain = (shapes: Shape[]) => shapes.map((each, i) => each && <path key={i} data-state={paint(each[0])} d={each[1]} />);
+  const tone = ({ state }: Part, i: number) => ({ 'data-state': paint(state), 'data-alt': (Math.abs(i - at) % 2 === 0 && state !== 'here') || undefined });
   const gone = (side: 'previous' | 'next') => (
     <button type="button" data-end={side} data-state="off" aria-disabled="true" aria-label={side === 'previous' ? labels.first : labels.last} style={{ width: percent(side === 'previous' ? frame.start : frame.end, width) }}>
       {side === 'next' && big && <span>{labels.next}</span>}
@@ -124,20 +122,28 @@ export function PagesBar({ look, lay, draw, over, ...props }: Design & PageNumbe
         data-one={one || undefined}
         data-failed={failed || undefined}
       >
-        {layer(back)}
+        {/* All shapes are one drawing under the words, so that light on the edge goes round the whole bar. The nearer to the page you are on, the further in front */}
+        <svg data-ui-edge="" viewBox={`0 0 ${width} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+          {plain(back)}
+          {parts
+            .map((part, i) => ({ part, i, away: Math.abs(i - at) }))
+            .sort((a, b) => b.away - a.away)
+            .map(({ part, i }) => (
+              <path key={part.key} {...tone(part, i)} data-hot={(part.key === hot && !(more && loading)) || undefined} d={shape(part, i)} />
+            ))}
+          {plain(front)}
+        </svg>
         {!one && !more && page === 1 && gone('previous')}
         {parts.map((part, i) => {
           const { key, x, w, state, say, content, list } = part;
           const current = state === 'here';
           const common = {
-            'data-state': paint(state),
-            'data-alt': (Math.abs(i - at) % 2 === 0 && !current) || undefined,
+            ...tone(part, i),
             'data-end': key === 'previous' || key === 'next' ? key : undefined,
-            style: { left: percent(x, width), width: percent(w, width), '--near': parts.length - Math.abs(i - at) } as CSSProperties,
+            style: { left: percent(x, width), width: percent(w, width) },
           };
           const inside = (
             <>
-              <svg data-shape viewBox={path`${x} 0 ${w} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true"><path d={shape(part, i)} /></svg>
               {current && failed ? <span>{measure(labels.retry) + 14 > w ? labels.shortRetry : labels.retry}</span> : content}
               {current && loading && !more && <Dots />}
             </>
@@ -155,13 +161,14 @@ export function PagesBar({ look, lay, draw, over, ...props }: Design & PageNumbe
               aria-disabled={(more && loading && !current) || undefined}
               data-loading={(current && loading && !more) || undefined}
               onClick={() => press(part)}
+              onPointerEnter={() => setHot(key)}
+              onPointerLeave={() => setHot(undefined)}
             >
               {inside}
             </button>
           );
         })}
         {!one && !more && page === pages.pages && gone('next')}
-        {layer(front)}
         {over?.(frame)}
         {open && (
           <Pop
@@ -305,7 +312,7 @@ const round = (value: number) => +value.toFixed(2);
 /** A box with four round corners, clockwise from the top left. */
 export function box(x: number, y: number, w: number, h: number, a: number, b = a, c = a, d = a) {
   const most = Math.min(w, h) / 2;
-  const [p = 0, q = 0, r = 0, s = 0] = [a, b, c, d].map((corner) => Math.min(corner, most));
+  const [p = 0, q = 0, r = 0, s = 0] = soften([a, b, c, d]).map((corner) => Math.min(corner, most));
   const [right, bottom] = [x + w, y + h];
   return path`M${x + p} ${y}H${right - q}Q${right} ${y} ${right} ${y + q}V${bottom - r}Q${right} ${bottom} ${right - r} ${bottom}H${x + s}Q${x} ${bottom} ${x} ${bottom - s}V${y + p}Q${x} ${y} ${x + p} ${y}Z`;
 }

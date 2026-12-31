@@ -5,11 +5,19 @@
   --text-top: 22px;
   --text-bottom: 0px;
   --ring: 3px;
-  --here-in-radius: 7px;
 }
 
 .date-nest .date-picker {
   background: var(--pale);
+}
+
+.date-nest .date-picker::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--ui-lit-box);
+  pointer-events: none;
 }
 
 /* The outer box is deep as soon as there is one answer, or while the calendar is open */
@@ -49,6 +57,10 @@
 
 .date-nest h4 {
   padding-left: 8px;
+}
+
+.date-nest .date-day[data-here][data-chosen]::before {
+  border-radius: 7px;
 }
 
 @container date-stage (max-width: 379px) {

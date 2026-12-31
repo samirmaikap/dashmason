@@ -58,14 +58,13 @@
 }
 
 /* The bar: blocks beside each other */
-.progress-two-tone .progress-bar {
-  --corner: 3px;
-}
 .progress-two-tone .progress-bar > * {
-  border-radius: var(--corner);
+  border-radius: 3px;
+}
+.progress-two-tone :where(.is-main) .progress-bar > * {
+  border-radius: 5px;
 }
 .progress-two-tone .is-main .progress-bar {
-  --corner: 5px;
   height: 44px;
 }
 .progress-two-tone .progress-rest {

@@ -1,6 +1,6 @@
 /* Two-tone: an icon in a block of colour, joined to its figure. */
 .stat-many-two-tone {
-  --round: calc(var(--ui-radius) - 4px);
+  --round: calc(var(--ui-radius) * 0.8);
 }
 
 .stat-many-two-tone .stat-many-card {

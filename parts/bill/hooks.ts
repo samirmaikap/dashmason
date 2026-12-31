@@ -11,14 +11,14 @@ export function useOwn<Value>(given: Value | undefined, start: Value, tell?: (va
   return [given === undefined ? own : given, set] as const;
 }
 
-/** How wide an element is, and whether that was measured yet. In a hidden tab it measures 0; then the last width stays until there is room again. */
+/** How wide an element is inside its border, and whether that was measured yet. In a hidden tab it measures 0; then the last width stays until there is room again. */
 export function useWidth(element: RefObject<HTMLElement | null>, assumed: number) {
   const [width, setWidth] = useState(assumed);
   const [isMeasured, setIsMeasured] = useState(false);
   useEffect(() => {
     if (!element.current) return;
     const observer = new ResizeObserver(([entry]) => {
-      const measured = Math.round(entry?.borderBoxSize[0]?.inlineSize ?? 0);
+      const measured = entry?.target.clientWidth ?? 0;
       if (measured > 0) setWidth(measured);
       requestAnimationFrame(() => setIsMeasured(true));
     });

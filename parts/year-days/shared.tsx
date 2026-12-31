@@ -26,6 +26,13 @@ export function useYearDays({ selected, defaultSelected, onSelect, ...content }:
 
 export type YearDaysChart = ReturnType<typeof useYearDays>;
 
+/** The same day some months on, or the last one if that month is shorter. */
+export function monthsOn({ days, months, chosen }: YearDaysChart, by: number) {
+  const own = chosen && months[chosen.month + by]?.days;
+  if (!own) return by < 0 ? 0 : days.length - 1;
+  return (own.find(({ number }) => number === chosen.number) ?? own.at(chosen.number < own[0]!.number ? 0 : -1)!).index;
+}
+
 /** The card of the three drawings: the chosen day in large words, the sum of all days, and the drawing. */
 export function Card({ chart, className, children }: { chart: YearDaysChart; className: string; children: ReactNode }) {
   const { id, title, labels, isEmpty, chosen, say, span, total, numbers } = chart;
@@ -99,6 +106,10 @@ type DrawingProps = {
   children?: ReactNode;
   /** Each day in the order of the year. */
   days: DayShape[];
+  /** Where the buttons of the days need a place of their own. */
+  group?: (buttons: ReactNode[]) => ReactNode;
+  /** Up and down go a month instead of a week. */
+  byMonth?: boolean;
   /** What lies over them. */
   over?: ReactNode;
   /** The chosen day, drawn once more on top of all others. */
@@ -113,14 +124,15 @@ export type DayShape = {
 
 /**
  * All days as one group of buttons. One press of Tab goes in, to the chosen day. The arrow keys walk from there:
- * left and right a day, up and down a week, Home and End to the ends, Escape back to where it began.
+ * left and right a day, up and down a week or a month, Home and End to the ends, Escape back to where it began.
  */
-export function Drawing({ chart, width, height, children, days, over, lift }: DrawingProps) {
+export function Drawing({ chart, width, height, children, days, group, byMonth, over, lift }: DrawingProps) {
   const { title, chosen, choose, home, say } = chart;
   // A press with the mouse shows no ring. The next key brings it back
   const [isMouse, setMouse] = useState(false);
   const last = days.length - 1;
   const now = chosen?.index ?? 0;
+  const far = (by: number) => (byMonth ? monthsOn(chart, by) : now + 7 * by);
 
   const go = (index: number, group: Element) => {
     choose(index);
@@ -133,11 +145,17 @@ export function Drawing({ chart, width, height, children, days, over, lift }: Dr
   };
   const walk = (event: KeyboardEvent) => {
     setMouse(false);
-    const next = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + 7, ArrowUp: now - 7, Home: 0, End: last, Escape: home, Enter: now, ' ': now }[event.key];
+    const next = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: far(1), ArrowUp: far(-1), Home: 0, End: last, Escape: home, Enter: now, ' ': now }[event.key];
     if (next === undefined || event.ctrlKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     go(next, event.currentTarget);
   };
+
+  const buttons = chart.days.map((day, i) => (
+    <DayButton key={day.iso} day={day} label={`${day.long}, ${say(day)}`} isChosen={i === now} isLight={days[i]!.isLight ?? false}>
+      {days[i]!.shape}
+    </DayButton>
+  ));
 
   return (
     <svg
@@ -151,11 +169,7 @@ export function Drawing({ chart, width, height, children, days, over, lift }: Dr
       onKeyDown={walk}
     >
       <g aria-hidden="true">{children}</g>
-      {chart.days.map((day, i) => (
-        <DayButton key={day.iso} day={day} label={`${day.long}, ${say(day)}`} isChosen={i === now} isLight={days[i]!.isLight ?? false}>
-          {days[i]!.shape}
-        </DayButton>
-      ))}
+      {group ? group(buttons) : buttons}
       {over && <g aria-hidden="true">{over}</g>}
       <g key={now} className="year-days-lift" aria-hidden="true">
         {lift}

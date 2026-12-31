@@ -4,6 +4,7 @@ import { useId } from 'react';
 import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import { readGauge, usePressed } from './shared';
 import type { Gauge, GaugeProps, Tone } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 /** The card that Soft, Sheet and Two-tone share: name, "Usual", the scale with the number, a sentence, and the ranges as buttons. The stylesheet of the design does the rest. */
@@ -142,7 +143,7 @@ function Arc({ gauge: { ranges, share, usual, last }, value }: ScaleProps) {
   const end = (index: number, x: number, tone: Tone) => <circle key={`end ${x}`} data-range={index} data-tone={tone} cx={x} cy={CENTRE} r={THICK / 2} />;
 
   return (
-    <svg viewBox="0 0 320 188">
+    <svg data-ui-edge viewBox="0 0 320 188">
       <filter id={shadow} x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="5" />
       </filter>

@@ -24,6 +24,8 @@
 :root .area-goal-two-tone .area-goal-all .is-over,
 :root .area-goal-two-tone .area-goal-all .is-under,
 :root .area-layers-sheet .area-layers-list button[aria-pressed=false]:hover,
+:root .area-one-soft,
+:root .area-one-two-tone,
 :root .area-share-sheet .area-share-part:hover:not(.is-front),
 :root .area-share-soft .area-share-block,
 :root .area-share-soft .area-share-band,
@@ -140,6 +142,8 @@
 :root .line-soft,
 :root .line-soft .line-area,
 :root .line-two-tone,
+:root .line-next-soft,
+:root .line-next-two-tone,
 :root .line-several-box,
 :root .line-several-sheet button.line-several-row:hover:enabled:not(.is-on),
 :root .line-several-soft .line-several-front,
@@ -297,6 +301,18 @@
   --edge: var(--ui-edge);
   --lift: var(--ui-up);
 }
+:root .area-one-sheet .area-one-strip,
+:root .line-sheet .line-guide,
+:root .line-next-sheet .line-next-strip,
+:root .stat-one-sheet .stat-one-everyday-head,
+:root .stat-versus-sheet .stat-versus-everyday-now,
+:root .stat-well-sheet .stat-well-everyday-front,
+:root .stat-sheet-card:first-child,
+:root .table-sheet [data-picked] > :is(:first-child, :last-child)::after,
+:root .table-soft [data-picked] > *::after,
+:root .tooltip-sheet-note {
+  box-shadow: var(--ui-up);
+}
 :root .avatar-card,
 :root .avatar-card-item {
   --ui-card-2: var(--ui-mist);
@@ -318,6 +334,8 @@
 :root .line-year-everyday,
 :root .pie-everyday,
 :root .made-everyday,
+:root .tooltip-soft-note,
+:root .tooltip-two-tone-note,
 :root .year-days-everyday {
   --up: var(--ui-up);
 }
@@ -434,15 +452,6 @@
   --ui-card-2: var(--ui-mist);
   --edge: var(--ui-edge);
   --raised: var(--ui-up);
-}
-:root .stat-one-sheet .stat-one-everyday-head,
-:root .stat-versus-sheet .stat-versus-everyday-now,
-:root .stat-well-sheet .stat-well-everyday-front,
-:root .stat-sheet-card:first-child,
-:root .table-sheet [data-picked] > :is(:first-child, :last-child)::after,
-:root .table-soft [data-picked] > *::after,
-:root .tooltip-sheet-note {
-  box-shadow: var(--ui-up);
 }
 :root .stat-versus-everyday-day:hover [data-of=before],
 :root .stat-versus-everyday-zero {
@@ -887,11 +896,13 @@
 :root .area-layers-soft,
 :root .area-layers-two-tone {
   --edge: var(--ui-edge);
+  --lift: var(--ui-up);
 }
 :root .area-layers-sheet,
 :root .area-layers-soft,
 :root .area-layers-two-tone {
   --edge: var(--ui-edge);
+  --lift: var(--ui-up);
 }
 :root .area-one-sheet,
 :root .area-one-soft,

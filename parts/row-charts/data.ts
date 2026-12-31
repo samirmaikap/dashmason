@@ -33,7 +33,6 @@ export const LABELS = {
   bars: 'Bars',
   last: 'last week',
   of: 'of {full}',
-  hidden: '{count} more on the back',
   empty: 'Nothing sold yet',
   before: 'Columns before',
   after: 'More columns',
@@ -179,7 +178,6 @@ export function wordsFor({ locale = 'en-US', currency, labels: own }: RowChartsN
     sayDays,
     say,
     of: (full: string) => fill(labels.of, { full }),
-    hidden: (rows: number) => fill(labels.hidden, { count: rows }),
     up: (rows: Row[]) => fill(labels.up, { count: rows.filter(({ change }) => (change ?? 0) > 0).length, total: rows.length }),
     heading: (column: Column, rows: Row[]) => (column === 'weeks' ? fill(labels.weeks, { count: Math.max(0, ...rows.map(({ weeks }) => weeks.length)) }) : labels[column]),
   };

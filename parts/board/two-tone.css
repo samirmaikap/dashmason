@@ -1,8 +1,8 @@
 /* Two-tone. */
 .board-two-tone {
-  --corner: calc(var(--ui-radius) - 2px);
+  --corner: calc(var(--ui-radius) * 0.9);
   --joint: calc(var(--ui-radius) / 4);
-  --small: calc(var(--ui-radius) - 6px);
+  --small: calc(var(--ui-radius) * 0.7);
 }
 
 .board-two-tone .board-everyday-stage {
@@ -121,7 +121,7 @@
 }
 
 .board-two-tone .board-everyday-say {
-  --outer: calc(var(--ui-radius) - 4px);
+  --outer: calc(var(--ui-radius) * 0.8);
 
   align-items: stretch;
   gap: 3px;

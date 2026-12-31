@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'reac
 import { drawBands } from './bands';
 import { createNumbers, longestOf, readLayers, widthOf } from './data';
 import type { AreaLayersProps } from './data';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { AreaLayersLabels, AreaLayersPoint, AreaLayersProps, AreaLayersSeries } from './data';
@@ -165,7 +166,7 @@ export function Plot({ chart, children, front, hasStrip }: Piece & { children?: 
           )}
         </div>
         {children}
-        <svg className="area-layers-areas" viewBox={`0 0 ${times.length * 100} 100`} preserveAspectRatio="none" aria-hidden="true">
+        <svg data-ui-edge className="area-layers-areas" viewBox={`0 0 ${times.length * 100} 100`} preserveAspectRatio="none" aria-hidden="true">
           <Bands data={data} picked={picked} />
           {hasStrip && (
             <>

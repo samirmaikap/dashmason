@@ -42,8 +42,9 @@
   --number-open: 76px;
 
   padding: 22px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 
@@ -156,6 +157,16 @@
   padding: 0 var(--inset);
   cursor: pointer;
   transition: min-height var(--glide), background-color 0.14s, box-shadow 0.14s;
+}
+
+/* A line under 80 px is too thin for the lit edge that some styles have. Only here, where the columns are set: elsewhere the charts give a table their width */
+.row-charts-everyday .row-charts-picture {
+  container-type: inline-size;
+}
+@container (max-width: 79.98px) {
+  .row-charts-everyday .row-charts-picture svg {
+    --ui-lit-edge: none;
+  }
 }
 
 .row-charts-everyday tr[data-open] {

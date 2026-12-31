@@ -135,13 +135,20 @@
 
 /* ---- The drawing behind the words ---- */
 
-.alert-art {
+/* It reaches beyond the message, and the page does not scroll for it. */
+.alert-art-room {
   position: absolute;
   z-index: -1;
   width: 1px;
   height: 1px;
-  overflow: visible;
+  contain: layout;
   pointer-events: none;
+}
+
+.alert-art {
+  position: absolute;
+  left: 0;
+  overflow: visible;
 }
 
 .alert-art path {
@@ -264,7 +271,7 @@
   transform-origin: 100% 50%;
 }
 
-[data-tone='now'] > .alert-art [data-part~='ground'] {
+[data-tone='now'] .alert-art [data-part~='ground'] {
   animation: alert-breathe 1.8s ease-in-out infinite;
 }
 

@@ -2,7 +2,7 @@
 .stat-versus-sheet {
   --corner: calc(var(--ui-radius) * 1.1);
 
-  background: var(--ui-card);
+  background: var(--ui-pane);
   border-radius: var(--corner);
   box-shadow: var(--ui-shadow);
 }

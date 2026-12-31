@@ -4,6 +4,7 @@ import { box } from './shapes';
 import type { Piece } from './shapes';
 import { useChoice, useMeasured } from './shared';
 import type { ChoiceItem, ChoiceProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './card.css';
 import './rows.css';
 
@@ -108,7 +109,7 @@ export function ChoiceRows({ look, drawing, ...props }: ChoiceProps & { look: st
         {title}
       </h3>
       <div ref={place} className="choice-list">
-        <svg className="choice-drawing" aria-hidden="true">
+        <svg data-ui-edge className="choice-drawing" aria-hidden="true">
           {pieces.map(({ path, look, item }, index) => (
             <path key={index} className="choice-piece" d={path} data-look={look} data-item={(item ?? -1) >= 0 || undefined} data-pointed={(item !== undefined && item === pointed) || undefined} />
           ))}

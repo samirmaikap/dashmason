@@ -20,8 +20,9 @@
   width: 100%;
   max-width: 688px;
   padding: 24px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
   color: var(--ui-text);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-shadow);
   font: 400 15px/24px var(--ui-font);
@@ -363,13 +364,13 @@
   position: absolute;
   z-index: -1;
   inset: var(--here-out, 1px 0);
-  border-radius: var(--here-out-radius, 12px);
+  border-radius: 12px;
   background: var(--here);
 }
 
 .date-day[data-here][data-chosen]::before {
   inset: var(--here-in, 4px);
-  border-radius: var(--here-in-radius, 9px);
+  border-radius: 9px;
 }
 
 .date-day:focus-visible::before {

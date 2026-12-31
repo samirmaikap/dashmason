@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, MouseEvent, ReactNode, Ref } from 'react';
 import { defaultLabels, useStatus } from './shared';
 import type { ButtonItem, ButtonProps, ButtonStatus } from './shared';
+import '../shape'; // the lit edges of a style
 import './set.css';
 
 declare const process: { env: { NODE_ENV?: string } };
@@ -381,7 +382,7 @@ function Face({ name, box, shape, shade, from = 0, to, hole, icon, words, short,
 /** The keyboard ring follows the drawing, just inside its edge. */
 function Ring({ box, shape = '' }: { box: Box; shape?: string }) {
   return (
-    <svg className="button-ring" style={{ ...clip(shape), width: box.faceWidth }} aria-hidden="true">
+    <svg className="button-ring" data-ui-edge={(box.faceWidth ?? box.width) < 80 ? undefined : ''} style={{ ...clip(shape), width: box.faceWidth }} aria-hidden="true">
       <path d={shape} />
       <path d={shape} />
     </svg>

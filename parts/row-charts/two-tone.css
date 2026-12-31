@@ -1,7 +1,7 @@
 /* Two-tone: the name in a block of colour, joined to its charts. The open one is deep. */
 .row-charts-two-tone .row-charts-plate {
   --lane: 10px;
-  --round: calc(var(--ui-radius) - 4px);
+  --round: calc(var(--ui-radius) * 0.8);
 }
 
 .row-charts-two-tone tr {

@@ -1,4 +1,5 @@
 /** Shapes and places in the drawing, in pixels from its upper left corner. No React in here. */
+import { soften } from '../shape';
 
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
 export const fix = (value: number) => Number(value.toFixed(2));
@@ -8,13 +9,13 @@ export type Corner = [x: number, y: number, radius: number];
 
 export const polygon = (spots: Spot[]) => `M${spots.map(([x, y]) => `${fix(x)} ${fix(y)}`).join('L')}Z`;
 
-/** A line along square corners, each one made round. Where two corners have no room, both get smaller. */
+/** A line along square corners, each one made as round as the style wants it. Where two corners have no room, both get smaller. */
 export function rounded(corners: Corner[]) {
   const count = corners.length;
   const parts = corners.map(([x, y, radius], i) => {
     const [fromX, fromY] = corners[(i + count - 1) % count]!;
     const [toX, toY] = corners[(i + 1) % count]!;
-    const r = Math.min(radius, Math.hypot(fromX - x, fromY - y) / 2, Math.hypot(toX - x, toY - y) / 2);
+    const r = Math.min(soften(radius), Math.hypot(fromX - x, fromY - y) / 2, Math.hypot(toX - x, toY - y) / 2);
     const toward = (a: number, b: number) => {
       const length = Math.hypot(a - x, b - y) || 1;
       return `${fix(x + ((a - x) / length) * r)} ${fix(y + ((b - y) / length) * r)}`;

@@ -2,7 +2,7 @@
 
 import { drawBody } from './drawing';
 import { Ahead, Figures, Head } from './plain';
-import { Card, Drawing, Names, Plot, useLineChart } from './shared';
+import { Card, Drawing, Names, Plot, Shapes, useLineChart } from './shared';
 import type { LineChartProps, Look } from './shared';
 import { Cut, Hidden, Post } from './sheets';
 import './nest.css';
@@ -27,16 +27,18 @@ export function LineNest(props: LineChartProps) {
       <Figures chart={chart} />
       <div className="line-stage">
         <Plot chart={chart}>
-          <Ahead chart={chart} />
-          <Post chart={chart} />
-          <Drawing>
-            <path className="line-area is-main" d={chart.main.area} />
-          </Drawing>
-          <Drawing className="line-over">
-            <path className="line-area is-other" d={chart.other.area} />
-            <Hidden chart={chart} />
-          </Drawing>
-          <Cut chart={chart} />
+          <Shapes>
+            <Ahead chart={chart} />
+            <Post chart={chart} />
+            <Drawing>
+              <path className="line-area is-main" d={chart.main.area} />
+            </Drawing>
+            <Drawing className="line-over">
+              <path className="line-area is-other" d={chart.other.area} />
+              <Hidden chart={chart} />
+            </Drawing>
+            <Cut chart={chart} />
+          </Shapes>
           <Names chart={chart} />
         </Plot>
       </div>

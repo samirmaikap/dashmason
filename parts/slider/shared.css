@@ -22,7 +22,8 @@
 .slider-card {
   position: relative;
   padding: 24px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-shadow);
 }

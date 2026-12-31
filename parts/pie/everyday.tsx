@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { onCircle, round, slicePath } from './geometry';
 import { Card, List, mark, Title, usePie } from './shared';
 import type { Part, PieProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 type Look = {
@@ -29,7 +30,7 @@ export function EverydayPie({ look, ...props }: PieProps & { look: Look }) {
       </div>
       <div className="pie-body">
         <div className="pie-round">
-          <svg className="pie-drawing" viewBox="-120 -120 240 240" aria-hidden="true">
+          <svg className="pie-drawing" viewBox="-120 -120 240 240" data-ui-edge aria-hidden="true">
             {pie.drawn.map((part) => {
               const { path, line } = slicePath(part, look);
               const [x, y] = onCircle((part.from + part.to) / 2, 9);

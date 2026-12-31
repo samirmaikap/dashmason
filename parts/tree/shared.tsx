@@ -210,12 +210,12 @@ export type Tree = ReturnType<typeof useTree>;
 /** A server has no layout to measure. */
 export const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-type CardProps = { tree: Tree; design: string; note?: string; room?: (row: Row) => ReactNode; children: (row: Row) => ReactNode };
+type CardProps = { tree: Tree; design: string; note?: string; room?: (row: Row) => ReactNode; under?: ReactNode; children: (row: Row) => ReactNode };
 
-/** The card with its heading and the rows. `children` draws what stands in a row, `room` what lies under an open group, `design` is the end of the class name. */
-export function Card({ tree, design, note, room, children }: CardProps) {
+/** The card with its heading and the rows. `children` draws what stands in a row, `room` what lies under an open group, `under` what lies under all rows, `design` is the end of the class name. */
+export function Card({ tree, design, note, room, under, children }: CardProps) {
   return (
-    <section className={`tree-card tree-${design}`} data-rooms={!!room || undefined}>
+    <section className={`tree-card tree-${design}`} data-rooms={!!room || undefined} data-grounds={!!under || undefined}>
       <header className="tree-head">
         <h3 id={tree.id}>{tree.title}</h3>
         {note && <p>{note}</p>}
@@ -225,6 +225,7 @@ export function Card({ tree, design, note, room, children }: CardProps) {
           <Rows tree={tree} rows={tree.top} room={room}>
             {children}
           </Rows>
+          {under}
         </div>
       ) : (
         <p className="tree-none">{tree.labels.none}</p>

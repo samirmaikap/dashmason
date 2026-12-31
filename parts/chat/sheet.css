@@ -17,7 +17,7 @@
 
 .chat-sheet .chat-everyday-body {
   border: 1.5px solid var(--edge);
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 /* ---- The talk ---- */

@@ -25,7 +25,7 @@
   cursor: pointer;
 }
 .network-card {
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 .network-headline {

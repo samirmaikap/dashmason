@@ -1,3 +1,5 @@
+import { soften } from '../shape';
+
 /** One shape of a drawing, from back to front. */
 export type Piece = {
   path: string;
@@ -11,9 +13,11 @@ const short = (value: number) => Math.round(value * 100) / 100;
 /** Puts numbers into a path: path`M ${x} ${y}`. */
 export const path = (words: TemplateStringsArray, ...numbers: number[]) => String.raw({ raw: words }, ...numbers.map(short));
 
-/** A box with a radius for each corner. */
-export const box = (x: number, y: number, width: number, height: number, topLeft: number, topRight = topLeft, bottomRight = topLeft, bottomLeft = topLeft) =>
-  path`M${x + topLeft} ${y}H${x + width - topRight}Q${x + width} ${y} ${x + width} ${y + topRight}V${y + height - bottomRight}Q${x + width} ${y + height} ${x + width - bottomRight} ${y + height}H${x + bottomLeft}Q${x} ${y + height} ${x} ${y + height - bottomLeft}V${y + topLeft}Q${x} ${y} ${x + topLeft} ${y}Z`;
+/** A box with a radius for each corner, as round as the style wants it. */
+export const box = (x: number, y: number, width: number, height: number, first: number, second = first, third = first, fourth = first) => {
+  const [topLeft, topRight, bottomRight, bottomLeft] = soften([first, second, third, fourth] as const);
+  return path`M${x + topLeft} ${y}H${x + width - topRight}Q${x + width} ${y} ${x + width} ${y + topRight}V${y + height - bottomRight}Q${x + width} ${y + height} ${x + width - bottomRight} ${y + height}H${x + bottomLeft}Q${x} ${y + height} ${x} ${y + height - bottomLeft}V${y + topLeft}Q${x} ${y} ${x + topLeft} ${y}Z`;
+};
 
 /** x, y, width, height. */
 export type Area = [number, number, number, number];

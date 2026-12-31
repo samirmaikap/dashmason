@@ -531,6 +531,7 @@
   z-index: 3;
   width: 316px;
   padding: 16px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: 16px;
   background: var(--ui-card);
   box-shadow: var(--float);

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ComponentType, CSSProperties, KeyboardEvent, PointerEvent, ReactNode, RefObject } from 'react';
+import { soften } from '../shape';
 import { columnsOf, createWords, itemsOrEmpty, knownEntries, longestFigure, readItem, round } from './shared';
 import type { Reading, StatItem, StatLayer, StatProps, Words } from './shared';
 import './charts.css';
@@ -232,10 +233,11 @@ function sumBelow(layers: StatLayer[], layer: number, index: number) {
 
 /* ---- The drawings ---- */
 
-export function Canvas({ size, children }: { size: Size; children: ReactNode }) {
+/** `lit`: the drawing is itself the card, so it carries the light on the edge that some styles have. */
+export function Canvas({ size, lit, children }: { size: Size; lit?: boolean; children: ReactNode }) {
   const id = useId();
   return (
-    <svg className="stat-charts-drawing" viewBox={`0 0 ${size.width} ${size.height}`} preserveAspectRatio="none" style={{ '--over': `url(#${id})` } as CSSProperties} aria-hidden="true">
+    <svg className="stat-charts-drawing" data-ui-edge={lit ? '' : undefined} viewBox={`0 0 ${size.width} ${size.height}`} preserveAspectRatio="none" style={{ '--over': `url(#${id})` } as CSSProperties} aria-hidden="true">
       {children}
       {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing. It stands last, because every second bar is counted */}
       <filter id={id} x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
@@ -346,7 +348,7 @@ export function Bars({ history, bars: { left, right, thick, step, x }, floor, ri
         if (!height) return <circle key={index} className={now ? 'stat-charts-dot' : 'stat-charts-gap'} cx={round(x(index))} cy={floor - lift} r={now ? 7 : 3.5} />;
         return (
           <g key={index} className={now ? 'stat-charts-bar stat-charts-bar-now' : 'stat-charts-bar'}>
-            <path d={column(x(index) - thick / 2, y, thick, height, radius)} />
+            <path d={column(x(index) - thick / 2, y, thick, height, soften(radius))} />
             {now && <circle className="stat-charts-spot" cx={round(x(index))} cy={round(y + Math.min(thick, height) / 2)} r={round(Math.min(8, thick * 0.28))} />}
           </g>
         );

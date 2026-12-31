@@ -61,7 +61,7 @@ Every one is as wide as its cell and says its numbers to a screen reader. They n
 
 Sizes and colours of the small charts can be set on any row around them, for example `--chart-height`, `--chart-figure`, `--chart-ring`, `--chart-main` and `--chart-rest`. The first lines of `small.css` list all of them.
 
-## Props of the six designs
+## Props of the five designs
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Sizes and colours of the small charts can be set on any row around them, for exa
 | `defaultForm` | the same | Seam `area`, Floors `bars`, the others `line` | How they are drawn at the beginning. |
 | `onForm` | `(form) => void` | none | Is told when somebody uses the switch. |
 | `selected` | `number \| null` | none | The place of the open row, counted from 0. With it you steer that from outside. |
-| `defaultSelected` | `number \| null` | Soft, Sheet and Two-tone `0`, the others `null` | The row that is open at the beginning. Cask begins with the one in the middle. |
+| `defaultSelected` | `number \| null` | Soft, Sheet and Two-tone `0`, the others `null` | The row that is open at the beginning. |
 | `onSelect` | `(index: number \| null) => void` | none | Is told which row is open. |
 | `lowBelow` | `number` | `0.2` | Stock counts as low when less than this part of the full stock is left. `0.2` is a fifth. |
 | `locale` | `string` | `en-US` | The language and habits for numbers. |
@@ -97,17 +97,17 @@ What is left out, or `null`, is not known: a dash stands in its place, and a scr
 
 ## Good to know
 
-- Press a row and it opens: its charts grow and say more. Press it again and it closes. On Cask it turns to the front instead, and there is always one in front.
+- Press a row and it opens: its charts grow and say more. Press it again and it closes.
 - With the keys: Tab goes to the switch and then to the rows. Arrows go to the next row and open it, Home and End to the first and the last, Escape closes.
 - Coral means one thing: look here. A row that falls, or stock that is low.
 - The share, the days and the change of all rows are on one scale. The weeks of each row have a scale of their own, because 391 mugs and 47 bed sets do not fit on one. So compare the form of two lines, not their height.
-- In a card under 720 px, Seam, Cask and Floors keep the names and put the five charts on two to five pages, with two buttons to turn them. Soft, Sheet and Two-tone show the weeks and the stock of every row, and all five charts of the open one.
+- In a card under 720 px, Seam and Floors keep the names and put the five charts on two to five pages, with two buttons to turn them. Soft, Sheet and Two-tone show the weeks and the stock of every row, and all five charts of the open one.
 - Two of them on one page do not disturb each other, and they work with server rendering.
 
 ## What it cannot do
 
 - It does not sort, filter or load more. Give it the rows in the order you want.
-- Not more than about twelve rows. Cask shows up to seven at once and says how many are on the back.
+- Not more than about twelve rows.
 - The charts have no axis and no point you can hover. The number beside each one is the exact figure.
 - Negative weeks are drawn as zero.
 - The narrowest card is 340 px.

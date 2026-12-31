@@ -1,4 +1,4 @@
-/* The bones of all five designs. */
+/* The bones of all four designs. */
 .busy-hours {
   /* Words on a light tone, and white words lie on the lead or on darker tones. Some colours are brighter than others, so it is never lighter than this */
   --on-light: var(--ui-on-c3);

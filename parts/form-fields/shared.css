@@ -13,13 +13,16 @@
   --shade: light-dark(color-mix(in oklab, var(--ui-c5) 34%, transparent), color-mix(in oklab, var(--ui-page) 60%, transparent));
   --over: 0 1px 5px var(--shade);
   --glide: 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+  /* The line round a question without an answer, as strong as the one round the card */
+  --stroke: max(1px, var(--ui-border));
 
   box-sizing: border-box;
   width: 100%;
   max-width: 640px;
   padding: 24px 24px 22px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
   color: var(--ui-text);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-shadow);
   font: 500 15px/22px var(--ui-font);
@@ -182,7 +185,7 @@
 }
 
 [data-state='todo'] > .form-shape path {
-  stroke-width: 1px;
+  stroke-width: var(--stroke);
 }
 
 .form-field:focus-within > .form-shape path {

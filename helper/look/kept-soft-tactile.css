@@ -1,0 +1,45 @@
+/* What stays of the style "Soft Tactile" beside a pair of colours. */
+:root,
+[data-theme='light'] {
+  --ui-soft: var(--pair-soft);
+  --ui-on-c1: #ffffff;
+  --ui-shadow: 0 0 0 transparent;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #B42318;
+  --ui-bad-soft: #FCE8E6;
+  --ui-up: 0 12px 28px rgba(70,45,20,.16);
+  --ui-ice: var(--ui-c3);
+  --ui-mist: color-mix(in oklab, var(--ui-c3) 34%, var(--ui-card));
+  --ui-corner: 0.75;
+  --ui-radius: 14px;
+  --ui-radius-small: 10px;
+  --ui-border: 0px;
+  --ui-between: 82%;
+  --ui-badge: 11%;
+  --ui-lit-edge: url(#ui-edge);
+  --ui-lit-box: inset 0 1.5px 0.8px rgb(255 255 255 / 0.42), inset 0 -2.5px 1.6px rgb(40 20 10 / 0.28), 0 2px 5px rgb(40 20 10 / 0.26);
+}
+[data-theme='dark'] {
+  --ui-soft: var(--pair-soft);
+  --ui-shadow: 0 0 0 transparent;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8A80;
+  --ui-bad-soft: #3A1614;
+  --ui-up: 0 12px 28px rgba(70,45,20,.16);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.75;
+  --ui-radius: 14px;
+  --ui-radius-small: 10px;
+  --ui-border: 0px;
+  --ui-between: 82%;
+  --ui-badge: 10%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: inset 0 1.5px 0.8px rgb(255 255 255 / 0.252), inset 0 -2.5px 1.6px rgb(40 20 10 / 0.28), 0 2px 5px rgb(40 20 10 / 0.26);
+}

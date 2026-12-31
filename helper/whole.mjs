@@ -1,12 +1,12 @@
-// A dashboard as the website shows it: every page of the menu, in the colours, the step and the industry that were picked.
+// A dashboard as the website shows it: every page of the menu, in the style, the colours, the step and the industry that were picked.
 // What was picked stands in dashboard.json beside dashboard.tsx. The files can be made again from it at any time,
 // so a later change knows which of them are still ours and touches nothing else.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Wrong, add as addDesigns, base, build as buildPage, camel, columnsOf, command, arrange, filesOf, findDesign, findPart, lookFile, untouched, ownFile, print, readMix, readPackages, shop, short, tell as tellPage, typesIn } from './core.mjs';
+import { Wrong, add as addDesigns, baseOf, build as buildPage, camel, columnsOf, command, arrange, filesOf, findDesign, findPart, inStyle, lookFile, untouched, ownFile, print, readMix, readPackages, shop, short, tell as tellPage, typesIn } from './core.mjs';
 import { Code, propsOf, readPacks, signOf, titleOf } from './example.mjs';
-import { AMOUNTS, pairs, recoloured } from './look.mjs';
+import { AMOUNTS, cornersOf, pairs, recoloured, styles } from './look.mjs';
 import { PAGES, chosenIn, like, mixOf } from './pages.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -21,11 +21,13 @@ const and = (list) => list.join(', ').replace(/, ([^,]*)$/, ' and $1');
 /* ---- What was picked ---- */
 
 /** How a look is said, and what is not said when it is as it comes. */
-const PLAIN = { colours: '', theme: 'light', amount: 'full', industry: 'ecommerce' };
+const PLAIN = { style: 'clean', colours: '', theme: 'light', amount: 'full', industry: 'ecommerce' };
 
+/** What dashboard.json says when nobody picked colours: those of Clean, and those of every other style. */
+const OURS = ['our blue', "the style's own"], unpicked = (style) => OURS[+(style !== 'clean')];
 function checkColours(text) {
   const name = String(text).trim().toLowerCase().replace(/^%23/, '#');
-  if (!name || name === 'our blue') return '';
+  if (!name || OURS.includes(name)) return '';
   if (Object.hasOwn(pairs(), name)) return name;
   const hex = name.replace(/^#/, '');
   if (/^[0-9a-f]{6}$/.test(hex)) return `#${hex}`;
@@ -37,11 +39,17 @@ const oneOf = (what, list) => (text) => {
   if (list().includes(name)) return name;
   throw new Wrong(`"${name.slice(0, 40)}" is no ${what} we know. There ${list().length > 1 ? 'are' : 'is'}: ${list().join(', ')}.`);
 };
-const CHECK = { industry: oneOf('industry', () => Object.keys(packs().list)), colours: checkColours, theme: oneOf('theme', () => ['light', 'dark']), amount: oneOf('strength of colour', () => AMOUNTS) };
+const CHECK = { style: oneOf('style', () => Object.keys(styles())), industry: oneOf('industry', () => Object.keys(packs().list)), colours: checkColours, theme: oneOf('theme', () => ['light', 'dark']), amount: oneOf('strength of colour', () => AMOUNTS) };
 /** The look of a dashboard. What was asked for beside the address wins, then the address does not matter, right or wrong. */
-const lookFor = ({ brand, colours = brand, theme, amount, industry }, found = {}) => {
-  const asked = { colours, theme, amount, industry };
-  return Object.fromEntries(Object.entries(PLAIN).map(([key, plain]) => [key, asked[key] || found[key] ? CHECK[key](asked[key] || found[key]) : plain]));
+const lookFor = ({ brand, style, colours = brand, theme, amount, industry }, found = {}) => {
+  const asked = { style, colours, theme, amount, industry };
+  return darkOnly(Object.fromEntries(Object.entries(PLAIN).map(([key, plain]) => [key, asked[key] || found[key] ? CHECK[key](asked[key] || found[key]) : plain])), theme);
+};
+/** A style without a light version is dark. Whoever asks for light there hears why not. */
+const darkOnly = (look, asked) => {
+  const { name, dark } = styles()[look.style];
+  if (dark && asked && CHECK.theme(asked) === 'light') throw new Wrong(`The style ${name} is always dark. Leave the theme out, or take another style.`);
+  return dark ? { ...look, theme: 'dark' } : look;
 };
 const NAMES = { colors: 'colours', colour: 'colours', color: 'colours' };
 
@@ -328,16 +336,16 @@ export const theme: 'light' | 'dark' = '${state.theme}';
   for (const name of own) files.set(`${name}.tsx`, ownFile(name));
   for (const name of examples) {
     const found = example(name);
-    for (const { file, text } of found) files.set(`parts/${file}`, recoloured(text, state.colours));
+    for (const { file, text } of inStyle(found.map((one) => ({ ...one, path: one.file })), state.style)) files.set(`parts/${file}`, recoloured(text, state.colours, state.style, state.theme));
   }
   return { files, uses: [...uses.values()], own: [...own], missing, tight, entries };
 }
 
-/** A file with signs or pictures that the example data shows. The faces come with the design that shows them. */
+/** A file with signs or pictures that the example data shows. The faces and the photos come with the design that shows them. */
 function example(name) {
   const found = ['tsx', 'ts', 'css'].map((type) => `${name}.${type}`).filter((file) => existsSync(join(here, '../parts', file)));
   if (found.length) return found.map((file) => ({ file, text: readFileSync(join(here, '../parts', file), 'utf8') }));
-  if (name !== 'avatar/faces') throw Error(`parts/${name} is missing`);
+  if (!['avatar/faces', 'upload/photos'].includes(name)) throw Error(`parts/${name} is missing`);
   return [];
 }
 
@@ -404,13 +412,14 @@ function Top({ title }: { title: string }) {
 }
 ` : ''}`;
 
-const LOOK = 'parts/look.css', lookOfState = ({ colours, amount }) => ({ colours: colours || undefined, amount });
+const LOOK = 'parts/look.css', lookOfState = ({ style, colours, amount }) => ({ style, colours: colours || undefined, amount });
 
 /** Puts designs into a project. In one of our dashboards look.css learns what they take from its colours. */
 export async function add(designs, where) {
-  const report = await addDesigns(designs, where), { folder } = report, file = join(folder, LOOK);
-  if (!existsSync(join(folder, FILE)) || !existsSync(file)) return report;
-  const { state } = load(where.project ?? '.', relative(resolve(where.project ?? '.'), folder) || '.'), now = readFileSync(file, 'utf8'), next = lookFile(lookOfState(state), folder);
+  const home = place(where), found = existsSync(join(home, FILE)) ? load(where.project ?? '.', relative(resolve(where.project ?? '.'), home) || '.') : undefined;
+  const report = await addDesigns(designs, { ...where, style: found?.state.style }), { folder } = report, file = join(folder, LOOK);
+  if (!found || !existsSync(file)) return report;
+  const { state } = found, now = readFileSync(file, 'utf8'), next = lookFile(lookOfState(state), folder);
   if (now !== next) untouched(now) ? (writeFileSync(file, next), report.written.push(file)) : report.kept.push(file);
   return report;
 }
@@ -420,7 +429,7 @@ export async function add(designs, where) {
 const FILE = 'dashboard.json';
 const saved = (state) => `${JSON.stringify({
   about: 'What this dashboard is made of. The helper reads it before it adds a page or changes the look, so keep it beside dashboard.tsx.',
-  ...(!state.single && { address: addressOf(state) }), ...(!(state.single && state.industry === PLAIN.industry) && { industry: state.industry }), colours: state.colours || 'our blue', theme: state.theme, amount: state.amount,
+  ...(!state.single && { address: addressOf(state) }), ...(!(state.single && state.industry === PLAIN.industry) && { industry: state.industry }), ...(state.style !== PLAIN.style && { style: state.style }), colours: state.colours || unpicked(state.style), theme: state.theme, amount: state.amount,
   designs: state.designs, pages: state.pages, ...(state.single && { single: state.single }), version,
 }, null, 2)}\n`;
 
@@ -444,7 +453,7 @@ function load(project, to) {
   const designs = Object.fromEntries(Object.entries(read.designs ?? {}).map(([part, name]) => [part, get(full(part, String(name))) && String(name)]));
   const pages = (Array.isArray(read.pages) ? read.pages : []).filter((one) => typeof one?.title === 'string' && typeof one.parts === 'string');
   if (!Object.keys(designs).length || !pages.length) throw new Wrong(`${where} has no designs or no pages. Bring it back from an earlier version of your project.`);
-  const look = Object.fromEntries(Object.entries(PLAIN).map(([key, plain]) => [key, read[key] && read[key] !== 'our blue' ? CHECK[key](read[key]) : plain]));
+  const look = Object.fromEntries(Object.entries(PLAIN).map(([key, plain]) => [key, read[key] ? CHECK[key](read[key]) : plain]));
   return { folder, state: { ...look, designs, pages, single: [true, 'menu'].includes(read.single) ? read.single : undefined, next: 'next' in readPackages(project) } };
 }
 
@@ -498,9 +507,14 @@ async function move(project, folder, before, after, { force = false, data, icons
   const there = ({ part, design }) => before && existsSync(join(folder, 'parts', part.id, `${design.main}.tsx`));
   const wanted = [...next.uses, ...more].filter((pick) => pick.design.free || !there(pick));
   const fetched = await Promise.all(wanted.map(filesOf));
-  const files = new Map(base.map((path) => [`parts/${path}`, readFileSync(join(here, '../parts', path))]));
-  for (const { path, text: content } of fetched.flat()) files.set(`parts/${path}`, content);
-  const designFiles = new Set(files.keys());
+  const files = new Map(baseOf(after.style).map(([path, content]) => [`parts/${path}`, content]));
+  for (const { path, text: content } of inStyle(fetched.flat(), after.style)) files.set(`parts/${path}`, content);
+  const idle = [], designFiles = new Set(files.keys());
+  // Another style: the letters and the drawn corners are other files, and in every design that is there the corners get other numbers. Nothing else in it changes, so this holds for what the project has changed, too
+  if (before && before.style !== after.style) {
+    for (const [path, content] of baseOf(before.style)) if (typeof content === 'string') old.files.set(`parts/${path}`, content); else if (!files.has(`parts/${path}`) && existsSync(join(folder, 'parts', path))) idle.push(`parts/${path}`);
+    for (const path of readdirSync(join(folder, 'parts'), { recursive: true }).map((one) => `parts/${one.replaceAll('\\', '/')}`).filter((one) => /\/.+\/[\w-]+(?<!-look)\.css$/.test(one) && !next.files.has(one))) old.files.set(path, text(path)), files.set(path, cornersOf(text(path), after.style)), designFiles.add(path);
+  }
   next.files.set(LOOK, lookFile(lookOfState(after), folder, fetched.flat()));
   old?.files.set(LOOK, untouched(text(LOOK) ?? '') ? text(LOOK) : lookFile(lookOfState(before), folder));
   for (const [path, content] of next.files) files.set(path, content);
@@ -520,7 +534,7 @@ async function move(project, folder, before, after, { force = false, data, icons
       if (was !== undefined && !designFiles.has(path)) { if (was !== content) report.kept.push({ path, gone: true, lines: difference(was, content) }); continue; }
       list.push([path, content]);
     } else if (force || now === was) list.push([path, content]);
-    else if (designFiles.has(path)) before || report.kept.push({ path, lines: [] });
+    else if (designFiles.has(path) && was === undefined) before || report.kept.push({ path, lines: [] });
     // Data that the project put in is its own: another design sorts our example another way, and that is of no use to it
     else if (was !== undefined && /-data\.tsx$/.test(path) && gives(was) === gives(content)) continue;
     else if (was !== undefined && was !== content) report.kept.push({ path, lines: difference(was, content).filter((line) => !line.includes('/* Written by the helper, ')) });
@@ -531,7 +545,7 @@ async function move(project, folder, before, after, { force = false, data, icons
   writeAll(folder, list);
   report.written = list.map(([path]) => path);
   // What no part of the page takes any more
-  if (old) report.idle = old.uses.filter(({ part, design }) => !next.uses.some((one) => one.part.id === part.id && one.design.name === design.name)).map(({ part, design }) => `parts/${part.id}/${design.main}.tsx`);
+  if (old) report.idle = old.uses.filter(({ part, design }) => !next.uses.some((one) => one.part.id === part.id && one.design.name === design.name)).map(({ part, design }) => `parts/${part.id}/${design.main}.tsx`).concat(idle);
   return report;
 }
 
@@ -593,15 +607,15 @@ export async function build(mix, data, options = {}) {
 }
 
 /** One page from a mix and the data of the project. */
-async function single(mix, read, data, { brand, theme, amount, industry, ...options }) {
-  const look = read?.look ?? lookFor({ brand, theme, amount, industry });
+async function single(mix, read, data, { brand, style, theme, amount, industry, ...options }) {
+  const look = read?.look ?? lookFor({ brand, style, theme, amount, industry });
   const list = readMix(read ? read.mix : mix), folder = place(options), designs = designsOf(list.filter(({ own }) => !own).map(({ part, design }) => `${part.id}/${design.name}`).join());
   const placed = list.filter(({ part, own }) => own || data[part.id]), title = data.header?.title;
   const state = { ...look, designs, single: designs['side-menu'] && data['side-menu'] ? 'menu' : true, pages: [{ file: 'dashboard', title: typeof title === 'string' && title.trim() ? title.trim().slice(0, 60) : 'Overview', parts: placed.map(({ part, design, own }) => (own ? `own/${own}` : `${part.id}/${design.name}`)).join(', ') }] };
   // A second build of the same page keeps the pages that came later
   const there = existsSync(join(folder, FILE)) ? load(options.project ?? '.', relative(resolve(options.project ?? '.'), folder) || '.') : undefined;
   if (there?.state.single) state.pages.push(...there.state.pages.slice(1)), state.single = there.state.single;
-  const report = await buildPage(list, data, { ...options, theme: look.theme, look: { colours: look.colours || undefined, amount: look.amount } });
+  const report = await buildPage(list, data, { ...options, theme: look.theme, look: lookOfState(look) });
   if (Object.keys(designs).length) writeAll(folder, [[FILE, saved(state)]]);
   return tellPage(report);
 }
@@ -655,7 +669,7 @@ function together(old, more) {
   return rows.map((row) => row.join(' | ')).join(', ');
 }
 
-/** Another design for a part, other colours, light or dark, another step. Everything else stays. */
+/** Another design for a part, another style, other colours, light or dark, another step. Everything else stays. */
 export async function change(designs, options = {}) {
   const { project = '.', to, force } = options, found = load(project, to);
   if (!found) throw new Wrong(`There is no ${FILE} in ${resolve(project, to ?? '.')}, so there is no dashboard to change. Build one first: ${command} build "table/soft, stat/soft" --data data.json`);
@@ -670,9 +684,10 @@ export async function change(designs, options = {}) {
     if (!front && (chart !== part.id || next.designs[part.id])) next.designs[part.id] = design.name;
   }
   for (const key of Object.keys(PLAIN)) if (options[key] !== undefined) next[key] = CHECK[key](options[key]);
+  Object.assign(next, darkOnly(next, options.theme));
   if (next.industry !== state.industry) next.pages = state.pages.map((entry) => (entry.page && entry.title === titleOf(packs(), state.industry, entry.page) ? { ...entry, title: titleOf(packs(), next.industry, entry.page) } : entry));
   const swaps = state.single ? Object.keys(next.designs).filter((part) => state.designs[part] && state.designs[part] !== next.designs[part]).map((part) => [get(full(part, state.designs[part])), get(full(part, next.designs[part]))]) : [];
-  if (JSON.stringify(next) === JSON.stringify(state)) throw new Wrong('This changes nothing. Name a design such as table/soft, or colours, theme or amount.');
+  if (JSON.stringify(next) === JSON.stringify(state)) throw new Wrong('This changes nothing. Name a design such as table/soft, or a style, colours, theme or amount.');
   const report = await move(project, folder, state, next, { force, more: swaps.map(([, now]) => now) });
   // The one page takes its designs by their own names, so they are changed there, and nothing else
   for (const [{ part: { id }, design: old }, { design: now }] of swaps) {
@@ -691,13 +706,13 @@ export async function change(designs, options = {}) {
 /* ---- What was done and what comes next ---- */
 
 function tell({ folder, written: files, kept, entries, own, uses, types, state, first, page: added, more, changed, hand, start: begin = {}, idle = [], tight = [], stay = [] }) {
-  const parts = files.filter((path) => path.startsWith('parts/') && !/^parts\/((look|theme|font)\.css|glide\.ts)$/.test(path)), rest = files.filter((path) => !parts.includes(path));
+  const parts = files.filter((path) => path.startsWith('parts/') && !/^parts\/((look|theme|font)\.css|(glide|shape)\.ts)$/.test(path)), rest = files.filter((path) => !parts.includes(path));
   const free = uses.filter(({ design }) => design.free).length;
   const lines = [files.length ? `Written into ${folder}:` : `Nothing to write. The dashboard in ${folder} is as you asked for already.`, ...rest.map((path) => `  ${path}`)];
   if (parts.length) lines.push(`  parts/, ${parts.length} files`);
-  const colours = state.colours ? (state.colours.startsWith('#') ? `the colour ${state.colours}` : `the colours "${pairs()[state.colours]}"`) : 'our blue';
-  if (first) lines.push(`${entries.length} pages: ${entries.map(({ title }) => title).join(', ')}. ${uses.length} designs, ${free} of them free. In ${colours}, ${state.theme}, strength of colour: ${state.amount}.`);
-  if (changed) lines.push(`Now in ${colours}, ${state.theme}, strength of colour: ${state.amount}.${state.single ? '' : ` On the website: ${addressOf(state)}`}`);
+  const colours = state.colours ? (state.colours.startsWith('#') ? `the colour ${state.colours}` : `the colours "${pairs()[state.colours]}"`) : state.style === PLAIN.style ? 'our blue' : 'its own colours', look = `${state.style === PLAIN.style ? '' : `the style ${styles()[state.style].name}, `}${colours}, ${state.theme}, strength of colour: ${state.amount}.`;
+  if (first) lines.push(`${entries.length} pages: ${entries.map(({ title }) => title).join(', ')}. ${uses.length} designs, ${free} of them free. In ${look}`);
+  if (changed) lines.push(`Now in ${look}${state.single ? '' : ` On the website: ${addressOf(state)}`}`);
   for (const { id, title, name } of stay) lines.push(`The page "${title}" keeps ${name}, because that design was named for it. To change it there too, change pages/${id}.tsx.`);
   for (const { page, key, needs, gets } of tight) lines.push(`${key} on the page ${page} needs about ${needs} px and gets about ${gets} on a screen of 1440 px. Give it a row of its own with a comma, or take another design.`);
   for (const { path, lines: change, gone } of kept) {

@@ -117,15 +117,19 @@ export function useWidth(smallest: number) {
 
 /** How the pointer is read. A place is how far something is along the way of the slider, in pixels. */
 export type Way = {
-  /** The place next to a point. `start` is the point where the pull began. */
-  placeOf: (x: number, y: number, start?: [number, number]) => number;
+  /** The place next to a point. `start` is the point where the pull began, and `last` the place before this one. */
+  placeOf: (x: number, y: number, start?: [number, number], last?: number) => number;
   amountAt: (place: number, hand: Hand) => number;
   middle: Record<Hand, number>;
+  /** The amounts are taken as they come, not in steps. */
+  isExact?: boolean;
+  /** A press on something in the drawing: the handle it brings, the amount, and where the middle of the handle will be. */
+  pick?: (target: Element) => { hand: Hand; amount: number; middle: number } | undefined;
 };
 
 /** Pulling a handle. It keeps the place where you took it, and a press on the bar brings the nearer one. */
 export function usePull(slider: Slider, way: Way, { canPull = () => true, pullsText = false }: { canPull?: (target: Element) => unknown; pullsText?: boolean } = {}) {
-  const pull = useRef<{ hand: Hand; shift: number; start: [number, number]; text?: HTMLElement } | null>(null);
+  const pull = useRef<{ hand: Hand; shift: number; start: [number, number]; last: number; text?: HTMLElement } | null>(null);
   const { min, max, step, amounts, round, move, setHeld, isOff, isOne } = slider;
 
   const spot = (event: PointerEvent): [number, number] => {
@@ -134,11 +138,13 @@ export function usePull(slider: Slider, way: Way, { canPull = () => true, pullsT
   };
   const moveTo = (hand: Hand, place: number) => {
     const amount = way.amountAt(place, hand);
+    if (way.isExact) return move(hand, amount);
     move(hand, amount <= min + step / 2 ? min : amount >= max - step / 2 ? max : amounts.includes(amount) ? amount : round(amount, step));
   };
   const hold = (box: Element, hand: Hand) => {
     setHeld(hand);
-    box.querySelector<HTMLElement>(`[data-hand=${hand}] input`)?.focus({ preventScroll: true });
+    // The line for the keys stays away until one is pressed, see Handle
+    box.querySelector<HTMLElement>(`[data-hand=${hand}] input`)?.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
   };
   const end = () => {
     // Pressed without pulling: now you can type
@@ -157,22 +163,26 @@ export function usePull(slider: Slider, way: Way, { canPull = () => true, pullsT
       if (!taken && !canPull(target)) return;
       event.preventDefault();
       target.setPointerCapture(event.pointerId);
-      const hand = taken ?? (isOne || 2 * place > way.middle.from + way.middle.to ? 'to' : 'from');
-      pull.current = { hand, shift: taken ? place - way.middle[hand] : 0, start, text: text ?? undefined };
+      const picked = taken ? undefined : way.pick?.(target);
+      const hand = taken ?? picked?.hand ?? (isOne || 2 * place > way.middle.from + way.middle.to ? 'to' : 'from');
+      pull.current = { hand, shift: taken ? place - way.middle[hand] : picked ? place - picked.middle : 0, start, last: place, text: text ?? undefined };
       if (text) return;
       hold(event.currentTarget, hand);
-      if (!taken) moveTo(hand, place);
+      if (picked) move(hand, picked.amount);
+      else if (!taken) moveTo(hand, place);
     },
     onPointerMove(event: PointerEvent) {
       if (!pull.current) return;
-      const { hand, shift, start, text } = pull.current;
+      const { hand, shift, start, last, text } = pull.current;
       const [x, y] = spot(event);
       if (text) {
         if (Math.abs(x - start[0]) < 4) return;
         pull.current.text = undefined;
         hold(event.currentTarget, hand);
       }
-      moveTo(hand, way.placeOf(x, y, start) - shift);
+      const place = way.placeOf(x, y, start, last);
+      pull.current.last = place;
+      moveTo(hand, place - shift);
     },
     onPointerUp: end,
     onPointerCancel: end,
@@ -183,13 +193,18 @@ export function usePull(slider: Slider, way: Way, { canPull = () => true, pullsT
 export function Handle({ slider, hand, next, isUpright }: { slider: Slider; hand: Hand; next?: (amount: number, by: number) => number; isUpright?: boolean }) {
   const { id, name, from, to, min, max, step, isOff, move, setHeld, write, figure, rest } = slider;
   const amount = slider[hand];
-  const onKeyDown = (event: KeyboardEvent) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const steps = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 25, PageDown: -25 }[event.key];
     const end = { Home: min, End: max }[event.key];
     if (steps) move(hand, next ? next(amount, clamp(steps, -3, 3)) : amount + steps * step);
     else if (end !== undefined) move(hand, end);
     else return;
     event.preventDefault();
+    // After a press with the mouse the line for the keys was away. A second focus, now from a key, brings it back
+    const range = event.currentTarget;
+    if (range.matches(':focus-visible')) return;
+    range.blur();
+    range.focus({ preventScroll: true });
   };
   return (
     <input

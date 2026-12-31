@@ -12,6 +12,10 @@
   font-size: 148px;
   line-height: 106px;
 }
+/* Its font may be another one than that of the line, so it makes the line alone */
+.empty-soft .empty-everyday-number b {
+  display: block;
+}
 .empty-soft .empty-button {
   min-height: 52px;
   margin-top: 20px;

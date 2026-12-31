@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react';
 import { find, piecesOf } from './search';
 import type { Hit } from './search';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 /** A name: one line, with the size of the box it was drawn in, or letters. */
@@ -372,7 +373,7 @@ export function Ink({ strokes, onChange, label }: { strokes: Strokes; onChange: 
       {...{ onPointerDown, onPointerMove, onPointerUp, onKeyDown }}
       onPointerCancel={() => setLive(undefined)}
     >
-      <svg viewBox={`0 0 ${width || 1} ${height || 1}`} preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+      <svg viewBox={`0 0 ${width || 1} ${height || 1}`} preserveAspectRatio="xMinYMid meet" aria-hidden="true" data-ui-edge="">
         <path d={lines.map(curve).join('')} />
       </svg>
     </div>

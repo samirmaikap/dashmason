@@ -87,8 +87,8 @@
 
 .tooltip-sheet[data-place] > .tooltip-sheet-word {
   z-index: 2;
-  --left: clamp(0px, -1 * var(--tooltip-left), 13px);
-  --right: clamp(0px, -1 * var(--tooltip-right), 13px);
+  --left: clamp(0px, -1 * var(--tooltip-left), var(--ui-radius) * 0.65);
+  --right: clamp(0px, -1 * var(--tooltip-right), var(--ui-radius) * 0.65);
   border-radius: var(--left) var(--right) 13px 13px;
   background: var(--ui-c2);
   box-shadow: none;

@@ -89,10 +89,10 @@ For a time, "faster" and "slower" read better than "better" and "worse": `labels
 - A number outside the scale stops at the end of the drawing. The words still say the true number.
 - Press a range to read how far away it is: "6 min left", "6 min away", "2 min over". Press "Usual" to see the usual value in place of the one now. The card keeps its height.
 - "Usual" is one stop for the Tab key and the ranges are the next. The arrow keys, Home and End walk over the ranges, Enter and the space bar press, and Escape lets go of everything.
-- A range that is too thin for its name stays without it in Slice and Weight. Its name and distance stand in the sentence when it is pressed, and when the value is in it.
+- A range that is too thin for its name stays without it in Slice. Its name and distance stand in the sentence when it is pressed, and when the value is in it.
 - Limits from a million on are written short, such as "$250M". The number itself never is.
 - Colour never says something alone. The range is always named, and in Soft, Sheet and Two-tone there is a sign beside the sentence.
-- Slice, Cutaway and Weight are at most 640 px wide, the other three at most 720 px. All are made for 340 px and more, and still work at 300 px.
+- Slice and Cutaway are at most 640 px wide, the other three at most 720 px. All are made for 340 px and more, and still work at 300 px.
 - In Sheet and Two-tone the mark of the value stands out over the side of the card, up to 12 px. Leave that much room around it.
 - All are client components, because they measure themselves. They are drawn on the server too.
 

@@ -1,0 +1,64 @@
+/* What stays of the style "Editorial" beside a pair of colours. */
+:root,
+[data-theme='light'] {
+  --ui-soft: var(--pair-soft);
+  --ui-on-c1: #ffffff;
+  --ui-text: #0D1210;
+  --ui-on-c2: #0D1210;
+  --ui-on-c3: #0D1210;
+  --ui-on-c4: #0D1210;
+  --ui-page: #F5F7F7;
+  --ui-card: #FFFFFF;
+  --ui-card-2: #EBEEED;
+  --ui-muted: #4C5853;
+  --ui-line: #D6DBD9;
+  --ui-line-strong: oklch(0.59933 0.01497 166.86);
+  --ui-button: #0D1210;
+  --ui-on-button: #FFFFFF;
+  --ui-shadow: 0 0 0 transparent;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #B42318;
+  --ui-bad-soft: #FCE8E6;
+  --ui-up: 0 0 0 transparent;
+  --ui-ice: var(--ui-c3);
+  --ui-mist: color-mix(in oklab, var(--ui-c3) 34%, var(--ui-card));
+  --ui-corner: 0.12;
+  --ui-radius: 3px;
+  --ui-radius-small: 2px;
+  --ui-border: 1px;
+  --ui-between: 69%;
+  --ui-badge: 18%;
+  --ui-lit-box: 0 0 0 transparent;
+}
+[data-theme='dark'] {
+  --ui-soft: var(--pair-soft);
+  --ui-text: #E9ECE6;
+  --ui-page: #090D0C;
+  --ui-card: #111715;
+  --ui-card-2: #1A221F;
+  --ui-muted: #9AA6A0;
+  --ui-line: #27312D;
+  --ui-line-strong: #667770;
+  --ui-button: #E9ECE6;
+  --ui-on-button: #090D0C;
+  --ui-shadow: 0 0 0 transparent;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8A80;
+  --ui-bad-soft: #3A1614;
+  --ui-up: 0 0 0 transparent;
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.12;
+  --ui-radius: 3px;
+  --ui-radius-small: 2px;
+  --ui-border: 1px;
+  --ui-between: 84%;
+  --ui-badge: 10%;
+  --ui-lit-box: 0 0 0 transparent;
+}

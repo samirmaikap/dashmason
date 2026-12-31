@@ -1,0 +1,467 @@
+/* What the parts take from a style in its own colours: the lead in charts and pictures, and mixes that carry words. */
+:root .stat-charts,
+:root .bill-card,
+:root .chat-card,
+:root .tooltip,
+:root .dropdown-piece,
+:root .filter-bar-drawn,
+:root .bar-drums,
+:root .button-nest,
+:root .bar-goal-card,
+:root .bar-up-down-card,
+:root .funnel-card,
+:root .uptime-crest,
+:root .uptime-hub {
+  --ui-c1: var(--ui-lead);
+  --ui-on-c1: #fff;
+}
+:root .pie-everyday[class] .is-5,
+:root .made-everyday[class] .is-5,
+:root .area-layers-daily[class] [data-tone='5'] {
+  --own: light-dark(oklch(from var(--ui-brand) 0.215 min(c, 0.085, 0.215 * var(--ui-brand-dim, 1)) h), oklch(from var(--ui-brand) 0.518 min(c, 0.095, 0.518 * var(--ui-brand-dim, 1)) h));
+}
+:root .line-several-everyday[class] .is-3 {
+  --own: var(--edge);
+}
+:root .line-several-everyday[class] .is-5 {
+  --own: var(--ui-button);
+}
+:root .filter-bar-drawn [role="dialog"],
+:root .side-menu-frame .side-menu-tip,
+:root .breadcrumbs .breadcrumbs-list {
+  box-shadow: var(--ui-up);
+}
+:root .button-hint,
+:root .stat-charts-note {
+  box-shadow: 0 0 0 1px var(--ui-line-strong), var(--ui-up);
+}
+:root .date {
+  --lifted: var(--ui-up);
+}
+:root .dropdown-piece {
+  --float: var(--ui-up);
+}
+:root .bar-sheet .bar-button + .bar-button::after {
+  border-left-color: var(--ui-hair);
+}
+:root .bar-ranking-sheet .bar-ranking-line + .bar-ranking-line {
+  border-top-color: var(--ui-hair);
+}
+:root .versus-sheet .versus-button + .versus-button::after {
+  border-left-color: var(--ui-hair);
+}
+:root .choice-sheet .choice-everyday-item + .choice-everyday-item {
+  border-top-color: var(--ui-hair);
+}
+:root .form-sheet .form-field + .form-field {
+  border-top-color: var(--ui-hair);
+}
+:root .switch-sheet .switch-everyday-item + .switch-everyday-item {
+  border-top-color: var(--ui-hair);
+}
+:root .table-sheet :is(tbody, tfoot) tr > * {
+  border-top-color: var(--ui-hair);
+}
+:root .upload-sheet:not([data-empty]) .upload-zone {
+  border-bottom-color: var(--ui-hair);
+}
+:root .upload-sheet .upload-photo + .upload-photo {
+  border-top-color: var(--ui-hair);
+}
+:root .cal-everyday,
+:root .bar-average-everyday {
+  --thin: var(--ui-hair);
+}
+:root .avatar-card-item[class] {
+  --blank-hair: var(--ui-edge);
+}
+:root .avatar-root {
+  --ink-away: #070a24;
+}
+:root .area-one-two-tone .area-one-plot[data-last] .area-one-strip {
+  border-right: 0;
+}
+:root .funnel-chosen[class] {
+  fill: light-dark(var(--ui-soft, var(--ui-card-2)), var(--ui-card-2));
+}
+:root .line-year-everyday,
+:root .area-one-daily,
+:root .bar-average-everyday,
+:root .bar-up-down-everyday,
+:root .funnel-everyday,
+:root .line-next-daily,
+:root .uptime-everyday {
+  --edge: var(--ui-edge);
+}
+:root .area-layers-daily {
+  --ui-card-2: var(--ui-mist);
+  --edge: var(--ui-edge);
+  --lift: var(--ui-up);
+}
+:root .bar-up-down-everyday {
+  --thin: var(--ui-hair);
+}
+:root .time-plan-sheet {
+  --rule: var(--ui-hair);
+}
+:root .area-layers-daily .area-layers-rule {
+  background: var(--ui-hair);
+}
+:root .area-layers-sheet .area-layers-list li:not(:has([aria-pressed='true'])) + li:not(:has([aria-pressed='true'])) {
+  box-shadow: inset 0 1.5px var(--ui-hair);
+}
+:root .bar-goal-everyday {
+  --edge: var(--ui-edge);
+  --thin: var(--ui-hair);
+}
+:root .menu-plain {
+  --ui-card-2: var(--ui-mist);
+  --ice: var(--ui-ice);
+  --edge: var(--ui-edge);
+  --hair: var(--ui-hair);
+  --raised: var(--ui-up);
+}
+:root .line-sheet .line-guide {
+  box-shadow: var(--ui-up);
+}
+:root .line-sheet .line-rule,
+:root .line-soft .line-rule,
+:root .line-two-tone .line-rule {
+  background: color-mix(in srgb, var(--ui-hair) 80%, transparent);
+}
+:root .access-sheet,
+:root .access-soft,
+:root .access-two-tone,
+:root .accordion-everyday,
+:root .accordion-sheet,
+:root .accordion-soft,
+:root .accordion-two-tone,
+:root .alert-sheet,
+:root .alert-soft,
+:root .alert-two-tone,
+:root .area-goal-everyday,
+:root .area-goal-sheet,
+:root .area-goal-soft,
+:root .area-goal-two-tone,
+:root .area-layers-sheet,
+:root .area-layers-soft,
+:root .area-layers-two-tone,
+:root .area-one-sheet,
+:root .area-one-soft,
+:root .area-one-two-tone,
+:root .area-share-everyday,
+:root .area-share-sheet,
+:root .area-share-soft,
+:root .area-share-two-tone,
+:root .avatar-sheet,
+:root .avatar-soft,
+:root .avatar-two-tone,
+:root .bar-average-everyday,
+:root .bar-average-sheet,
+:root .bar-average-soft,
+:root .bar-average-two-tone,
+:root .bar-everyday,
+:root .bar-goal-everyday,
+:root .bar-goal-sheet,
+:root .bar-goal-soft,
+:root .bar-goal-two-tone,
+:root .bar-many-everyday,
+:root .bar-many-sheet,
+:root .bar-many-soft,
+:root .bar-many-two-tone,
+:root .bar-ranking-everyday,
+:root .bar-ranking-sheet,
+:root .bar-ranking-soft,
+:root .bar-ranking-two-tone,
+:root .bar-sheet,
+:root .bar-soft,
+:root .bar-spread-everyday,
+:root .bar-spread-sheet,
+:root .bar-spread-soft,
+:root .bar-spread-two-tone,
+:root .bar-two-tone,
+:root .bar-up-down-everyday,
+:root .bar-up-down-sheet,
+:root .bar-up-down-soft,
+:root .bar-up-down-two-tone,
+:root .bill-everyday,
+:root .bill-sheet,
+:root .bill-soft,
+:root .bill-two-tone,
+:root .board-everyday,
+:root .board-sheet,
+:root .board-soft,
+:root .board-two-tone,
+:root .breadcrumbs-everyday,
+:root .breadcrumbs-sheet,
+:root .breadcrumbs-soft,
+:root .breadcrumbs-two-tone,
+:root .build-everyday,
+:root .build-sheet,
+:root .build-soft,
+:root .build-two-tone,
+:root .busy-hours-everyday,
+:root .busy-hours-sheet,
+:root .busy-hours-soft,
+:root .busy-hours-two-tone,
+:root .button-sheet,
+:root .button-soft,
+:root .button-two-tone,
+:root .cal-everyday,
+:root .cal-sheet,
+:root .cal-soft,
+:root .cal-two-tone,
+:root .chat-everyday,
+:root .chat-sheet,
+:root .chat-soft,
+:root .chat-two-tone,
+:root .choice-everyday,
+:root .choice-sheet,
+:root .choice-soft,
+:root .choice-two-tone,
+:root .date-everyday,
+:root .date-sheet,
+:root .date-soft,
+:root .date-two-tone,
+:root .dropdown-sheet,
+:root .dropdown-soft,
+:root .dropdown-two-tone,
+:root .empty-everyday,
+:root .empty-sheet,
+:root .empty-soft,
+:root .empty-two-tone,
+:root .filter-bar-everyday,
+:root .filter-bar-sheet,
+:root .filter-bar-soft,
+:root .filter-bar-two-tone,
+:root .form-everyday,
+:root .form-sheet,
+:root .form-soft,
+:root .form-two-tone,
+:root .funnel-everyday,
+:root .funnel-sheet,
+:root .funnel-soft,
+:root .funnel-two-tone,
+:root .gauge-everyday,
+:root .gauge-sheet,
+:root .gauge-soft,
+:root .gauge-two-tone,
+:root .header-sheet,
+:root .header-soft,
+:root .header-two-tone,
+:root .is-sheet,
+:root .line-next-sheet,
+:root .line-next-soft,
+:root .line-next-two-tone,
+:root .line-several-everyday,
+:root .line-several-sheet,
+:root .line-several-soft,
+:root .line-several-two-tone,
+:root .line-sheet,
+:root .line-soft,
+:root .line-two-tone,
+:root .line-year-everyday,
+:root .line-year-sheet,
+:root .line-year-soft,
+:root .line-year-two-tone,
+:root .list-everyday,
+:root .list-sheet,
+:root .list-soft,
+:root .list-two-tone,
+:root .loading-everyday,
+:root .loading-sheet,
+:root .loading-soft,
+:root .loading-two-tone,
+:root .made-everyday,
+:root .made-sheet,
+:root .made-soft,
+:root .made-two-tone,
+:root .map-everyday,
+:root .map-sheet,
+:root .map-soft,
+:root .map-two-tone,
+:root .menu-sheet,
+:root .menu-soft,
+:root .menu-two-tone,
+:root .network-everyday,
+:root .network-sheet,
+:root .network-soft,
+:root .network-two-tone,
+:root .page-numbers-everyday,
+:root .page-numbers-sheet,
+:root .page-numbers-soft,
+:root .page-numbers-two-tone,
+:root .pie-everyday,
+:root .pie-sheet,
+:root .pie-soft,
+:root .pie-two-tone,
+:root .popup-everyday,
+:root .popup-sheet,
+:root .popup-soft,
+:root .popup-two-tone,
+:root .progress-everyday,
+:root .progress-sheet,
+:root .progress-soft,
+:root .progress-two-tone,
+:root .rank-race-everyday,
+:root .rank-race-sheet,
+:root .rank-race-soft,
+:root .rank-race-two-tone,
+:root .row-charts-everyday,
+:root .row-charts-sheet,
+:root .row-charts-soft,
+:root .row-charts-two-tone,
+:root .search-sheet,
+:root .search-soft,
+:root .search-two-tone,
+:root .side-menu-everyday,
+:root .side-menu-sheet,
+:root .side-menu-soft,
+:root .side-menu-two-tone,
+:root .slider-everyday,
+:root .slider-sheet,
+:root .slider-soft,
+:root .slider-two-tone,
+:root .stat-goal-everyday,
+:root .stat-goal-sheet,
+:root .stat-goal-soft,
+:root .stat-goal-two-tone,
+:root .stat-live-everyday,
+:root .stat-live-sheet,
+:root .stat-live-soft,
+:root .stat-live-two-tone,
+:root .stat-many-everyday,
+:root .stat-many-sheet,
+:root .stat-many-soft,
+:root .stat-many-two-tone,
+:root .stat-one-everyday,
+:root .stat-one-sheet,
+:root .stat-one-soft,
+:root .stat-one-two-tone,
+:root .stat-sheet,
+:root .stat-soft,
+:root .stat-two-tone,
+:root .stat-versus-everyday,
+:root .stat-versus-sheet,
+:root .stat-versus-soft,
+:root .stat-versus-two-tone,
+:root .stat-well-everyday,
+:root .stat-well-sheet,
+:root .stat-well-soft,
+:root .stat-well-two-tone,
+:root .status-sheet,
+:root .status-soft,
+:root .status-two-tone,
+:root .steps-everyday,
+:root .steps-sheet,
+:root .steps-soft,
+:root .steps-two-tone,
+:root .switch-everyday,
+:root .switch-sheet,
+:root .switch-soft,
+:root .switch-two-tone,
+:root .table-sheet,
+:root .table-soft,
+:root .table-two-tone,
+:root .tabs-everyday,
+:root .tabs-sheet,
+:root .tabs-soft,
+:root .tabs-two-tone,
+:root .tags-everyday,
+:root .tags-sheet,
+:root .tags-soft,
+:root .tags-two-tone,
+:root .time-plan-everyday,
+:root .time-plan-sheet,
+:root .time-plan-soft,
+:root .time-plan-two-tone,
+:root .tooltip-sheet,
+:root .tooltip-soft,
+:root .tooltip-two-tone,
+:root .tree-everyday,
+:root .tree-sheet,
+:root .tree-soft,
+:root .tree-two-tone,
+:root .upload-everyday,
+:root .upload-sheet,
+:root .upload-soft,
+:root .upload-two-tone,
+:root .uptime-everyday,
+:root .uptime-sheet,
+:root .uptime-soft,
+:root .uptime-two-tone,
+:root .versus-everyday,
+:root .versus-sheet,
+:root .versus-soft,
+:root .versus-two-tone,
+:root .viewer-everyday,
+:root .viewer-sheet,
+:root .viewer-soft,
+:root .viewer-two-tone,
+:root .year-days-everyday,
+:root .year-days-sheet,
+:root .year-days-soft,
+:root .year-days-two-tone {
+  --ui-done: light-dark(var(--ui-accent), var(--ui-c2));
+  --ui-on-done: light-dark(var(--ui-on-accent), var(--ui-on-c2));
+}
+:root .accordion-drawn .accordion-section[data-lighter] {
+  --base: color-mix(in oklab, var(--closed) max(84%, var(--ui-between, 84%)), var(--open));
+}
+:root .accordion-drawn .accordion-section[data-state=todo] {
+  --base: var(--todo);
+}
+:root .button-nest:not([data-alone]) .button-one[data-kind=second]:not([data-off]) {
+  --fill: color-mix(in oklab, var(--done) max(78%, var(--ui-between, 78%)), var(--now));
+}
+:root .date {
+  --pale-2: light-dark(color-mix(in oklab, var(--ui-c3) 88%, var(--ui-c2)), color-mix(in oklab, var(--ui-card-2) 84%, var(--ui-done, var(--ui-c2))));
+  --pale-3: light-dark(color-mix(in oklab, var(--ui-c3) 62%, var(--ui-c2)), color-mix(in oklab, var(--ui-card-2) 70%, var(--ui-done, var(--ui-c2))));
+}
+:root .dropdown-piece-part[data-state=chosen] {
+  --second: color-mix(in oklab, var(--deep) max(76%, var(--ui-between, 76%)), var(--light));
+}
+:root .dropdown-piece-part[data-state=none] {
+  --second: color-mix(in oklab, var(--pale) 82%, var(--light));
+}
+:root .dropdown-piece-part[data-state=wrong] {
+  --second: color-mix(in oklab, var(--ui-c4) 84%, light-dark(var(--ui-card), var(--ui-text)));
+}
+:root .dropdown-piece-part[data-state=off] {
+  --second: color-mix(in oklab, var(--off) 80%, var(--ui-card));
+}
+:root .form {
+  --done-2: color-mix(in oklab, var(--done) max(84%, var(--ui-between, 84%)), var(--now));
+}
+:root .header-bar {
+  --calm: color-mix(in oklab, var(--deep) max(76%, var(--ui-between, 76%)), var(--ui-c2));
+}
+:root .header-nest {
+  --rest: color-mix(in oklab, var(--deep) max(82%, var(--ui-between, 82%)), var(--light));
+}
+:root .line-sheets {
+  --pale: light-dark(var(--ui-c3), color-mix(in oklab, var(--ui-card-2) 78%, var(--ui-done, var(--ui-c2))));
+}
+:root .side-menu-frame {
+  --raised: oklch(from color-mix(in oklab, var(--on-deep) var(--ui-badge, 18%), var(--deep)) min(l, 0.535) c h);
+  --lighter: color-mix(in oklab, var(--deep) max(78%, var(--ui-between, 78%)), var(--light));
+}
+:root .tabs-nest .tabs-shape[data-state=closed] {
+  --fill: color-mix(in oklab, var(--closed) max(84%, var(--ui-between, 84%)), var(--open));
+}
+:root .tags-drawing:where([data-joined]) {
+  --slot: light-dark(color-mix(in oklab, var(--deep) max(78%, var(--ui-between, 78%)), var(--light)), color-mix(in oklab, var(--deep) 78%, var(--ui-card)));
+}
+:root [data-disabled] .tags-drawing {
+  --slot: var(--ui-card-2);
+}
+:root .tags-card:not([data-disabled]) .tags-nest [data-show=on] > .tags-tag:not([data-mark]) {
+  --ground: color-mix(in oklab, var(--deep) max(84%, var(--ui-between, 84%)), var(--light));
+}
+:root .tree-nest .tree-group:is([data-depth="1"], [data-depth="3"], [data-depth="5"]) {
+  --box: light-dark(oklch(from color-mix(in oklab, var(--deep) 62%, var(--ui-c2)) min(l, 0.55) c h), color-mix(in oklab, var(--deep) max(79%, var(--ui-between, 79%)), var(--ui-c2)));
+}
+:root [data-rooms] {
+  --shade-1: light-dark(color-mix(in oklab, var(--deep) max(84%, var(--ui-between, 84%)), var(--light)), color-mix(in oklab, var(--deep) max(80%, var(--ui-between, 80%)), var(--light)));
+  --shade-2: light-dark(oklch(from color-mix(in oklab, var(--deep) max(70%, var(--ui-between, 70%)), var(--light)) min(l, 0.54) c h), color-mix(in oklab, var(--deep) 63%, var(--light)));
+}

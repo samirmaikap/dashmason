@@ -1,5 +1,6 @@
 import { Pair, StatusTable } from './table';
 import type { LabelProps } from './table';
+import { soften } from '../shape';
 import { isFinished } from './shared';
 import type { StatusLabelsProps, StatusProps } from './shared';
 import './nest.css';
@@ -11,7 +12,11 @@ export const StatusNestLabels = (props: StatusLabelsProps) => <Pair {...props} {
 
 const LOOK = {
   look: 'status-nest status-words',
-  Payment: ({ state }: LabelProps) => <span className="status-nest-case" data-tone={state.tone}>{state.name}</span>,
+  Payment: ({ state }: LabelProps) => (
+    <span className="status-nest-case" data-tone={state.tone}>
+      <span>{state.name}</span>
+    </span>
+  ),
   Progress: Inside,
 };
 
@@ -21,7 +26,7 @@ function Inside({ state, mate, steps }: LabelProps) {
   const gap = 7 - 4 * share;
   return (
     <span className="status-nest-case" data-tone={mate.tone}>
-      <span className="status-nest-inside" data-tone={state.tone} data-whole={isWhole || undefined} style={{ margin: `${gap}px ${gap}px ${gap}px 0`, borderRadius: 6.5 + 2 * share }}>
+      <span className="status-nest-inside" data-tone={state.tone} data-whole={isWhole || undefined} style={{ margin: `${gap}px ${gap}px ${gap}px 0`, borderRadius: soften(6.5 + 2 * share) }}>
         {state.name}
       </span>
     </span>

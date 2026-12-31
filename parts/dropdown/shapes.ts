@@ -1,3 +1,5 @@
+import { soften } from '../shape';
+
 /** What a design has to know to draw: how wide it is, what is open and what is chosen. Part 0 is the field, the others are the lines of the list. */
 export type Spot = {
   width: number;
@@ -41,8 +43,10 @@ export const n = (value: number) => Number(value.toFixed(2));
 export const parts = ({ count }: Spot) => Array.from({ length: count + 1 }, (_, part) => part);
 
 /** A box with its own radius for each corner: top left, top right, bottom right, bottom left. */
-export const box = (x: number, y: number, w: number, h: number, a: number, b = a, c = a, d = a) =>
-  `M${n(x + a)} ${n(y)}H${n(x + w - b)}Q${n(x + w)} ${n(y)} ${n(x + w)} ${n(y + b)}V${n(y + h - c)}Q${n(x + w)} ${n(y + h)} ${n(x + w - c)} ${n(y + h)}H${n(x + d)}Q${n(x)} ${n(y + h)} ${n(x)} ${n(y + h - d)}V${n(y + a)}Q${n(x)} ${n(y)} ${n(x + a)} ${n(y)}Z`;
+export function box(x: number, y: number, w: number, h: number, first: number, second = first, third = first, fourth = first) {
+  const [a, b, c, d] = soften([first, second, third, fourth]) as [number, number, number, number];
+  return `M${n(x + a)} ${n(y)}H${n(x + w - b)}Q${n(x + w)} ${n(y)} ${n(x + w)} ${n(y + b)}V${n(y + h - c)}Q${n(x + w)} ${n(y + h)} ${n(x + w - c)} ${n(y + h)}H${n(x + d)}Q${n(x)} ${n(y + h)} ${n(x)} ${n(y + h - d)}V${n(y + a)}Q${n(x)} ${n(y)} ${n(x + a)} ${n(y)}Z`;
+}
 
 /** One line under the other. */
 export function lines(way: Way, spot: Spot): Place {

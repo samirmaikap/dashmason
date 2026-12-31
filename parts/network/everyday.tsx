@@ -3,6 +3,7 @@ import type { Network, NetworkProps, Part } from './data';
 import { total } from './data';
 import { widthOf } from './measure';
 import { Card, Facts, Overview, pressOf, useNetwork } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 /** The card that Soft, Sheet and Two-tone share: three columns of boxes, and bands between them as thick as their value. */
@@ -123,7 +124,7 @@ function plan({ parts, sources, outlets }: Network, middle: Part, widest: number
 /** The bands of both sides. `isNear`: on a narrow card there is no room for a curve, so there they go straight across. */
 const Bands = ({ shape, isNear, kept }: { shape: ReturnType<typeof plan>; isNear: boolean; kept?: Part }) =>
   [true, false].map((isLeft) => (
-    <svg key={String(isLeft)} className={`network-bands${isNear ? ' is-near' : ''}${isLeft ? ' is-left' : ' is-right'}`} viewBox={`0 0 100 ${shape.height}`} preserveAspectRatio="none" aria-hidden="true">
+    <svg key={String(isLeft)} data-ui-edge={isNear ? undefined : ''} className={`network-bands${isNear ? ' is-near' : ''}${isLeft ? ' is-left' : ' is-right'}`} viewBox={`0 0 100 ${shape.height}`} preserveAspectRatio="none" aria-hidden="true">
       {shape.bands
         .filter(({ isSource }) => isSource === isLeft)
         .map(({ part, box, hub, thickness }) => {

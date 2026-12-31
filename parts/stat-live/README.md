@@ -45,12 +45,12 @@ Every design needs `shared.tsx`, `shared.css` and `data.ts`, and these:
 | `title` | What is counted. Also the name of the card for a screen reader. | required |
 | `items` | What came in, in any order: `{ id, at, label?, value? }`. `at` is an ISO date with its time, `label` says who or what, `value` is a number. Only the newest one shows its name and amount, the others are read out. | required |
 | `now` | The time it is, an ISO date with its time. From there the card goes on by itself. | required |
-| `people` | How many people are here at this moment. In Swarm every dot is one of them. | the card does not speak of them |
+| `people` | How many people are here at this moment. | the card does not speak of them |
 | `format` | How `value` is written: `'number'` or `'money'`. | `'number'` |
 | `currency` | Three letters, such as `'EUR'`. Only for money. | `'USD'` |
 | `locale` | How numbers and times are written, such as `'de-DE'`. | `'en-US'` |
 | `timeZone` | The zone for times that end in `Z` or an offset. Other times are shown as you write them. | `'UTC'` |
-| `labels` | Your own words, any of: `people` (`'visitors now'`), `empty` (`'Nothing yet'`), `justNow` (`'Just now'`), `ago` (`'{n} min ago'`), `wait` (`'{n} min wait'`, Turn), `several` (`'{n} at once'`), `dot` (`'One dot is {n}'`, Swarm). | English |
+| `labels` | Your own words, any of: `people` (`'visitors now'`), `empty` (`'Nothing yet'`), `justNow` (`'Just now'`), `ago` (`'{n} min ago'`), `wait` (`'{n} min wait'`, Turn), `several` (`'{n} at once'`). | English |
 | `icon` | Soft, Sheet and Two-tone: an icon for what is counted. It takes its colour from `currentColor`. | a clock |
 | `selected` | The `id` of the item that is picked, or `null`. | the card remembers it by itself |
 | `defaultSelected` | The one that is picked at first. | none |
@@ -66,9 +66,6 @@ When the card appears, one soft wave runs from the newest to the oldest. After s
 - Load by itself. It shows what you hand over, and has no states for loading or an error.
 - Open an order. `onSelect` tells you which one was picked, the rest is yours.
 - More than one kind of thing in one card, such as orders and returns.
-- Turn and Swarm want a box between 340 and about 560 pixels. In a wider one the drawing stays in the middle and keeps its size. Deck and the everyday three fill any width from 340 up.
-- Up to 60 items Swarm draws a ball for each. With more, one ball stands for a minute, as a chamber in Turn and a sheet in Deck always do. In a rush the balls make room for each other, so one can lie a little beside its minute.
-- Above 400 people one dot of Swarm stands for 2, 5, 10 or more, and the card says so.
-- Swarm works out where its dots lie before it can draw. That took 25 milliseconds with 214 people and 0.2 seconds with 12,480 people and 1,284 orders. If you render on the server for many visitors at once, keep that in mind.
+- Turn wants a box between 340 and about 560 pixels. In a wider one the drawing stays in the middle and keeps its size. Deck and the everyday three fill any width from 340 up.
 - Text from right to left was not tried.
 - Old browsers. It needs `light-dark()`, container queries, `:has()` and relative colours. Tested in Chrome on Linux. Not tested in Safari and Firefox.

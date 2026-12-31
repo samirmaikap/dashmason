@@ -4,6 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { fill, initials, Match, Press, useHeader } from './shared';
 import type { HeaderPlace, HeaderProps, HeaderUser } from './shared';
+import '../shape'; // the lit edges of a style
 import './bar.css';
 
 /** A place in the bar, or what it opens, in pixels from the upper left corner of the bar. */
@@ -35,13 +36,15 @@ type BarProps = HeaderProps & {
   inset?: number;
   /** What opens ends where its place ends. Otherwise it begins where its place begins, if there is room. */
   fromEnd?: boolean;
+  /** There is no one bar: every shape has a lit edge of its own, in the styles that have one. */
+  loose?: boolean;
 };
 
 /** The longest list of results. */
 const MOST = 8;
 
 /** The bar that Slide, Tiles, Pocket, Nest, Fuse, Headline and Rise share. The stylesheet of a design gives the places their shape. */
-export function HeaderBar({ look, outline, pictures = false, sign, actionFirst = false, inset = 0, fromEnd = false, ...props }: BarProps) {
+export function HeaderBar({ look, outline, pictures = false, sign, actionFirst = false, inset = 0, fromEnd = false, loose = false, ...props }: BarProps) {
   const { title, note, back, search, notice, user, action, children } = props;
   const bar = useRef<HTMLElement>(null);
   const gone = useGone(bar, [title, note, back?.label, notice?.count, notice?.label, user?.name, action?.label, action?.short].join());
@@ -49,7 +52,7 @@ export function HeaderBar({ look, outline, pictures = false, sign, actionFirst =
   const header = useHeader(props, bar, { most: MOST, small });
   const { labels, shown, lines } = header;
 
-  const shape = (place: HeaderPlace) => shown === place && <Shape place={place} outline={outline} inset={inset} fromEnd={fromEnd && place !== 'search'} fresh={`${gone} ${title}`} />;
+  const shape = (place: HeaderPlace) => shown === place && <Shape place={place} outline={outline} inset={inset} fromEnd={fromEnd && place !== 'search'} loose={loose} fresh={`${gone} ${title}`} />;
   const name = search?.placeholder ?? labels.search;
   const icon = pictures && (action?.icon ?? sign);
   const main = action && (
@@ -66,7 +69,7 @@ export function HeaderBar({ look, outline, pictures = false, sign, actionFirst =
 
   return (
     <div className={`header-bar ${look}`}>
-      <header ref={bar} className="header-bar-row" data-gone="">
+      <header ref={bar} className="header-bar-row" data-gone="" data-ui-edge={loose ? undefined : ''}>
         <div className="header-bar-heading">
           <div className="header-bar-title">
             {back && (
@@ -258,13 +261,13 @@ function useGone(bar: RefObject<HTMLElement | null>, words: string) {
 
 /* ---- The shape of what is open ---- */
 
-type ShapeProps = Required<Pick<BarProps, 'outline' | 'inset' | 'fromEnd'>> & {
+type ShapeProps = Required<Pick<BarProps, 'outline' | 'inset' | 'fromEnd' | 'loose'>> & {
   place: HeaderPlace;
   /** It is drawn again when this changes. */
   fresh: string;
 };
 
-function Shape({ place, outline, inset, fromEnd, fresh }: ShapeProps) {
+function Shape({ place, outline, inset, fromEnd, loose, fresh }: ShapeProps) {
   const id = useId();
   const svg = useRef<SVGSVGElement>(null);
   const [paths, setPaths] = useState<{ shape: string; frame?: string; edge: string }>();
@@ -303,7 +306,7 @@ function Shape({ place, outline, inset, fromEnd, fresh }: ShapeProps) {
   }, [place, outline, inset, fromEnd, fresh]);
 
   return (
-    <svg ref={svg} className="header-bar-shape" aria-hidden="true">
+    <svg ref={svg} className="header-bar-shape" aria-hidden="true" data-ui-edge={loose ? '' : undefined}>
       {/* SVG filters, because Safari leaves out what CSS does to a part of a drawing */}
       <filter id={`${id}soft`} x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="4" />

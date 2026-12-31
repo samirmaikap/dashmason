@@ -1,6 +1,6 @@
 /* Soft: soft blocks with a round icon, and one round band over the days. */
 .date-soft .date-picks button {
-  border-radius: calc(var(--ui-radius) - 4px);
+  border-radius: calc(var(--ui-radius) * 0.8);
   background: var(--ui-card-2);
 }
 
@@ -21,7 +21,7 @@
   --tall: 66px;
   --left: 68px;
   --right: 14px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--ui-card-2);
 }
 
@@ -91,7 +91,7 @@
 .date-soft .date-calendar {
   margin-top: 10px;
   padding: 8px 12px 12px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--ui-card-2);
 }
 
@@ -126,7 +126,7 @@
 .date-soft .date-submit {
   height: 52px;
   padding: 0 20px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 
 .date-soft .date-submit:has(.date-action) {

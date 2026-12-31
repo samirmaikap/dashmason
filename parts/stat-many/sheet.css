@@ -9,7 +9,7 @@
   position: relative;
   z-index: 1;
   margin: 0 -8px;
-  border-radius: calc(var(--ui-radius) + 2px);
+  border-radius: calc(var(--ui-radius) * 1.1);
   background: var(--ui-c2);
   color: var(--ui-on-c2);
   box-shadow: var(--raised);
@@ -32,7 +32,7 @@
 .stat-many-sheet .stat-many-tiles {
   gap: 0;
   overflow: hidden;
-  border-radius: 0 0 calc(var(--ui-radius) + 2px) calc(var(--ui-radius) + 2px);
+  border-radius: 0 0 calc(var(--ui-radius) * 1.1) calc(var(--ui-radius) * 1.1);
 }
 
 /* Every tile draws the lines on its right and below it, and the last ones run out of the sheet */
@@ -50,7 +50,7 @@
 
 .stat-many-sheet .stat-many-tile:focus-visible {
   outline-offset: -5px;
-  border-radius: calc(var(--ui-radius) - 6px);
+  border-radius: calc(var(--ui-radius) * 0.7);
 }
 
 .stat-many-sheet [aria-pressed='true'] .stat-many-icon {
@@ -94,6 +94,6 @@
   }
 
   .stat-many-sheet .stat-many-tiles {
-    border-radius: 0 calc(var(--ui-radius) + 2px) calc(var(--ui-radius) + 2px) 0;
+    border-radius: 0 calc(var(--ui-radius) * 1.1) calc(var(--ui-radius) * 1.1) 0;
   }
 }

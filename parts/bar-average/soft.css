@@ -9,13 +9,13 @@
   overflow: hidden;
   height: calc(var(--tall) + var(--above));
   background: var(--mist);
-  border-radius: var(--round);
+  border-radius: min(20px, var(--round));
 }
 .bar-average-soft .bar-average-bar {
   inset: auto 0 0;
   height: calc(var(--value) * var(--tall));
   background: var(--ui-c2);
-  border-radius: var(--round) var(--round) 0 0;
+  border-radius: min(20px, var(--round)) min(20px, var(--round)) 0 0;
 }
 .bar-average-soft .is-under .bar-average-bar {
   background: var(--calm);

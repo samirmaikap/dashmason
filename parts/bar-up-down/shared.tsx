@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { readEntries } from './data';
 import type { BarUpDownProps, Entry } from './data';
 import { fix, shorten, widthOf } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { BarUpDownLabels, BarUpDownPoint, BarUpDownProps, BarUpDownSeries } from './data';
@@ -29,7 +30,7 @@ export function useBarUpDown(props: BarUpDownProps) {
       // In a closed tab nothing has a size. The last one stays, so the chart is right in the moment the tab opens
       if (!card.offsetWidth) return;
       setRoom((was) => {
-        const now = { width: card.offsetWidth, stretch: text ? Math.max(0.8, text.getComputedTextLength() / widthOf(sample, 100)) : 1 };
+        const now = { width: card.clientWidth, stretch: text ? Math.max(0.8, text.getComputedTextLength() / widthOf(sample, 100)) : 1 };
         return was.width === now.width && Math.abs(was.stretch - now.stretch) < 0.001 ? was : now;
       });
     };
@@ -127,10 +128,12 @@ export type Drawing = {
   height: number;
   shapes: ReactNode;
   words: ReactNode;
-  /** Around the name of each entry: here is the ring of the one that has the keys. */
-  spots: { left: number; top: number; width: number; height: number }[];
-  /** The figure and the line under it. `y` is the middle of the figure. */
-  figure: { x: number; y: number; size: number; align: 'start' | 'middle' | 'end'; lineRoom: number };
+  /** Around the name of each entry: here is the ring of the one that has the keys. `on`: the ground of the ring, if it is not the usual one. */
+  spots: { left: number; top: number; width: number; height: number; on?: Ground }[];
+  /** The figure and the line under it. `y` is the middle of the figure. Without it the head says how many were won and lost. */
+  figure?: { x: number; y: number; size: number; align: 'start' | 'middle' | 'end'; lineRoom: number };
+  /** Under that count: what the drawing cannot say about the chosen one, the longest writing first. */
+  detail?: string[];
 };
 
 export const nameSize = 13;
@@ -148,7 +151,9 @@ export function Card({ chart, className, draw }: { chart: BarUpDown; className: 
   const nameWidth = Math.max(...names.map((name) => wide(name, nameSize)));
   const isNamed = (pitch: number) => {
     const step = Math.max(1, Math.ceil((nameWidth + 7) / pitch));
-    return (i: number) => i === chosen || ((count - 1 - i) % step === 0 && Math.abs(i - chosen) >= step);
+    // On a ring the last one stands beside the first
+    const between = (i: number, other: number) => Math.min(Math.abs(i - other), count - Math.abs(i - other));
+    return (i: number) => i === chosen || ((count - 1 - i) % step === 0 && between(i, chosen) >= step && (i === count - 1 || between(i, count - 1) >= step));
   };
   const figureLength = Math.max(...entries.map(({ amount }) => wide(amount.exact, 1) - 0.02 * amount.exact.length));
   const [lineWidth, dateWidth] = (['when', 'date'] as const).map((line) => Math.max(...entries.map((entry) => wide(entry[line], 15)))) as [number, number];
@@ -158,7 +163,9 @@ export function Card({ chart, className, draw }: { chart: BarUpDown; className: 
   const entry = entries[chosen];
   // In a small ring the name of a month has to do
   const lines = entry ? [entry.when, entry.date, ...(hasDates ? [entry.name] : [])] : [];
-  const line = figure && (lines.find((text) => wide(text, 15) <= figure.lineRoom) ?? shorten(lines.at(-1)!, figure.lineRoom, (text) => wide(text, 15)));
+  /** The first of these texts that has room, or the last one cut short. */
+  const fitted = (texts: string[], room: number, size: number) => texts.find((text) => wide(text, size) <= room) ?? shorten(texts.at(-1)!, room, (text) => wide(text, size));
+  const line = figure && fitted(lines, figure.lineRoom, 15);
 
   const onClick = ({ target }: MouseEvent) => {
     const at = (target as Element).closest('[data-entry]')?.getAttribute('data-entry');
@@ -177,22 +184,30 @@ export function Card({ chart, className, draw }: { chart: BarUpDown; className: 
       <h3 className="bar-up-down-title" style={{ left: pad, maxWidth: width - 2 * pad }}>
         {props.title}
       </h3>
-      <p className={`bar-up-down-figure is-${figure?.align ?? 'start'}`} style={{ left: fix(figure?.x ?? pad), top: fix(figure?.y ?? 72), fontSize: fix(figure?.size ?? 24) }}>
-        {entry?.amount.exact ?? empty}
-      </p>
+      {(figure || !entry) && (
+        <p className={`bar-up-down-figure is-${figure?.align ?? 'start'}`} style={{ left: fix(figure?.x ?? pad), top: fix(figure?.y ?? 72), fontSize: fix(figure?.size ?? 24) }}>
+          {entry?.amount.exact ?? empty}
+        </p>
+      )}
       {figure && (
         <p className={`bar-up-down-line is-${figure.align}`} style={{ left: fix(figure.x), top: fix(figure.y + Math.max(25, figure.size * 0.84)) }}>
           {line}
         </p>
       )}
+      {drawing && !figure && (
+        <p className="bar-up-down-count" style={{ left: pad }}>
+          {chart.count}
+          {drawing.detail && <b>{fitted(drawing.detail, width - 2 * pad, nameSize)}</b>}
+        </p>
+      )}
       {drawing ? (
         <div className="bar-up-down-plot" role="group" dir="ltr" aria-label={props.title} style={{ height: fix(drawing.height) }} onClick={onClick} onKeyDown={onKeyDown}>
-          <svg aria-hidden="true">{drawing.shapes}</svg>
+          <svg data-ui-edge aria-hidden="true">{drawing.shapes}</svg>
           <svg aria-hidden="true">{drawing.words}</svg>
           {entries.map(({ spoken }, i) => {
-            const { left, top, width, height } = drawing.spots[i]!;
+            const { left, top, width, height, on = i === chosen ? 'light' : 'deep' } = drawing.spots[i]!;
             const style = { left: fix(left), top: fix(top), width: fix(width), height: fix(height) };
-            return <button key={i} type="button" data-entry={i} className={i === chosen ? 'is-on-light' : 'is-on-deep'} style={style} aria-label={spoken} aria-pressed={i === chosen} tabIndex={i === chosen ? 0 : -1} />;
+            return <button key={i} type="button" data-entry={i} className={`is-on-${on}`} style={style} aria-label={spoken} aria-pressed={i === chosen} tabIndex={i === chosen ? 0 : -1} />;
           })}
         </div>
       ) : (
@@ -215,7 +230,8 @@ export function colourOf({ value, tone }: Entry, choice: number) {
   if (value < 0) return 'var(--lost)';
   return choice > 0 ? `color-mix(in oklab, var(--here) ${fix(choice * 100)}%, ${blues[tone]})` : blues[tone];
 }
-const blues = { 1: 'var(--won-1)', 2: 'var(--won-2)', 3: 'var(--won-3)', 4: 'var(--won-4)' };
+/** The four blues, from the largest win to a small one. */
+export const blues = { 1: 'var(--won-1)', 2: 'var(--won-2)', 3: 'var(--won-3)', 4: 'var(--won-4)' };
 
 /** The light ground of a chosen name. */
 export const groundOf = ({ value }: Entry) => (value < 0 ? 'var(--lost)' : 'var(--here)');

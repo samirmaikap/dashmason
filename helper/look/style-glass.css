@@ -1,0 +1,103 @@
+/* The style "Glass". Its first colours: #0a54b3, #215ec4 */
+:root,
+[data-theme='light'] {
+  --ui-brand: #0a54b3;
+  --ui-c1: #0A5CC2;
+  --ui-on-c1: #FFFFFF;
+  --ui-c2: #86bdff;
+  --ui-on-c2: #0E1B33;
+  --ui-c3: #cfe3fb;
+  --ui-on-c3: #0E1B33;
+  --ui-c4: #ff8f73;
+  --ui-on-c4: #0E1B33;
+  --ui-c5: #0e1b33;
+  --ui-on-c5: #ffffff;
+  --ui-page: #E6F0FC;
+  --ui-card: #f4f8ff;
+  --ui-card-2: #e9f1fd;
+  --ui-text: #0E1B33;
+  --ui-muted: #41567A;
+  --ui-line: rgba(255,255,255,.85);
+  --ui-line-strong: #5f7596;
+  --ui-button: #0E1B33;
+  --ui-on-button: #FFFFFF;
+  --ui-lead: #0a54b3;
+  --ui-soft: #DDEAFB;
+  --ui-done: #0A5CC2;
+  --ui-on-done: #FFFFFF;
+  --ui-shadow: 0 8px 32px rgba(52,92,160,.16),0 1px 0 rgba(255,255,255,.7) inset;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #B01F15;
+  --ui-bad-soft: #FBE1DD;
+  --ui-up: 0 16px 44px rgba(40,70,130,.28);
+  --ui-ice: var(--ui-c3);
+  --ui-mist: color-mix(in oklab, var(--ui-c3) 34%, var(--ui-card));
+  --ui-corner: 1.1;
+  --ui-radius: 22px;
+  --ui-radius-small: 14px;
+  --ui-border: 1px;
+  --ui-between: 75%;
+  --ui-badge: 15%;
+  --ui-lit-edge: url(#ui-edge);
+  --ui-lit-box: inset 0 1.2px 0.6px rgb(255 255 255 / 0.65), inset 0 -8px 18px rgb(255 255 255 / 0.16);
+  --ui-pane: rgba(255,255,255,.7);
+  --ui-behind: radial-gradient(900px 520px at 6% -6%,#CBE4FF 0%,rgba(203,228,255,0) 65%),radial-gradient(800px 500px at 100% 4%,#FFD6E4 0%,rgba(255,214,228,0) 62%),radial-gradient(900px 640px at 55% 108%,#E0D6FF 0%,rgba(224,214,255,0) 62%),#E6F0FC;
+}
+[data-theme='dark'] {
+  --ui-brand: #215ec4;
+  --ui-c1: #215ec4;
+  --ui-on-c1: #ffffff;
+  --ui-c2: #7db9ff;
+  --ui-on-c2: #06142E;
+  --ui-c3: #e2efff;
+  --ui-on-c3: #06142E;
+  --ui-c4: #ff9a7a;
+  --ui-on-c4: #06142E;
+  --ui-c5: #495f8d;
+  --ui-on-c5: #ffffff;
+  --ui-page: #0A1226;
+  --ui-card: #101d3c;
+  --ui-card-2: #1b2d57;
+  --ui-text: #EAF1FF;
+  --ui-muted: #B8C7E4;
+  --ui-line: rgba(160,196,255,.28);
+  --ui-line-strong: #7490bc;
+  --ui-button: #EAF1FF;
+  --ui-on-button: #06142E;
+  --ui-lead: #215ec4;
+  --ui-soft: #1D3A6C;
+  --ui-done: #7DB9FF;
+  --ui-on-done: #06142E;
+  --ui-shadow: 0 8px 36px rgba(0,8,30,.5),0 1px 0 rgba(180,210,255,.14) inset;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8F85;
+  --ui-bad-soft: #4A1F24;
+  --ui-up: 0 18px 48px rgba(0,6,24,.7);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 1.1;
+  --ui-radius: 22px;
+  --ui-radius-small: 14px;
+  --ui-border: 1px;
+  --ui-between: 85%;
+  --ui-badge: 8%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: inset 0 1.2px 0.6px rgb(255 255 255 / 0.39), inset 0 -8px 18px rgb(255 255 255 / 0.096);
+  --ui-pane: rgba(16,30,62,.66);
+  --ui-behind: radial-gradient(900px 520px at 6% -6%,#153F88 0%,rgba(21,63,136,0) 65%),radial-gradient(800px 500px at 100% 4%,#3B2486 0%,rgba(59,36,134,0) 62%),radial-gradient(900px 640px at 55% 108%,#0F3A7A 0%,rgba(15,58,122,0) 62%),#0A1226;
+}
+:root:has(#ui-edges) [data-ui-edge] {
+  filter: var(--ui-lit-edge);
+}
+body {
+  background: var(--ui-behind);
+}
+body {
+  word-spacing: 0.05em;
+}

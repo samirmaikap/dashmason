@@ -5,6 +5,7 @@ import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { createNumbers, makeScale, readSum, widthOf } from './data';
 import type { AreaOneProps } from './data';
 import { areaPath, curveThrough } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { AreaOneLabels, AreaOneProps, AreaPoint, AreaSeries } from './data';
@@ -149,6 +150,7 @@ export function Plot({ chart, children }: Piece & { children: ReactNode }) {
       style={{ '--from': `${place.from}%`, '--to': `${place.to}%`, '--y': `${place.y}%`, height: props.height } as CSSProperties}
       // Near the left side the numbers of the scale step aside for the mark, if there is room beside it
       data-near={((place.from / 100) * width < 76 && (place.to / 100) * width < width - 90) || undefined}
+      data-last={place.to > 99.9 || undefined}
       onPointerDown={point}
       onPointerMove={point}
       onPointerLeave={(event) => slider(event) !== document.activeElement && pick(null)}
@@ -191,7 +193,7 @@ export function Area({ chart: { curve, ground, at }, only, className }: Piece & 
 /** An SVG that is stretched over the drawing. Its unit is one percent of the width and of the height. */
 export function Drawing({ children }: { children: ReactNode }) {
   return (
-    <svg className="area-one-drawing" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <svg data-ui-edge="" className="area-one-drawing" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {children}
     </svg>
   );

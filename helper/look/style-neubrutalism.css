@@ -1,0 +1,102 @@
+/* The style "Neubrutalism". Its first colours: #1b34d1, #3a4ce2 */
+:root,
+[data-theme='light'] {
+  --ui-brand: #1b34d1;
+  --ui-c1: #1B34D1;
+  --ui-on-c1: #FFFFFF;
+  --ui-c2: #ffd52e;
+  --ui-on-c2: #111111;
+  --ui-c3: #cfdcff;
+  --ui-on-c3: #111111;
+  --ui-c4: #ff7a5a;
+  --ui-on-c4: #111111;
+  --ui-c5: #111111;
+  --ui-on-c5: #ffffff;
+  --ui-page: #C9DCFF;
+  --ui-card: #FFFFFF;
+  --ui-card-2: #FFF3B0;
+  --ui-text: #111111;
+  --ui-muted: #3F4458;
+  --ui-line: #111111;
+  --ui-line-strong: #111111;
+  --ui-button: #FFD52E;
+  --ui-on-button: #111111;
+  --ui-lead: #1b34d1;
+  --ui-soft: #FFE45C;
+  --ui-done: #1B34D1;
+  --ui-on-done: #FFFFFF;
+  --ui-shadow: 4px 4px 0 #111111;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #B42318;
+  --ui-bad-soft: #FFD6D1;
+  --ui-up: 8px 8px 0 #111111;
+  --ui-ice: var(--ui-c3);
+  --ui-mist: color-mix(in oklab, var(--ui-c3) 34%, var(--ui-card));
+  --ui-corner: 0.3;
+  --ui-radius: 6px;
+  --ui-radius-small: 6px;
+  --ui-border: 2px;
+  --ui-between: 76%;
+  --ui-badge: 18%;
+  --ui-lit-edge: url(#ui-edge);
+  --ui-lit-box: 0 0 0 2px #111111, 3px 3px 0 2px #111111;
+  --ui-c2-yellow: 1;
+  --ui-c2-most-white: 0.072;
+  --ui-c2-most-quiet: 0.088;
+  --ui-c2-most-soft: 0.14;
+  --ui-c2-dim: 0.204;
+}
+[data-theme='dark'] {
+  --ui-brand: #3a4ce2;
+  --ui-c1: #3a4ce2;
+  --ui-on-c1: #ffffff;
+  --ui-c2: #ffd52e;
+  --ui-on-c2: #111111;
+  --ui-c3: #fff3c4;
+  --ui-on-c3: #111111;
+  --ui-c4: #ff7e5f;
+  --ui-on-c4: #111111;
+  --ui-c5: #555982;
+  --ui-on-c5: #ffffff;
+  --ui-page: #12142A;
+  --ui-card: #1D2040;
+  --ui-card-2: #2A2E5C;
+  --ui-text: #F6F3E7;
+  --ui-muted: #B9BCDA;
+  --ui-line: #F6F3E7;
+  --ui-line-strong: oklch(0.96320 0.01618 95.23);
+  --ui-button: #FFD52E;
+  --ui-on-button: #111111;
+  --ui-lead: #3a4ce2;
+  --ui-soft: #3C3510;
+  --ui-done: #FFD52E;
+  --ui-on-done: #111111;
+  --ui-shadow: 4px 4px 0 #FFD52E;
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8A80;
+  --ui-bad-soft: #3A1614;
+  --ui-up: 8px 8px 0 #FFD52E;
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.3;
+  --ui-radius: 6px;
+  --ui-radius-small: 6px;
+  --ui-border: 2px;
+  --ui-between: 88%;
+  --ui-badge: 10%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: 0 0 0 2px #F6F3E7, 3px 3px 0 2px #F6F3E7;
+  --ui-c2-dim: 0.204;
+}
+:root:has(#ui-edges) [data-ui-edge] {
+  filter: var(--ui-lit-edge);
+}
+:root .bar-ranking {
+  --drop: transparent;
+}

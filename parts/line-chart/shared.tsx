@@ -6,6 +6,7 @@ import { createClock, createNumbers, defaultLabels, makeScale, readAloud, readRo
 import type { LineChartProps, Reading, Row, Scale } from './data';
 import { drawCurve, endTicks, hiddenStretches, middleOf, pickTicks, placeNames, widthOf } from './drawing';
 import type { Curve, Line, Name, Named, NameSettings, Size, Stretch, Surroundings, Tick } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { LineChartProps, LineLabels, LinePart, LinePoint, LineSeries } from './data';
@@ -13,6 +14,8 @@ export type { LineChartProps, LineLabels, LinePart, LinePoint, LineSeries } from
 export type Look = NameSettings & {
   /** The scale ends at a round number and is written at the side. Without it the highest value fills the drawing. */
   scale: boolean;
+  /** Pixels between the chosen time and the ones beside it, if not 16. */
+  apart?: number;
   /** The mark of the chosen time is a strip, at least as wide as the time that is written in it. */
   strip?: boolean;
   /** What a row stands for, if not for one moment. */
@@ -284,7 +287,7 @@ function Times({ chart }: Piece) {
     ({ ...place({ x }), '--half': `${widthOf(text) / 2 + look.inset}px`, '--beyond': `${look.beyond ?? 0}px` }) as CSSProperties;
   const chosen: Tick = { x: row.x, text: reading.tick };
   const free = ticks.filter(
-    (tick) => Math.abs(middle(tick) - middle(chosen)) >= (widthOf(tick.text) + widthOf(chosen.text)) / 2 + 16,
+    (tick) => Math.abs(middle(tick) - middle(chosen)) >= (widthOf(tick.text) + widthOf(chosen.text)) / 2 + (look.apart ?? 16),
   );
   return (
     <div className="line-times" aria-hidden="true">
@@ -314,6 +317,15 @@ export function Grid({ chart }: Piece) {
           <span>{text}</span>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** All shapes of a drawing. In some styles an edge runs around them, and it runs once around all of them together. */
+export function Shapes({ children }: { children: ReactNode }) {
+  return (
+    <div className="line-shapes" data-ui-edge="">
+      {children}
     </div>
   );
 }

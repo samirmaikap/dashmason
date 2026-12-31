@@ -44,8 +44,24 @@
   padding: 1.5px 0;
   background: var(--line);
 }
+/* As the first thing on the sheet it lies on its round corners, so there it draws them again */
 .filter-bar-sheet [data-bar]:first-child {
   padding-top: 0;
+  border-radius: calc(var(--ui-radius) * 0.8) calc(var(--ui-radius) * 0.8) 0 0;
+}
+.filter-bar-sheet [data-bar]:first-child::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px 0;
+  border: solid var(--edge);
+  border-width: 1.5px 1.5px 0;
+  border-radius: calc(var(--ui-radius) * 0.9) calc(var(--ui-radius) * 0.9) 0 0;
+  pointer-events: none;
+}
+@media (min-resolution: 2dppx) {
+  .filter-bar-sheet [data-bar]:first-child::before {
+    inset: -1.5px -1.5px 0;
+  }
 }
 .filter-bar-sheet [data-bar] :is(li, [data-opener='add'], [data-changed]) {
   flex: 1 0 auto;

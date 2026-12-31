@@ -46,17 +46,20 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | `onSelect` | Is told the day that was chosen, as `'2026-11-27'`. | |
 | `labels` | Your own words, any of those in `defaultLabels` in `data.ts`. | English |
 
-A press chooses a day. In Soft, Sheet and Two-tone pointing at a day already shows it. The whole chart takes one press of Tab. The arrow keys go a day or a week, Home and End to the first and the last day, Escape back to the best one. Page Up and Page Down go a month in Soft, Sheet and Two-tone. Screen readers hear the day and its amount, and find the sum and the best day of each month in a table.
+A press chooses a day. In Soft, Sheet and Two-tone pointing at a day already shows it. The whole chart takes one press of Tab. The arrow keys go a day or a week, in Rosette a day or a month, Home and End to the first and the last day, Escape back to the best one. Page Up and Page Down go a month in Soft, Sheet and Two-tone. Screen readers hear the day and its amount, and find the sum and the best day of each month in a table.
 
 Cobble works out its stones once for a set of numbers and a width, not on every press. That takes a tenth of a second or less, and up to a third for a year that has nearly everything in a few months. There is no chance in it, so the server and the browser draw the same.
+
+Rosette is good for seeing the shape of the year at a glance: the longest petal is the strongest month, and inside it you see which days made it. Its days are thin, in a narrow box only 2 or 3 pixels, so a press takes the nearest day and lifts the whole petal. The drawing is worked out once for a set of numbers and a width.
 
 ## What it cannot do
 
 - More than twelve months. Of more days the last twelve months are shown.
 - Two series, a year to compare with, a target, or a click that opens something of yours. `onSelect` tells you the day.
 - Days below zero. They are drawn like a closed day, but the words say the real amount.
-- One very strong day. It makes all others tiny in Pearls and Cogs. That is true to the numbers. Cobble stands it better, and the squares of Soft, Sheet and Two-tone do not mind at all.
+- One very strong day. It makes all others tiny in Cogs, and in Rosette it fills half its petal. That is true to the numbers. Cobble stands it better, and the squares of Soft, Sheet and Two-tone do not mind at all.
 - Percentages in Cobble. They work, but parts of a plate look like parts of a whole, and these are not. Take another design.
+- A press on a closed day in Rosette. It has no thickness, so there is nothing to press. The arrow keys reach it, and the headline names it.
 - An exact comparison of two days that are nearly the same. The headline says the amounts.
 - A number on every stone of Cobble in a narrow box. Very small stones have none. A press shows the day.
 - Loading or error states.

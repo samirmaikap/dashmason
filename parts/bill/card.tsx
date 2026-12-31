@@ -8,6 +8,7 @@ import { chooseLines, dearest, lettersFor } from './layout';
 import type { Design, Extra, Line, LineWords, Place, Room } from './layout';
 import { DISCOUNT, useBill } from './use-bill';
 import type { BillState } from './use-bill';
+import '../shape'; // the lit edges of a style
 import './card.css';
 
 /** Below this width of the card a drawing takes its narrow form. */
@@ -67,7 +68,7 @@ export function BillCard({ design, ...props }: CardProps) {
         {!bar && <Tools bill={bill} />}
       </header>
       <div className="bill-field" style={{ height: short(height) }}>
-        <svg className="bill-shapes" width={inner} height={short(height)} aria-hidden="true">
+        <svg className="bill-shapes" data-ui-edge="" width={inner} height={short(height)} aria-hidden="true">
           {[...shapes, ...outlines].map(({ key, path, tone, className = '' }) => (
             <path key={key} d={path} className={`bill-on-${tone} ${className}`} />
           ))}
@@ -96,7 +97,7 @@ const keyOf = (of: Place['of']) => (typeof of === 'string' ? of : of.rest ? 'res
 
 /** Puts together what a drawing works with. */
 function roomFor(design: Design, bill: BillState, field: Pick<Room, 'width' | 'isNarrow' | 'isSmall'>, { shipping, taxRate, discount }: BillProps): Room {
-  const { items, sums, selected, notice, page, labels, isLocked } = bill;
+  const { items, sums, selected, notice, page, labels } = bill;
   const always = selected ?? (notice?.of === 'added' ? notice.id : undefined);
   const lines = chooseLines(items, items.map((item) => amountOf(item, bill)), { most: design.most(field.isNarrow, field.isSmall), page, always, nameOf: labels.more }).map((line): Line => ({ ...line, words: wordsOfLine(line, bill) }));
   const extras: Extra[] = [];
@@ -108,12 +109,10 @@ function roomFor(design: Design, bill: BillState, field: Pick<Room, 'width' | 'i
     ...field,
     lines,
     open: lines.find(({ id }) => id === always) ?? dearest(lines.filter(({ rest }) => !rest)),
-    selected: lines.find(({ id }) => id === selected),
     sums,
     extras,
     size: [...lines.map(({ size }) => size), ...extras.map(({ amount }) => Math.abs(amount))].reduce((sum, size) => sum + size) || 1,
     rate: discount?.rate ?? 0,
-    isLocked,
     widthOf,
     hasCode: widthOf(-sums.discount) < 90,
     totalWidth: field.isNarrow ? 170 : 232,

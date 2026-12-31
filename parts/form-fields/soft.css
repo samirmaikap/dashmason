@@ -1,6 +1,6 @@
 /* Soft: soft blocks that close up to one shape as they are answered. */
 .form-soft {
-  --corner: calc(var(--ui-radius) - 2px);
+  --corner: calc(var(--ui-radius) * 0.9);
 }
 
 .form-soft .form-stage {

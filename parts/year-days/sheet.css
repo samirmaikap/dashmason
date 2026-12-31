@@ -12,7 +12,7 @@
   display: grid;
   grid-template-rows: auto 1fr;
   padding: 12px 14px 14px;
-  border: 0 solid color-mix(in srgb, var(--edge) 34%, transparent);
+  border: 0 solid var(--thin);
 }
 .year-days-sheet .year-days-month:not(:nth-child(4n + 1)) {
   border-left-width: 1.5px;

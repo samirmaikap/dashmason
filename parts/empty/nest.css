@@ -1,8 +1,17 @@
 .empty-nest .empty-scene {
+  --rim: 12px;
   grid-template-rows: minmax(76px, auto) 1fr;
-  padding: 0 12px 12px;
+}
+.empty-nest .empty-scene-ground {
   border-radius: calc(var(--ui-radius) + 4px);
   background: var(--way);
+}
+.empty-nest .empty-scene-ground::before {
+  content: '';
+  grid-row: 2;
+  margin: 0 var(--rim) var(--rim);
+  border-radius: calc(var(--ui-radius-small) + 2px);
+  background: var(--pale);
 }
 /* A screen reader hears the reason first, the eye sees the button first */
 .empty-nest .empty-way {
@@ -10,20 +19,20 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  margin: 0 var(--rim);
   padding: 0 4px 0 14px;
 }
 .empty-nest .empty-reason {
   grid-row: 2;
   align-items: center;
+  margin: 0 var(--rim) var(--rim);
   padding: 16px 20px;
-  border-radius: calc(var(--ui-radius-small) + 2px);
-  background: var(--pale);
   text-align: center;
 }
 
 @container empty-place (width < 540px) {
   .empty-nest .empty-scene {
-    padding: 0 10px 10px;
+    --rim: 10px;
   }
   .empty-nest .empty-way {
     padding: 0 6px 0 10px;

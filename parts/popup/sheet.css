@@ -5,7 +5,7 @@
 
 .popup-sheet .popup-everyday-items {
   border: 1.5px solid var(--edge);
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
 }
 .popup-sheet .popup-everyday-items:empty {
   display: none;
@@ -64,7 +64,7 @@
   min-height: 54px;
   margin: -4px;
   padding: 4px 12px;
-  border-radius: calc(var(--ui-radius-small) + 3px);
+  border-radius: calc(var(--ui-radius) * 0.75);
   background: var(--sky);
   box-shadow: var(--raised);
   color: var(--on-sky);

@@ -30,6 +30,8 @@ Every design needs `shared.tsx`, `shared.css` and `data.ts`, and these:
 | Sheet | `SliderSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` |
 | Two-tone | `SliderTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` |
 
+Snail shows how large each item is while you choose, and the number stands in the middle of them. It needs the most height: 470 px in a card of 480 px. For a row of small filters take Soft, Sheet or Two-tone.
+
 ## Props
 
 | Prop | What it is | Without it |
@@ -46,7 +48,7 @@ Every design needs `shared.tsx`, `shared.css` and `data.ts`, and these:
 | `icon` | Stands on the button of Soft, Sheet and Two-tone. Any icon that takes its colour from `currentColor`. | no icon |
 | `labels` | Your own words, any of: `things` (what the items are, in the plural), `from`, `to`, `upTo`, `range` (`'{from} to {to}'`), `of` (`'of {total} {things}'`), `none`, `noneHere` (`'{things} here'`), `clear`, `show` (`'Show {things}'`). | English, and "items" |
 
-Pull a handle, press on the bar, use the keys (arrows for one step, Page Up and Page Down for 25, Home and End), or type an amount. One step is about a hundredth of the way or less: $1 between $35 and $604.90. Rainbow goes from item to item instead.
+Pull a handle, press on the bar, use the keys (arrows for one step, Page Up and Page Down for 25, Home and End), or type an amount. One step is about a hundredth of the way or less: $1 between $35 and $604.90. Rainbow and Snail go from item to item instead, and the grips of Snail stop at a round amount between two items.
 
 An amount typed beyond the other handle takes that one along. "60,5" and "60.5" are the same, letters change nothing, and Escape brings the old amount back.
 
@@ -58,6 +60,7 @@ The two buttons do this: "Clear" goes back to everything. "Show orders" is the s
 - Begin or end at another amount than the smallest and the largest item, or go in steps you choose.
 - A scale that is not even, for example one that gives more room to small amounts.
 - `required`: a slider always has an amount. It also does not turn grey when only a `<fieldset>` around it is off. Use `disabled`.
-- Show every single item when there are a great many. The dots of Soft, Sheet and Two-tone get smaller and stop at the upper edge, Spread leaves its dots out where they do not fit, Hills draws about 60 hills, and in Rainbow one arch then stands for several items. The number is always exact.
+- Show every single item when there are a great many. The dots of Soft, Sheet and Two-tone get smaller and stop at the upper edge, Spread leaves its dots out where they do not fit, and in Rainbow one arch then stands for several items, as one leaf does in Snail from 21 items on. The area of such a leaf is the sum of its amounts. The number is always exact.
+- Show in Snail that an amount is below zero. A leaf is as large as the amount without its sign, and an amount of zero has no leaf outside of the round middle.
 - Text from right to left inside the drawing.
 - Old browsers. It needs `light-dark()`, container queries, `:has()` and relative colours. Tested on Linux in Chrome, in Firefox and in WebKit, the engine of Safari. Not tested in Safari itself.

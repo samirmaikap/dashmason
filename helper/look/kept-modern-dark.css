@@ -1,0 +1,44 @@
+/* What stays of the style "Modern Dark" beside a pair of colours. */
+:root,
+[data-theme='light'] {
+  --ui-soft: var(--pair-soft);
+  --ui-shadow: 0 1px 0 rgba(255,255,255,.06) inset,0 6px 20px rgba(3,8,18,.28);
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8F86;
+  --ui-bad-soft: #3A1E26;
+  --ui-up: 0 1px 0 rgba(255,255,255,.07) inset,0 16px 40px rgba(3,8,18,.55);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.5;
+  --ui-radius: 10px;
+  --ui-radius-small: 6px;
+  --ui-border: 1px;
+  --ui-between: 84%;
+  --ui-badge: 10%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+[data-theme='dark'] {
+  --ui-soft: var(--pair-soft);
+  --ui-shadow: 0 1px 0 rgba(255,255,255,.06) inset,0 6px 20px rgba(3,8,18,.28);
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8F86;
+  --ui-bad-soft: #3A1E26;
+  --ui-up: 0 1px 0 rgba(255,255,255,.07) inset,0 16px 40px rgba(3,8,18,.55);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.5;
+  --ui-radius: 10px;
+  --ui-radius-small: 6px;
+  --ui-border: 1px;
+  --ui-between: 84%;
+  --ui-badge: 10%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}

@@ -5,6 +5,7 @@ import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { createNumbers, longest, namesWithRoom, readMoments, widthOf } from './data';
 import type { LineNextProps } from './data';
 import { drawBand, makeScale } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { ExpectedPoint, LineNextLabels, LineNextProps, LinePoint, LineSeries } from './data';
@@ -224,7 +225,7 @@ function placeWords({ width, at, count, past, hasStrip, mark, word }: { width: n
 /** An SVG that is stretched over the drawing. Its unit is one percent of the width and of the height. */
 export function Drawing({ children }: { children: ReactNode }) {
   return (
-    <svg className="line-next-drawing" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <svg className="line-next-drawing" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-ui-edge="">
       {children}
     </svg>
   );

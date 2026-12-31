@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { readUptime } from './data';
 import type { Piece, UptimeProps } from './data';
 import { fix, shorten, widthOf } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { UptimeFault, UptimeLabels, UptimeProps, UptimeService } from './data';
@@ -26,9 +27,9 @@ export function useUptime(props: UptimeProps) {
     const measure = () => {
       const text = card.querySelector<SVGTextElement>('.uptime-sample text');
       // In a closed tab nothing has a size. The last one stays, so the chart is right in the moment the tab opens
-      if (!card.offsetWidth) return;
+      if (!card.clientWidth) return;
       setRoom((was) => {
-        const now = { width: card.offsetWidth, stretch: text ? Math.max(0.8, text.getComputedTextLength() / widthOf(sample, 100)) : 1 };
+        const now = { width: card.clientWidth, stretch: text ? Math.max(0.8, text.getComputedTextLength() / widthOf(sample, 100)) : 1 };
         return was.width === now.width && Math.abs(was.stretch - now.stretch) < 0.001 ? was : now;
       });
     };
@@ -123,6 +124,8 @@ export type Drawing = {
   /** Of the whole card. */
   height: number;
   shapes: ReactNode;
+  /** Shapes that lie on the others, with an edge of their own. */
+  over?: ReactNode;
   words: ReactNode;
   /** Around each piece: here is the ring of the one that has the keys. */
   spots: Box[];
@@ -182,10 +185,15 @@ export function Card<Plan>({ chart, className, hasRuns = false, plan, draw }: Ca
     <section ref={setCard} className={`uptime uptime-card ${className}`} aria-label={data.title}>
       {drawing ? (
         <div className="uptime-plot" role="group" dir="ltr" aria-label={data.summary} style={{ height: fix(drawing.height) }} onClick={onClick} onKeyDown={onKeyDown}>
-          <svg aria-hidden="true">
+          <svg data-ui-edge aria-hidden="true">
             {drawing.shapes}
-            {drawing.words}
           </svg>
+          {drawing.over && (
+            <svg data-ui-edge aria-hidden="true">
+              {drawing.over}
+            </svg>
+          )}
+          <svg aria-hidden="true">{drawing.words}</svg>
           {pieces.map(({ spoken, minutes }, i) => {
             const { left, top, width, height } = drawing.spots[i]!;
             const style = { left: fix(left), top: fix(top), width: fix(width), height: fix(height) };

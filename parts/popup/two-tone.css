@@ -1,10 +1,10 @@
 /* Two-tone: the name in a block of colour, joined to what belongs to it. */
 .popup-two-tone {
-  --round: calc(var(--ui-radius) - 4px);
+  --round: calc(var(--ui-radius) * 0.8);
   --joint: calc(var(--ui-radius) / 4);
   --ice: light-dark(var(--ui-c3), color-mix(in oklab, var(--ui-c2) 26%, var(--ui-card-2)));
 
-  border-radius: calc(var(--ui-radius) + 2px);
+  border-radius: calc(var(--ui-radius) * 1.1);
 }
 .popup-two-tone .popup-everyday-head {
   margin-bottom: 3px;

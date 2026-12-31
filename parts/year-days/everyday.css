@@ -1,9 +1,12 @@
 /* The squares are four steps of one colour. On every block they are mixed with what lies under them */
 .year-days-everyday {
   --edge: oklch(from var(--ui-c1) 0.63 min(c, 0.11) h);
+  --thin: color-mix(in srgb, var(--edge) 34%, transparent);
   --up: 0 10px 26px light-dark(color-mix(in srgb, var(--ui-c1) 20%, transparent), color-mix(in srgb, var(--ui-page) 70%, transparent));
   --under: var(--ui-card);
   --square: 17px;
+  /* A name of its own, so a style does not soften it: a square stays a square with round corners in every style */
+  --round: 5px;
   --gap: 8px;
   --taken: 152px;
 }
@@ -155,7 +158,7 @@
 }
 .year-days-everyday i {
   height: var(--square);
-  border-radius: 5px;
+  border-radius: var(--round);
 }
 .year-days-everyday i.is-1 {
   background: light-dark(color-mix(in srgb, var(--ui-c1) 22%, var(--under)), color-mix(in srgb, var(--ui-c1) 36%, var(--under)));

@@ -31,6 +31,8 @@ export type AvatarItem = {
   face?: AvatarFace;
   /** The ground behind this person: a colour of `theme.css`, or 6, a pale coral. Default: one after the other. */
   color?: 1 | 2 | 3 | 4 | 5 | 6;
+  /** This is the person who looks at the page. Peek says so on their tube. */
+  you?: boolean;
 };
 
 export const defaultLabels = {
@@ -44,6 +46,7 @@ export const defaultLabels = {
   presentShort: '{count} here',
   nobody: 'nobody here now',
   more: '{count} more people',
+  you: 'You',
 };
 
 export type AvatarLabels = typeof defaultLabels;
@@ -97,7 +100,7 @@ function useOwn<T>(given: T | undefined, start: T, tell?: (value: T) => void) {
   return [given === undefined ? own : given, set] as const;
 }
 
-/** Everything the ten designs have in common: who is there, who is chosen, what is open, and the words for it. */
+/** Everything the eleven designs have in common: who is there, who is chosen, what is open, and the words for it. */
 export function useTeam(props: AvatarProps) {
   const { items } = props;
   const labels = { ...defaultLabels, ...props.labels };

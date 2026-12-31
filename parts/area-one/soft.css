@@ -1,4 +1,7 @@
 /* Soft: the area lies in a soft block from side to side, pale to its end and deep up to the time you are on. */
+.area-one-soft {
+  --block: var(--ui-card-2);
+}
 .area-one-soft .area-one-part {
   padding: 9px 18px 10px;
   background: var(--block);

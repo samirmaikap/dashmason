@@ -150,6 +150,14 @@ export function useTable<Row>(props: TableProps<Row>) {
     [rows, sorted, dir, locale],
   );
 
+  // Safari moves the page when many rows change places. It goes back to where it was, before anybody sees it.
+  const scrolled = useRef<number | undefined>(undefined);
+  useBeforePaint(() => {
+    const top = scrolled.current;
+    scrolled.current = undefined;
+    if (top !== undefined && window.scrollY !== top) window.scrollTo({ top, behavior: 'instant' });
+  }, [ordered]);
+
   const status = columns.find((column) => column.type === 'status');
   const keyOf = (row: Row) => String(row[rowKey]);
   const isPicked = (row: Row) => selected.includes(keyOf(row));
@@ -176,6 +184,7 @@ export function useTable<Row>(props: TableProps<Row>) {
     /** The same column again turns the order round. Words start at A, numbers and dates at the top. */
     sortBy: ({ key, type = 'text' }: Column<Row>) => {
       const first = type === 'text' || type === 'status' ? 'asc' : 'desc';
+      scrolled.current = window.scrollY;
       setSort({ key, dir: key !== sort?.key ? first : dir === 'asc' ? 'desc' : 'asc' });
     },
     sum: (some: Row[], column: Column<Row>) => some.reduce((sum, row) => sum + Number(read(row, column)), 0),

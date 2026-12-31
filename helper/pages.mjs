@@ -21,7 +21,7 @@ export const PAGES = [
 ];
 
 /** The design of a part that has none with the idea of the others. */
-export const REST = { 'line-chart': 'night', 'bar-chart': 'drums', list: 'mosaic', steps: 'shelf', 'form-fields': 'window', upload: 'arches', tree: 'house', slider: 'hills', tags: 'shelf', pie: 'bowls', avatar: 'hand', progress: 'arches', switch: 'tiles', date: 'shelf', accordion: 'arch', choice: 'niche' };
+export const REST = { 'line-chart': 'chips', 'bar-chart': 'drums', list: 'mosaic', steps: 'shelf', 'form-fields': 'window', upload: 'wall', tree: 'house', slider: 'snail', tags: 'shelf', pie: 'bowls', avatar: 'hand', progress: 'arches', switch: 'tiles', date: 'shelf', accordion: 'arch', choice: 'niche' };
 
 /**
  * The design a part gets in a place `width` px wide. What was picked for it comes first, when it fits. A part nobody picked keeps to what was picked:

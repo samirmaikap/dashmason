@@ -18,7 +18,7 @@
   --room: 18px;
   --gap: 8px;
   --drop: 0px;
-  --corner: 14px;
+  --corner: calc(var(--ui-radius) * 0.7);
   --rest: none;
   --field: 216px;
   --field-small: 172px;
@@ -479,6 +479,13 @@
 
 .header-bar-page {
   margin-top: 12px;
+}
+
+/* Firefox cuts what a filter of the row reaches to a tenth beyond it, and with that what opens. There the row has no lit edge while something is open. */
+@supports (-moz-appearance: none) {
+  .header-bar-row:has([data-open]) {
+    filter: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

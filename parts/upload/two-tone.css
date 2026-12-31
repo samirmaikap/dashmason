@@ -1,6 +1,6 @@
 .upload-two-tone {
   /* Where two blocks meet their corners are small */
-  --round: calc(var(--ui-radius) - 4px);
+  --round: calc(var(--ui-radius) * 0.8);
   --joint: calc(var(--ui-radius) / 4);
 }
 

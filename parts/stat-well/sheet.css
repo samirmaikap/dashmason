@@ -4,7 +4,7 @@
   --ground: var(--ui-c2);
   --ink: var(--ui-on-c2);
 
-  background: var(--ui-card);
+  background: var(--ui-pane);
   border-radius: var(--corner);
   box-shadow: var(--ui-shadow);
 }

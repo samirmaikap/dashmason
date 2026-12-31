@@ -12,7 +12,8 @@
 }
 .rank-race-card {
   position: relative;
-  background: var(--ui-card);
+  border: var(--ui-border) solid var(--ui-line);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 .rank-race :is(h3, p) {

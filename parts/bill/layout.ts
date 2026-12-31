@@ -39,7 +39,6 @@ export type Room = {
   lines: Line[];
   /** The line on the desk: the one you are changing, or the dearest. */
   open: Line;
-  selected: Line | undefined;
   sums: Sums;
   /** Shipping and tax, if this bill has them. */
   extras: Extra[];
@@ -47,7 +46,6 @@ export type Room = {
   size: number;
   /** The share the discount takes. */
   rate: number;
-  isLocked: boolean;
   /** About how wide an amount is, in the smallest letters. */
   widthOf: (amount: number) => number;
   /** The discount is short enough for its code to stand beside it. */
@@ -91,7 +89,7 @@ export type Layout = { height: number; places: Place[]; shapes?: Shape[] };
 export type Design = {
   name: string;
   /** The drawing has a place of its own for the line you are changing, so the head needs none. */
-  hasDesk?: 'always' | 'while open';
+  hasDesk?: 'always';
   /** How many lines find room. */
   most: (isNarrow: boolean, isSmall: boolean) => number;
   layOut: (room: Room) => Layout;

@@ -87,14 +87,14 @@ The narrowest card is 720 px for all of them. The files that begin with `demo` o
 
 ## Good to know
 
-- In the eight drawings you press a line to change it. With the keys: Enter opens it, up or plus is one more, down or minus one less, Delete takes it out, Escape closes it, Ctrl or Cmd and Z goes one step back.
+- In the seven drawings you press a line to change it. With the keys: Enter opens it, up or plus is one more, down or minus one less, Delete takes it out, Escape closes it, Ctrl or Cmd and Z goes one step back.
 - In Soft, Sheet and Two-tone every line is a field: up and down change the number, a typed 0 takes the line out, Escape puts back what stood there.
 - What you type counts at once. "1,200.50", "24,5" and "$18" are all read.
 - A line that was taken out can be put back, and nothing asks "Are you sure?".
 - What does not fit goes together as "25 more". The dearest lines come first, and a line without a price always does. Press it to go on through them. Soft, Sheet and Two-tone scroll instead.
-- What was paid already is a bar under the total in the eight drawings, and a line round the middle in Arc.
+- What was paid already is a bar under the total in the seven drawings, and a line round the middle in Arc.
 - A name that is cut short is whole when you point at it, and a screen reader always has all of it.
-- In the eight drawings the discount is a place that is missing from the bill, and the place closes when the discount goes. Only in Stream it is a stream of its own that runs off.
+- In the seven drawings the discount is a place that is missing from the bill, and the place closes when the discount goes. Only in Stream it is a stream of its own that runs off.
 - The bill is a client component and is drawn on the server too, at the size of a card of 1100 px.
 
 ## What it cannot do

@@ -24,6 +24,10 @@
   font-size: 15px;
 }
 
+.form-everyday .form-submit {
+  border-radius: calc(var(--ui-radius) * 0.6);
+}
+
 .form-everyday .form-foot p {
   font-weight: 500;
 }

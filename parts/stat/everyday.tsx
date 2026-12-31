@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { columnsOf, createWords, itemsOrEmpty, knownEntries, longestFigure, readItem, round } from './shared';
 import type { Reading, StatItem, StatProps, Words } from './shared';
+import '../shape'; // the lit edges of a style
 
 /** The row that Soft, Sheet and Two-tone share. `look` begins every class name, and the stylesheet of the design does the rest. */
 export function EverydayRow({ look, ...props }: StatProps & { look: string }) {
@@ -89,7 +90,7 @@ function Chart({ look, item, reading, words }: ChartProps) {
   const summary = known.map(({ value, index }) => `${words.date(index, history.length)} ${words.value(value, item)}`.trim());
 
   return (
-    <svg className={`${look}-chart`} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={`${item.label}: ${summary.join(', ')}`}>
+    <svg className={`${look}-chart`} data-ui-edge="" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={`${item.label}: ${summary.join(', ')}`}>
       {chart === 'bars' ? <Bars look={look} history={history} y={y} /> : <Line look={look} history={history} y={y} filled={chart === 'area'} />}
     </svg>
   );

@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { readEntries } from './data';
 import type { BarAverageProps, Entry } from './data';
 import { fix, shorten, widthOf } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { BarAverageLabels, BarAveragePoint, BarAverageProps, BarAverageSeries } from './data';
@@ -183,7 +184,7 @@ export function Card({ chart, design, plan, draw }: CardProps) {
       )}
       {drawing ? (
         <div className="bar-average-plot" role="group" dir="ltr" aria-label={props.title} style={{ height: fix(drawing.height) }} onKeyDown={onKeyDown}>
-          <svg aria-hidden="true">{drawing.shapes}</svg>
+          <svg data-ui-edge aria-hidden="true">{drawing.shapes}</svg>
           <svg aria-hidden="true">{drawing.words}</svg>
           {entries.map(({ spoken }, i) => {
             const { left, top, width, height } = drawing.spots[i]!;

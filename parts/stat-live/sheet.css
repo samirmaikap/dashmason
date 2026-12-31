@@ -17,7 +17,7 @@
   z-index: 1;
   margin: 0 -8px;
   padding: 22px 28px 18px;
-  border-radius: calc(var(--ui-radius) + 2px);
+  border-radius: calc(var(--ui-radius) * 1.1);
   background: var(--ui-c2);
   color: var(--ui-on-c2);
   box-shadow: var(--raised);

@@ -24,8 +24,9 @@
   box-sizing: border-box;
   max-width: 100%;
   padding: 24px 28px 26px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: calc(var(--ui-radius) + 8px);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
   color: var(--ui-text);
   font-family: var(--ui-font);
@@ -727,6 +728,7 @@
   z-index: 20;
   width: 320px;
   padding: 12px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: calc(var(--ui-radius-small) + 8px);
   background: var(--ui-card);
   box-shadow: 0 12px 32px light-dark(color-mix(in oklab, var(--ui-text) 14%, transparent), color-mix(in oklab, var(--ui-page) 80%, transparent)), 0 0 0 1px color-mix(in oklab, var(--ui-text) 8%, transparent);

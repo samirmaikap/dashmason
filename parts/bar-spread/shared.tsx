@@ -6,6 +6,7 @@ import { readGroups } from './data';
 import type { BarSpreadProps } from './data';
 import { fix, widest } from './drawing';
 import type { Word } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { BarSpreadLabels, BarSpreadProps, SizePoint } from './data';
@@ -161,7 +162,7 @@ export function Plot({ chart, height, shapes, words, places }: PlotProps) {
         </svg>
         {/* Each group is a drawing of its own, so one can come to the front without being made anew */}
         {shapes.map(({ path, tone, front, shade }, i) => (
-          <svg key={i} style={{ zIndex: front }}>
+          <svg key={i} data-ui-edge style={{ zIndex: front }}>
             {shade?.path && <path className="bar-spread-shade" d={shade.path} filter={`url(#${id}blur${shade.blur * 10})`} opacity={fix(shade.strength)} />}
             <path data-group={i} className={`is-${tone}`} d={path} />
           </svg>

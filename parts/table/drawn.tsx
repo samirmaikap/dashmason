@@ -1,11 +1,14 @@
 import type { ReactNode, RefObject } from 'react';
 import { Cell, EmptyRow, Heading, Icon, nameColumn, PickCell, PickHeader, useGlide, useTable, walkRows } from './shared';
 import type { Table, TableProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './drawn.css';
 
 type DrawnProps<Row> = TableProps<Row> & {
   /** The class name of the design. */
   look: string;
+  /** What a style may give an edge: the table alone, or all that lies beside it too. Only where no word stands outside of the coloured ground. */
+  edge?: 'table' | 'all';
   /** A drawing under each heading. */
   tab?: ReactNode;
   /** A drawing behind the rows. */
@@ -15,7 +18,7 @@ type DrawnProps<Row> = TableProps<Row> & {
 };
 
 /** The markup of Folders, Waves, Nest, Shelf, Crossroads, Joined and Thumb index. Their styles draw them. */
-export function DrawnTable<Row extends object>({ look, tab, behind, beside, ...props }: DrawnProps<Row>) {
+export function DrawnTable<Row extends object>({ look, edge, tab, behind, beside, ...props }: DrawnProps<Row>) {
   const table = useTable(props);
   const { id, columns, rows, labels } = table;
   const name = nameColumn(table);
@@ -24,8 +27,8 @@ export function DrawnTable<Row extends object>({ look, tab, behind, beside, ...p
   return (
     <section className={`table-drawn ${look}`} aria-labelledby={id}>
       <PickHeader table={table} title={props.title} note={props.note} quiet={beside !== undefined} />
-      <div>
-        <table ref={ref} aria-labelledby={id} onKeyDown={walkRows}>
+      <div data-ui-edge={edge === 'all' || undefined}>
+        <table ref={ref} data-ui-edge={edge === 'table' || undefined} aria-labelledby={id} onKeyDown={walkRows}>
           <thead>
             <tr>
               {columns.map((column) => (

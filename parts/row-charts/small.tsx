@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { DASH, readStock, wordsFor } from './data';
 import type { RowChartsDays, RowChartsForm, RowChartsLabels, RowChartsNumbers, RowChartsStock } from './data';
 import { clamp, round, slopes } from './geometry';
+import '../shape'; // the lit edges of a style
 import './small.css';
 
 export type SmallProps = {
@@ -60,7 +61,7 @@ function WeeksPicture({ weeks, form }: { weeks: number[]; form: RowChartsForm })
   const path = weeksPath(weeks, heightOf);
   return (
     <span className={`row-charts-picture row-charts-${form}`}>
-      <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+      <svg data-ui-edge="" viewBox="0 0 100 40" preserveAspectRatio="none">
         <path d={form === 'area' ? `${path}V40H0Z` : path} />
       </svg>
       {form === 'line' && <i style={{ top: `${round(heightOf(weeks.at(-1)!) * 2.5)}%` }} />}

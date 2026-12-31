@@ -1,0 +1,95 @@
+/* The style "Modern Dark", always dark. Its first colours: #0d6b76, #0d6b76 */
+:root,
+[data-theme='light'] {
+  --ui-brand: #0d6b76;
+  --ui-c1: #0d6b76;
+  --ui-on-c1: #ffffff;
+  --ui-c2: #3cd8d4;
+  --ui-on-c2: #04222A;
+  --ui-c3: #dbf8f6;
+  --ui-on-c3: #04222A;
+  --ui-c4: #ff8f76;
+  --ui-on-c4: #04222A;
+  --ui-c5: #4a6a92;
+  --ui-on-c5: #ffffff;
+  --ui-page: #111B2B;
+  --ui-card: #182438;
+  --ui-card-2: #213149;
+  --ui-text: #E8EEF8;
+  --ui-muted: #abbad1;
+  --ui-line: #273850;
+  --ui-line-strong: #6382a3;
+  --ui-button: #3CD8D4;
+  --ui-on-button: #04222A;
+  --ui-lead: #0d6b76;
+  --ui-soft: #123642;
+  --ui-done: #3CD8D4;
+  --ui-on-done: #04222A;
+  --ui-shadow: 0 1px 0 rgba(255,255,255,.06) inset,0 6px 20px rgba(3,8,18,.28);
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8F86;
+  --ui-bad-soft: #3A1E26;
+  --ui-up: 0 1px 0 rgba(255,255,255,.07) inset,0 16px 40px rgba(3,8,18,.55);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.5;
+  --ui-radius: 10px;
+  --ui-radius-small: 6px;
+  --ui-border: 1px;
+  --ui-between: 84%;
+  --ui-badge: 10%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  --ui-c2-dim: 0.171;
+}
+[data-theme='dark'] {
+  --ui-brand: #0d6b76;
+  --ui-c1: #0d6b76;
+  --ui-on-c1: #ffffff;
+  --ui-c2: #3cd8d4;
+  --ui-on-c2: #04222A;
+  --ui-c3: #dbf8f6;
+  --ui-on-c3: #04222A;
+  --ui-c4: #ff8f76;
+  --ui-on-c4: #04222A;
+  --ui-c5: #4a6a92;
+  --ui-on-c5: #ffffff;
+  --ui-page: #111B2B;
+  --ui-card: #182438;
+  --ui-card-2: #213149;
+  --ui-text: #E8EEF8;
+  --ui-muted: #abbad1;
+  --ui-line: #273850;
+  --ui-line-strong: #6382a3;
+  --ui-button: #3CD8D4;
+  --ui-on-button: #04222A;
+  --ui-lead: #0d6b76;
+  --ui-soft: #123642;
+  --ui-done: #3CD8D4;
+  --ui-on-done: #04222A;
+  --ui-shadow: 0 1px 0 rgba(255,255,255,.06) inset,0 6px 20px rgba(3,8,18,.28);
+  --ui-accent: var(--ui-lead);
+  --ui-on-accent: #ffffff;
+  --ui-edge: var(--ui-line-strong);
+  --ui-hair: var(--ui-line);
+  --ui-bad: #FF8F86;
+  --ui-bad-soft: #3A1E26;
+  --ui-up: 0 1px 0 rgba(255,255,255,.07) inset,0 16px 40px rgba(3,8,18,.55);
+  --ui-ice: color-mix(in oklab, var(--ui-lead) 40%, var(--ui-card));
+  --ui-mist: var(--ui-card-2);
+  --ui-corner: 0.5;
+  --ui-radius: 10px;
+  --ui-radius-small: 6px;
+  --ui-border: 1px;
+  --ui-between: 84%;
+  --ui-badge: 10%;
+  --ui-lit-edge: url(#ui-edge-dark);
+  --ui-lit-box: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  --ui-c2-dim: 0.171;
+}
+:root:has(#ui-edges) [data-ui-edge] {
+  filter: var(--ui-lit-edge);
+}

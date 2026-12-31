@@ -31,7 +31,7 @@
 
 .stat-live-soft .stat-live-chart {
   padding: 18px 16px 12px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--ui-card-2);
 }
 
@@ -39,7 +39,7 @@
   min-height: 58px;
   margin-top: 12px;
   padding: 8px 16px 8px 9px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--ui-card-2);
 }
 

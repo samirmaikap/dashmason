@@ -17,7 +17,7 @@
 }
 
 .stat-live-everyday .stat-live-card {
-  border-radius: calc(var(--ui-radius) + 2px);
+  border-radius: calc(var(--ui-radius) * 1.1);
 }
 
 .stat-live-icon {

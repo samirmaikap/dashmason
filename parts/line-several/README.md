@@ -61,8 +61,7 @@ How far a series has come is counted from its first number. From zero or from be
 - Marbles compares the last numbers. How the lines run compares only in shape, because every ball has a scale of its own.
 - Marbles shows six numbers of each line, evenly spread from the first to the last. A peak between two of them is not to be seen.
 - A last number near zero or below it. In Marbles its ball has the smallest size, a radius of 15 px.
-- Marbles sorts by size. Soft, Sheet and Two-tone sort their list by the last number. Sleeve keeps your order in a narrow card.
-- Sleeve writes as many numbers into the line as fit, and always the last one.
+- Marbles sorts by size. Soft, Sheet and Two-tone sort their list by the last number.
 - A gap in a line. It runs on from the number before to the number after.
 - Lines on two scales, a scale you set yourself, a range of time to zoom into, links, loading or error states.
 - Two series with the same name.

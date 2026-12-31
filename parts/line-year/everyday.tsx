@@ -5,6 +5,7 @@ import { calmCurve, clamp, lineAlong, spread, tidy, widthOf } from './drawing';
 import type { Point } from './drawing';
 import { Card, Choice, useChoices, useLineYear, useWidth } from './shared';
 import type { LineYearChart, LineYearProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 /** The drawing is 1200 wide, 100 for each month. */
@@ -141,7 +142,7 @@ function Plot({ chart, pointed, point }: { chart: LineYearChart; pointed?: numbe
       onPointerLeave={({ currentTarget }) => !currentTarget.querySelector(':focus-visible') && point(undefined)}
     >
       <i className="line-year-zero" style={{ top: percent(zero) }} />
-      <svg viewBox={`0 0 ${YEAR} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+      <svg viewBox={`0 0 ${YEAR} ${HEIGHT}`} preserveAspectRatio="none" data-ui-edge="" aria-hidden="true">
         <path className="line-year-area" d={area} />
         {other.map(({ quarter, path }) => (
           <path key={quarter} className={`line-year-line is-before${isOn(quarter)}`} d={path} />

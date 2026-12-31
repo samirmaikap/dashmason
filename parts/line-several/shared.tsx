@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { readSeries } from './data';
 import type { LineSeveralProps, Row } from './data';
@@ -152,29 +152,6 @@ export function useWidth(smallest: number) {
     return () => observer.disconnect();
   }, [element]);
   return [width, setElement] as const;
-}
-
-/** How much each series is the chosen one, from 0 to 1. A new one grows softly, or at once with reduced motion. */
-export function useWeights(count: number, chosen: number) {
-  const target = useMemo(() => Array.from({ length: count }, (_, i) => Number(i === chosen)), [count, chosen]);
-  const [weights, setWeights] = useState(target);
-  const latest = useRef(target);
-  useEffect(() => {
-    const from = latest.current;
-    if (from === target) return;
-    let frame = 0;
-    const start = performance.now();
-    const time = from.length !== count || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
-    const step = (now: number) => {
-      const part = time ? Math.max(0, Math.min(1, (now - start) / time)) : 1;
-      latest.current = part < 1 ? target.map((to, i) => from[i]! + (to - from[i]!) * (1 - (1 - part) ** 3)) : target;
-      setWeights(latest.current);
-      if (part < 1) frame = requestAnimationFrame(step);
-    };
-    step(start);
-    return () => cancelAnimationFrame(frame);
-  }, [target, count]);
-  return weights.length === count ? weights : target;
 }
 
 /** The soft shadow of the chosen shape. It is part of the drawing, because Safari leaves out what CSS does to a part of one. */

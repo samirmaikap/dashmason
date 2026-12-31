@@ -62,8 +62,9 @@ body {
 /* A part of your own: a card like the others, and its heading. */
 .dashboard-card {
   padding: 24px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 
@@ -159,6 +160,7 @@ body {
   --inset: initial;
   --joint: initial;
   --light: initial;
+  --lighter: initial;
   --name: initial;
   --on-deep: initial;
   --on-light: initial;
@@ -167,12 +169,16 @@ body {
   --page-corner: initial;
   --pale: initial;
   --raised: initial;
+  --room: initial;
+  --round: initial;
   --row: initial;
   --row-corner: initial;
   --row-top: initial;
   --scrolled: initial;
   --shade: initial;
+  --side: initial;
   --step: initial;
+  --tab: initial;
   --to-page: initial;
   --under: initial;
   --width: initial;

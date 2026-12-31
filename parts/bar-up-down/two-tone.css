@@ -29,9 +29,6 @@
   line-height: 26px;
   font-weight: 600;
 }
-.bar-up-down-two-tone .bar-up-down-columns {
-  --round: 14px;
-}
 .bar-up-down-two-tone .bar-up-down-track {
   height: calc(var(--tall) + var(--zero) + 6px);
 }
@@ -46,13 +43,14 @@
   align-items: center;
   background: var(--rest);
   color: var(--on-rest);
-  border-radius: var(--round);
+  border-radius: 14px;
 }
-.bar-up-down-two-tone .is-won .bar-up-down-zero {
-  border-radius: 5px 5px var(--round) var(--round);
+/* Round where the column ends, nearly straight where its two parts meet */
+.bar-up-down-two-tone :is(.is-won .bar-up-down-zero, .is-lost .bar-up-down-bar) {
+  border-radius: 5px 5px 14px 14px;
 }
-.bar-up-down-two-tone .is-lost .bar-up-down-zero {
-  border-radius: var(--round) var(--round) 5px 5px;
+.bar-up-down-two-tone :is(.is-lost .bar-up-down-zero, .is-won .bar-up-down-bar) {
+  border-radius: 14px 14px 5px 5px;
 }
 .bar-up-down-two-tone .bar-up-down-bar {
   height: calc(var(--part) * var(--tall));
@@ -60,11 +58,9 @@
 }
 .bar-up-down-two-tone .is-won .bar-up-down-bar {
   bottom: calc(var(--worst) * var(--tall) + var(--zero) + 6px);
-  border-radius: var(--round) var(--round) 5px 5px;
 }
 .bar-up-down-two-tone .is-lost .bar-up-down-bar {
   top: calc(var(--best) * var(--tall) + var(--zero) + 6px);
-  border-radius: 5px 5px var(--round) var(--round);
   background: var(--lost);
 }
 .bar-up-down-two-tone :is(.is-chosen .bar-up-down-zero, .is-chosen.is-won .bar-up-down-bar) {
@@ -73,8 +69,14 @@
 }
 
 @container bar-up-down (max-width: 480px) {
-  .bar-up-down-two-tone .bar-up-down-columns {
-    --round: 10px;
+  .bar-up-down-two-tone .bar-up-down-zero {
+    border-radius: 10px;
+  }
+  .bar-up-down-two-tone :is(.is-won .bar-up-down-zero, .is-lost .bar-up-down-bar) {
+    border-radius: 5px 5px 10px 10px;
+  }
+  .bar-up-down-two-tone :is(.is-lost .bar-up-down-zero, .is-won .bar-up-down-bar) {
+    border-radius: 10px 10px 5px 5px;
   }
   .bar-up-down-sums p {
     padding-inline: 12px;

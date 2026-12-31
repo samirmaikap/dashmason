@@ -1,6 +1,6 @@
-// What someone picks on the website besides the designs: the colours, light or dark, and how much colour the big areas carry.
+// What someone picks on the website besides the designs: the style, the colours, light or dark, and how much colour the big areas carry.
 // It ends in one file, look.css, that is read after parts/theme.css. The parts themselves stay as they are.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const folder = fileURLToPath(new URL('./look/', import.meta.url));
@@ -10,6 +10,9 @@ export const AMOUNTS = ['white', 'quiet', 'soft', 'full'];
 
 /** The ready pairs by their short name. Each is a file of its own, made by make-look.mjs. */
 export const pairs = () => Object.fromEntries(readdirSync(folder).filter((name) => name.startsWith('colours-') && !['colours-steps.css', 'colours-pictures.css'].includes(name)).map((name) => [name.slice(8, -4), readFileSync(folder + name, 'utf8').match(/"(.+?)"/)[1]]));
+
+/** The styles by their short name: { name, dark }, where "dark" says that it has no light version. Clean is how the parts come, every other one is a file of its own. */
+export const styles = () => ({ clean: { name: 'Clean', dark: false }, ...Object.fromEntries(readdirSync(folder).filter((name) => name.startsWith('style-')).map((name) => { const [, said, dark] = readFileSync(folder + name, 'utf8').match(/"(.+?)"(, always dark)?/); return [name.slice(6, -4), { name: said, dark: !!dark }]; })) });
 
 const fileOf = (name) => readFileSync(`${folder}${name}.css`, 'utf8');
 
@@ -33,6 +36,8 @@ const toHex = (light, strength, hue) => {
 const strongest = (light, hue) => +toLch(toHex(light, 0.14, hue))[1].toFixed(3);
 /** How strong a dark tone of this hue can be on a screen, as a share of its lightness. Without this limit the browser cuts it off, and petrol turns blue, ochre turns red. */
 export const dim = (name, hex) => { const [, c, hue] = toLch(hex), share = toLch(toHex(0.42, 0.4, hue))[1] / 0.42; return share * 0.5 < c ? { [`${name}-dim`]: `${+share.toFixed(3)}` } : {}; };
+// Chrome takes the hue from a very quiet hex when it makes a step of it, and warm greys turn pink. Written as oklch() they keep it
+export const quiet = (hex) => { if (!/^#\w{6}$/.test(hex)) return hex; const [l, c, h] = toLch(hex); return c > 0.001 && c < 0.0205 ? `oklch(${l.toFixed(5)} ${c.toFixed(5)} ${((h * 180 / Math.PI + 360) % 360).toFixed(2)})` : hex.toLowerCase(); };
 export const yellow = (name, hex) => { const hue = toLch(hex)[2]; return hue > 1.3 && hue < 2 ? { [`${name}-yellow`]: '1', ...(name === 'c1' ? { 'c1-most': `${strongest(0.95, hue)}` } : { 'c2-most-white': `${strongest(0.95, hue)}`, 'c2-most-quiet': `${strongest(0.94, hue)}`, 'c2-most-soft': `${strongest(0.88, hue)}` }) } : {}; };
 
 /* One colour of your own. The same steps the website takes from it: hue stays, lightness is fixed, strength has a limit. */
@@ -66,13 +71,24 @@ ${light < 0.32 ? '  --ui-fifth: var(--ui-c5);\n' : ''}${gold('dark', '#ff7d5a', 
 ${steps(0.38, 0.09, 0.28, 0.055, 0.6, 0.09, 0.38, 0.06)}}
 `; };
 
+/** A colour of your own on another style: the first three, the fifth and what follows from them. The page, the cards and the words stay the style's. */
+const tinted = (brand) => {
+  const lch = toLch(brand), [light, most, hue] = lch, shown = (l) => +toLch(toHex(l, most, hue))[1].toFixed(4), mark = { ...dim('brand', brand), ...dim('c1', brand), ...dim('c2', brand) };
+  const first = [`oklch(from var(--ui-brand) min(l, 0.5) min(c, ${shown(Math.min(light, 0.5))}) h)`, `oklch(from var(--ui-brand) clamp(0.5, l, 0.56) min(c, ${Math.min(0.24, shown(Math.min(0.56, Math.max(0.5, light))))}) h)`];
+  return [
+    { brand, c1: first[0], lead: 'var(--ui-c1)', c2: step(0.7, Math.min(0.16, shown(0.7))), c3: step(0.87, 0.07), soft: step(0.945, 0.025), ...(isRed(lch) && { c4: GOLD.light }), c5: step(0.21, Math.min(0.09, shown(0.21))), ...yellow('c1', brand), ...yellow('c2', brand), ...mark },
+    { brand, c1: first[1], lead: 'var(--ui-c1)', c2: step(0.77, Math.min(0.12, shown(0.77))), c3: step(0.94, 0.03), soft: step(0.3, 0.07), ...(isRed(lch) && { c4: GOLD.dark }), c5: step(0.37, Math.min(0.08, shown(0.37))), ...mark },
+  ];
+};
+
 /* The pictures of the example hold fixed blues: a mug, a hill, the coat of a person. Each keeps its lightness and takes the hue of the colours, as on the website. */
 export const isBlue = (hex) => { const [l, c, h] = toLch(hex), turn = h * 180 / Math.PI; return (c > 0.04 || (l > 0.9 && c > 0.012)) && turn > -112 && turn < -78; };
-/** The one colour that leads: your own, or the one a pair is named after. */
-export const brandOf = (colours) => (!colours ? '' : colours.startsWith('#') ? colours : fileOf(`colours-${colours}`).match(/--ui-brand: (#\w{6})/)[1]);
-export const recoloured = (text, colours) => {
-  if (!colours) return text;
-  const [, most, hue] = toLch(brandOf(colours));
+/** The one colour that leads: your own, the one a pair is named after, or the first of a style, which has another one in the dark. */
+export const brandOf = (colours, style = 'clean', theme = 'light') => (colours ? (colours.startsWith('#') ? colours : fileOf(`colours-${colours}`).match(/--ui-brand: (#\w{6})/)[1]) : style === 'clean' ? '' : fileOf(`style-${style}`).match(/first colours: (#\w{6}), (#\w{6})/)[theme === 'dark' ? 2 : 1]);
+export const recoloured = (text, colours, style, theme) => {
+  const brand = brandOf(colours, style, theme);
+  if (!brand) return text;
+  const [, most, hue] = toLch(brand);
   return text.replace(/(#|%23)([0-9a-f]{6})\b/gi, (whole, sign, code) => { if (!isBlue(`#${code}`)) return whole; const [l, c] = toLch(`#${code}`); return sign + toHex(l, Math.min(c, most), hue).slice(1); }); // %23 is a # inside a picture written as an address
 };
 
@@ -87,8 +103,44 @@ export function rulesOf(text) {
   return out;
 }
 
+/* ---- A style ---- */
+
+/** The style sheet of a design as a style has it, in two things. Corners in px follow the style: those up to 3 px are hairlines, those from 90 px on are round ends, and both stay.
+ *  What is chosen or done takes the first colour in the light and the second in the dark. That is Clean and the pairs, a style has an accent of its own there. A numbered tone is a step of a row, not something done. */
+export const round = (css) => css
+  .replace(/(var\(--ui-radius(?:-small)?\) [-+] \d+(?:\.\d+)?px)(?![\d.]| \* var\(--ui-corner)/g, '$1 * var(--ui-corner, 1)')
+  .replace(/(border(?:-(?:top|bottom)-(?:left|right))?-radius:)([^;}]+)/g, (_, name, value) => name + value.replace(/(?<![\w.-])(\d+(?:\.\d+)?)px(?! \* var\(--ui-corner)/g, (whole, px) => (+px > 3 && +px < 90 ? `calc(${px}px * var(--ui-corner, 1))` : whole)))
+  .replace(/(?<!var\(--ui-(?:on-)?done, |-(?:tone-|r)\d: )light-dark\(var\(--ui-(on-)?c1\), ?var\(--ui-\1c2\)\)/g, (whole, on = '') => `var(--ui-${on}done, ${whole})`)
+  // The line round a card takes its share of the width that is measured inside. At its usual place in a dashboard the upload is just wide enough without it
+  .replace(/@container upload \(width <= 390px\)/g, '@container upload (width <= calc(390px - 4px))')
+  // Not every browser knows this question yet, and here its answer is yes
+  .replaceAll('@container style(--ui-corner)', '@media all');
+/** The style sheet of a design in a style. Clean gets the plain words back, so a change of style needs no design anew. */
+export const cornersOf = (css, style = 'clean') => (style === 'clean' ? css
+  .replace(/calc\((\d+(?:\.\d+)?px) \* var\(--ui-corner, 1\)\)/g, '$1').replace(/(var\(--ui-radius(?:-small)?\) [-+] \d+(?:\.\d+)?px) \* var\(--ui-corner, 1\)/g, '$1')
+  .replace(/calc\(390px - 4px\)/g, '390px').replaceAll('@media all', '@container style(--ui-corner)')
+  .replace(/var\(--ui-(?:on-)?done, (light-dark\(var\(--ui-(?:on-)?c1\), ?var\(--ui-(?:on-)?c2\)\))\)/g, '$1') : round(css));
+/** The text of parts/shape.ts: how round the corners are that are drawn, and the lit edges of a style that has some. */
+const edges = fileURLToPath(new URL('./edge/', import.meta.url));
+export const shapeOf = (text, style = 'clean') => (style === 'clean' ? text : text.replace(/CORNER: number = [\d.]+/, `CORNER: number = ${fileOf(`style-${style}`).match(/--ui-corner: ([\d.]+)/)[1]}`) + (existsSync(`${edges}${style}.ts`) ? readFileSync(`${edges}${style}.ts`, 'utf8') : ''));
+
+/** The names in the first two rules of a file, one list for light and one for dark. */
+const namesIn = (text) => rulesOf(text).slice(0, 2).map((rule) => Object.fromEntries([...rule.matchAll(/^ {2}--ui-([\w-]+): (.*);$/gm)].map(([, name, value]) => [name, value])));
+/** The colours of a style: its own, those of a pair with what stays of the style, or its own with a colour of yours in front. */
+const worn = (style, colours) => {
+  const own = namesIn(fileOf(`style-${style}`)), { dark: isDark, name } = styles()[style];
+  let both = own, said = 'its own colours';
+  if (colours?.startsWith('#')) both = own.map((names, at) => ({ ...Object.fromEntries(Object.entries(names).filter(([key]) => !/-(yellow|dim|most.*)$|^(on-)?done$/.test(key))), ...tinted(colours)[isDark ? 1 : at] })), said = 'your own colour';
+  else if (colours) {
+    const pair = namesIn(fileOf(`colours-${colours}`)), kept = namesIn(fileOf(`kept-${style}`));
+    both = kept.map((mine, at) => { const from = pair[isDark ? 1 : at], { soft, ...given } = from; return { ...given, ...Object.fromEntries(Object.entries(mine).map(([key, value]) => [key, value.replace(/var\(--pair-([\w-]+)\)/g, (_, one) => from[one])])) }; });
+    said = `the colours "${pairs()[colours]}"`;
+  }
+  return `/* The style "${name}" in ${said}. */\n${both.map((names, at) => `${[":root,\n[data-theme='light']", "[data-theme='dark']"][at]} {\n${Object.entries(names).map(([key, value]) => `  --ui-${key}: ${key === 'card-2' ? quiet(value) : value};\n`).join('')}}\n`).join('')}`;
+};
+
 /** The text of look.css. Nothing when all of it is as the parts come. `more` holds what some designs bring along: each rule with the file it belongs in and how many rules stand before it. */
-export function lookCss({ colours, amount = 'full' }, more = []) {
+export function lookCss({ style = 'clean', colours, amount = 'full' }, more = []) {
   const added = {};
   for (const text of more) for (const [, name, at, rule] of text.matchAll(/\/\* ([\w-]+) (\d+) \*\/\n([^]*?)(?=\/\* [\w-]+ \d+ \*\/\n|$(?![^]))/g)) (((added[name] ??= {})[at] ??= new Set()).add(rule));
   const file = (name) => {
@@ -96,10 +148,13 @@ export function lookCss({ colours, amount = 'full' }, more = []) {
     const rules = rulesOf(fileOf(name));
     return Array.from({ length: rules.length + 1 }, (_, at) => [...(added[name][at] ?? [])].filter((one) => !rules.includes(one)).join('') + (rules[at] ?? '')).join('');
   };
-  const blocks = [];
-  if (colours) blocks.push(colours.startsWith('#') ? `${own(colours)}\n${file('own')}` : `${file(`colours-${colours}`)}\n${file('colours-steps')}`, file('everyday'), file('colours-pictures'));
+  // What a file says after its two lists of names
+  const rest = (name) => rulesOf(file(name)).slice(2).join('');
+  const blocks = [], isPair = colours && !colours.startsWith('#');
+  if (style !== 'clean') blocks.push(worn(style, colours), rest(`style-${style}`), ...(isPair ? [rest(`colours-${colours}`), file('steps-styles')] : [file('mixes-styles')]), file('everyday'), file('colours-pictures'));
+  else if (colours) blocks.push(isPair ? `${file(`colours-${colours}`).replace(/^ {2}--ui-soft: .*\n/gm, '')}\n${file('colours-steps')}` : `${own(colours)}\n${file('own')}`, file('everyday'), file('colours-pictures'));
   else blocks.push(file('plain'));
   blocks.push(file('all'));
   if (amount !== 'full') blocks.push(file(`amount-${amount}`));
-  return blocks.join('\n');
+  return blocks.filter(Boolean).join('\n');
 }

@@ -1,7 +1,7 @@
 /* Two-tone: who can read it stands in a block of colour, joined to the messages and to the field. */
 .chat-two-tone {
   --joint: calc(var(--ui-radius) / 4);
-  --corner: calc(var(--ui-radius) - 4px);
+  --corner: calc(var(--ui-radius) * 0.8);
   --left: var(--corner) var(--joint) var(--joint) var(--corner);
   --right: var(--joint) var(--corner) var(--corner) var(--joint);
 }

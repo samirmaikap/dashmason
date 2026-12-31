@@ -1,7 +1,7 @@
 /* Two-tone: the name in a block of colour, joined to what belongs to it. */
 .stat-live-two-tone {
   --ground: var(--ui-card);
-  --round: calc(var(--ui-radius) - 4px);
+  --round: calc(var(--ui-radius) * 0.8);
 }
 
 .stat-live-two-tone .stat-live-card {
@@ -25,7 +25,7 @@
 .stat-live-two-tone .stat-live-body {
   padding: 26px 20px 16px;
   border-radius: 5px 5px var(--ui-radius) var(--ui-radius);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 
@@ -80,7 +80,7 @@
   margin: 0;
   padding: 0 16px;
   border-radius: 5px var(--round) var(--round) 5px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
 }
 

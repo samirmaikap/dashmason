@@ -33,6 +33,12 @@
 .empty-drawn .empty-scene > [aria-hidden] > * {
   grid-column: 1;
 }
+.empty-drawn .empty-scene > .empty-scene-ground {
+  position: relative;
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template: subgrid / subgrid;
+}
 .empty-drawn .empty-reason {
   grid-row: 1;
 }
@@ -94,7 +100,7 @@
   padding: 10px 20px;
   border: 0;
   border-radius: var(--ui-radius-small);
-  background: var(--ui-on-c2);
+  background: light-dark(var(--ui-button), var(--ui-on-c2));
   color: light-dark(var(--ui-on-button), var(--ui-text));
   font: inherit;
   font-weight: 600;

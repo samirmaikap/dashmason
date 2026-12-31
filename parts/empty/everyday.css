@@ -1,7 +1,7 @@
 .empty-everyday {
   --soft: light-dark(var(--ui-c3), color-mix(in oklab, var(--ui-c2) 26%, var(--ui-card-2)));
   --line: color-mix(in oklab, var(--ui-line-strong) 45%, var(--ui-card));
-  --round: calc(var(--ui-radius) - 2px);
+  --round: calc(var(--ui-radius) * 0.9);
   --joint: calc(var(--ui-radius) / 4);
   font-weight: 500;
   line-height: 22px;

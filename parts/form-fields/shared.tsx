@@ -5,6 +5,7 @@ import type { ChangeEvent, ComponentProps, CSSProperties, FocusEvent, FormEvent,
 import { createWords, isNumeric } from './data';
 import type { FormItem, FormProps, FormValues } from './data';
 import { useLetters } from './letters';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { FormItem, FormLabels, FormProps, FormValues } from './data';
@@ -224,8 +225,8 @@ export const Closed = ({ question }: { question: Question }) => (
 );
 
 /** The piece that a question lies on. */
-export const Shape = ({ path }: { path: string }) => (
-  <svg className="form-shape" aria-hidden="true">
+export const Shape = ({ path, isLit }: { path: string; isLit?: boolean }) => (
+  <svg className="form-shape" data-ui-edge={isLit} aria-hidden="true">
     <path d={path} />
   </svg>
 );

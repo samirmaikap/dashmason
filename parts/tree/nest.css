@@ -20,9 +20,17 @@
 .tree-nest .tree-group:has(> .tree-row:hover) {
   background: color-mix(in oklab, var(--box) 88%, var(--other, var(--light)));
 }
+.tree-nest .tree-group > .tree-row[data-kind='group'] {
+  border-radius: inherit;
+}
 .tree-nest .tree-group > .tree-row:is([data-on], [data-kind='empty']) {
   border-radius: inherit;
   background: var(--ground);
+}
+/* In some styles an edge runs around every main group. */
+.tree-nest .tree-all > [data-open],
+.tree-nest .tree-all > :not([data-open]) > .tree-row {
+  box-shadow: var(--ui-lit-box);
 }
 .tree-nest .tree-inside {
   padding: 0 4px 5px 12px;

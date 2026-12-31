@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { readBars } from './data';
 import type { BarChartProps, Reading } from './data';
 import { nameRow, widest, widthOf } from './drawing';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 
 export type { BarChartProps, BarLabels, BarPoint, BarSeries } from './data';
@@ -201,7 +202,7 @@ export function Plot({ chart, places, children, height = chart.height, nameSize 
 
   return (
     <div className="bar-plot" style={{ height, '--name': `${nameSize}px` } as CSSProperties} {...groupOf(chart)}>
-      <svg className="bar-drawing" style={{ '--lift': `url(#${chart.id}lift)` } as CSSProperties} aria-hidden="true">
+      <svg className="bar-drawing" style={{ '--lift': `url(#${chart.id}lift)` } as CSSProperties} aria-hidden="true" data-ui-edge="">
         {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing */}
         <filter id={`${chart.id}lift`} x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feDropShadow className="bar-lift" dx="0" dy="1" stdDeviation="5" />

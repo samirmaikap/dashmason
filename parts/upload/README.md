@@ -2,7 +2,7 @@
 
 Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/upload
 
-Three designs to collect photos or other files, up to six. All of them take the same props, so you change the design by changing one import.
+Three designs to collect photos or other files. Patch and Iris are made of the photos themselves, so they are the ones for pictures that people should look at while they send them. All of them take the same props, so you change the design by changing one import.
 
 ## Use it
 
@@ -40,7 +40,9 @@ Every design needs its own `.tsx` and `.css`, and these five: `shared.tsx`, `sha
 | `UploadSheet` | Everything on one sheet. The photo on its way comes forward. | `sheet` | `everyday` |
 | `UploadTwoTone` | The name in a block of colour, joined to its size in one line. | `two-tone` | `everyday` |
 
-The first nine always have six places and never change their height. They fit into 300 px. The last three grow with their photos, take as many as you say, and need 340 px. The files that begin with `demo` or `check` are not needed in your project.
+Patch and Iris fit into 300 px and take 1 to 12 photos. With more than six they get higher. The next eight always have six places and never change their height, and fit into 300 px as well. The last three grow with their photos, take as many as you say, and need 340 px. The files that begin with `demo` or `check` are not needed in your project.
+
+`photos.ts` holds our example pictures for Patch and Iris: one mug in six views, such as `photos.front`, each with its `src` and `focus`. Nothing else needs it, so delete it once your own photos are in.
 
 ## Props
 
@@ -58,8 +60,8 @@ The first nine always have six places and never change their height. They fit in
 | `error` | `string` | none | A mistake that you found. It goes when somebody changes the photos. |
 | `accept` | `string[]` | `['JPG', 'PNG', 'WebP', 'TIF']` | The kinds of files, as people write them. |
 | `maxSize` | `number` | `10_000_000` | The largest file, in bytes. |
-| `max` | `number` | `6` | Only for Soft, Sheet and Two-tone: how many fit. |
-| `selected`, `defaultSelected` | `string \| null` | `null` | Only for Stage and Shelf: the `id` of the photo that stands large. `null` lets the design choose: what needs you, or is on its way. |
+| `max` | `number` | `6` | How many fit. Patch and Iris take 1 to 12, Soft, Sheet and Two-tone any number. The other eight always have six places. |
+| `selected`, `defaultSelected` | `string \| null` | `null` | Only for Patch, Iris, Stage and Shelf: the `id` of the photo that stands large. `null` lets the design choose: in Stage and Shelf what needs you or is on its way, in Patch and Iris the first one that is in. |
 | `onSelect` | `(id: string \| null) => void` | none | Hears which photo was pressed. |
 | `locale` | `string` | `en-US` | How sizes and numbers are written. |
 | `labels` | `Partial<UploadLabels>` | English | The words that the card writes itself. |
@@ -70,7 +72,8 @@ A photo:
 | --- | --- | --- |
 | `id`, `name` | `string` | Required. The name is the name of the file. |
 | `size` | `number` | In bytes. |
-| `src` | `string` | The address of the photo itself. Only Waves, Soft, Sheet and Two-tone show it. |
+| `src` | `string` | The address of the photo itself. Patch and Iris are made of it. Waves, Soft, Sheet and Two-tone show it small. |
+| `focus` | `[number, number]` | Only for Patch and Iris, which cut the photos: the point that has to stay in sight, as parts of the width and the height. Default: `[0.5, 0.5]`. |
 | `state` | `'in' \| 'sending' \| 'failed'` | Default: `in`. |
 | `sent` | `number` | While it is sent: how many bytes have arrived. |
 | `value` | `string` | What the form sends for it. Default: its `id`. |
@@ -82,12 +85,13 @@ A photo:
 
 ```ts
 { choose: 'Choose files', replace: 'Replace', retry: 'Retry',
-  drop: 'Drop photos here', dropMore: 'Drop here', upTo: 'Up to {max}, {size} each',
+  drop: { one: 'Drop a photo here', other: 'Drop photos here' }, dropMore: 'Drop here', upTo: { one: '{size} at most', other: 'Up to {max}, {size} each' },
   more: { one: '{count} more, {size} at most', other: '{count} more, {size} each' }, moreShort: '{count} more',
   letGo: { one: 'Let go to add {count} photo', other: 'Let go to add {count} photos' }, letGoShort: 'Let go to add', room: 'Room for {count}',
-  off: 'No photos can be added now', then: 'Then you can add photos', taken: 'All {max} places are taken', removeFirst: 'Remove one first',
+  off: 'No photos can be added now', then: 'Then you can add photos',
+  taken: { one: 'There is room for one photo only', other: 'All {max} places are taken' }, removeFirst: { one: 'Remove it first', other: 'Remove one first' },
   none: 'No photos yet', in: '{count} of {max} in', sending: { one: '{count} on its way', other: '{count} on their way' },
-  tooBig: '{count} too big', notSent: '{count} not sent', allIn: 'All {max} in. Remove one to add another',
+  tooBig: '{count} too big', notSent: '{count} not sent', allIn: { one: 'Your photo is in. Remove it to add another', other: 'All {max} in. Remove one to add another' },
   partOf: '{part} of {size}', soFar: '{size} so far', waiting: 'On its way', isTooBig: '{size}, too big',
   isOver: '{size}, limit is {max}', isAbove: 'Over {max}', isNotSent: 'Not sent' }
 ```
@@ -102,16 +106,19 @@ The sentences about what just happened, and the words that only a screen reader 
 - A file that is too big stays in its place until it is replaced, so nobody wonders where it went. A wrong kind of file, or one too many, is named in the line below and not taken.
 - A size above the limit is rounded up: 10.01 MB never reads as 10 MB.
 - `fetch` cannot tell how much has arrived. Then leave `onProgress` out: the photo says "On its way" and shows no share. `XMLHttpRequest` can tell. For a photo that you steer yourself, `sent` without `size` says "3.1 MB so far".
+- In Patch and Iris a press makes a photo large, and a second one lays it over all others. Escape puts it back. The large one has Replace and Remove. Delete takes out the photo that the keys are on.
+- In Patch and Iris the colour of a photo rises as it comes in: at 62% it covers 62% of the area that you see. What the browser cannot show, such as a TIF, is a plain piece with its name.
+- In Patch a photo that is too big sticks out of the card, up to 19 px at the right. It measures the room there first, so no page cuts it or scrolls sideways.
 - Every design is whole without a picture. Waves, Soft, Sheet and Two-tone put the photo itself before its name, as a small square, when it has a `src` or was chosen here. What the browser cannot show, such as a TIF, has only its name.
 - The other eight show no pictures. Their shapes say how far a photo is, and a picture would need a second layout.
-- After Remove the keys go on with the next photo.
+- After Remove the keys go on with the next photo. In Patch and Iris that is the one that gets large.
 - 1 MB is 1,000,000 bytes.
 
 ## What it cannot do
 
 - The check of kinds and sizes is a help for people, not a lock. Check both on your server.
-- It does not turn, cut or shrink photos, and does not change their order.
+- It does not turn, cut or shrink the files, and does not change their order. Patch and Iris only show a part of each photo.
 - It does not send a large file in pieces, and does not go on where a line broke off. "Retry" begins again.
 - Only files. A picture dragged out of another web page is not taken.
-- More than six photos only in Soft, Sheet and Two-tone.
+- More than six photos only in Patch, Iris, Soft, Sheet and Two-tone. In a narrow Iris some blades are too thin for words. There a photo without a picture shows no name, and with ten or more one that failed only shows "Replace". The rest is said when it is large.
 - It needs a browser with `light-dark()`, relative colours and container queries: Chrome 123, Safari 17.5, Firefox 128 or newer.

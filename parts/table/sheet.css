@@ -1,8 +1,9 @@
 .table-sheet {
   --gutter: 24px;
   container-type: inline-size;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
-  background: var(--ui-card);
+  background: var(--ui-pane);
   box-shadow: var(--ui-shadow);
   color: var(--ui-text);
   font: 500 16px/22px var(--ui-font);
@@ -234,25 +235,30 @@
 .table-sheet [data-picked] button:focus-visible {
   outline-color: currentColor;
 }
-/* Its shadow has two parts that blur into each other. The first cell stays in view and carries the long one, the last cell the right end */
+/* Its shadow has two parts that blur into each other. The first cell stays in view and carries the long one, the last cell the right end.
+   They lie behind the row: a style may give the shadow a shine on the inside */
 .table-sheet [data-picked] > :first-child {
   z-index: 2;
+}
+.table-sheet [data-picked] > :last-child {
+  z-index: 0;
 }
 .table-sheet [data-picked] > :is(:first-child, :last-child)::after {
   content: '';
   position: absolute;
   inset: -1.5px -11px;
+  z-index: -2;
   box-shadow: 0 10px 26px light-dark(color-mix(in oklab, var(--ui-c1) 20%, transparent), color-mix(in oklab, var(--ui-page) 60%, transparent));
   pointer-events: none;
 }
 .table-sheet [data-picked] > :first-child::after {
   width: calc(100cqw - 2 * var(--gutter) - 32px);
   border-radius: calc(var(--ui-radius) * 0.8) 0 0 calc(var(--ui-radius) * 0.8);
-  clip-path: polygon(-40px 0, calc(100% - 1px) 0, calc(100% - 1px) 100%, calc(100% + 40px) 100%, calc(100% + 40px) calc(100% + 40px), -40px calc(100% + 40px));
+  clip-path: polygon(-40px 0, calc(var(--ui-radius) * 0.8) 0, calc(var(--ui-radius) * 0.8) 100%, calc(100% + 40px) 100%, calc(100% + 40px) calc(100% + 40px), -40px calc(100% + 40px));
 }
 .table-sheet [data-picked] > :last-child::after {
   left: auto;
-  width: 51px;
+  width: 52px;
   border-radius: 0 calc(var(--ui-radius) * 0.8) calc(var(--ui-radius) * 0.8) 0;
   clip-path: polygon(1px 0, calc(100% + 40px) 0, calc(100% + 40px) calc(100% + 40px), -40px calc(100% + 40px), -40px 100%, 1px 100%);
 }

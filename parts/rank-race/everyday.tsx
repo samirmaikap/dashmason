@@ -5,6 +5,7 @@ import type { CSSProperties, MouseEvent } from 'react';
 import type { Row } from './data';
 import { Card, useInSight, useRankRace, walk } from './shared';
 import type { RankRaceProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 type Props = {
@@ -108,7 +109,7 @@ export function EverydayRace({ chart: props, className, isBent }: Props) {
               onPointerLeave={() => setNear(undefined)}
             >
               <i className="rank-race-now" style={{ '--x': at } as CSSProperties} />
-              <svg viewBox={`0 0 ${columns * 100} ${lines * 100}`} preserveAspectRatio="none">
+              <svg viewBox={`0 0 ${columns * 100} ${lines * 100}`} preserveAspectRatio="none" data-ui-edge="">
                 {/* The chosen one is drawn last, so it lies on top */}
                 {[...rows.filter((row) => row !== chosen), chosen].map((row) => (
                   <g key={row.index} {...markOf(row)}>

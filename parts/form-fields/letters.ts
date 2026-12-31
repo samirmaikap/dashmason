@@ -7,6 +7,20 @@ export type Letters = (text: string, weight?: number, isTabular?: boolean) => nu
 /** On the server, and until the letters have arrived. */
 const guess: Letters = (text) => text.length * 0.53;
 
+/** In a column all digits are as wide as each other, and often narrower than a 0 in a word. In Figtree that is less than this much, and the sizes are made with it. */
+const SPARE = 0.018;
+
+/** How wide a digit is in a column. The canvas has no word for it, so the page says it. */
+function columnDigit(element: HTMLElement, fontFamily: string, weight: number) {
+  const ruler = document.createElement('span');
+  ruler.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font:${weight} 100px ${fontFamily};font-variant-numeric:tabular-nums;letter-spacing:0`;
+  ruler.textContent = '0000000000';
+  element.append(ruler);
+  const width = ruler.offsetWidth / 1000;
+  ruler.remove();
+  return width || 1;
+}
+
 export function useLetters(element: RefObject<HTMLElement | null>) {
   const [letters, setLetters] = useState<Letters>(() => guess);
 
@@ -15,9 +29,16 @@ export function useLetters(element: RefObject<HTMLElement | null>) {
     const measure = () => {
       if (!pen || !element.current) return;
       const { fontFamily } = getComputedStyle(element.current);
+      const digits = new Map([500, 600, 700].map((weight) => [weight, columnDigit(element.current!, fontFamily, weight) + SPARE]));
       setLetters(() => (text: string, weight = 600, isTabular = true) => {
         pen.font = `${weight} 100px ${fontFamily}`;
-        return pen.measureText(isTabular ? text.replace(/\d/g, '0') : text).width / 100;
+        const wide = (text: string) => pen.measureText(text).width / 100;
+        if (!isTabular) return wide(text);
+        const zero = wide('0');
+        const digit = Math.min(zero, digits.get(weight) ?? zero);
+        const column = wide(text.replace(/\d/g, '0')) - (zero - digit) * (text.match(/\d/g)?.length ?? 0);
+        // In a field the browser sets no columns, and there a text can be the wider one
+        return Math.max(column, wide(text));
       });
     };
     measure();

@@ -1,6 +1,6 @@
 /* Soft. */
 .board-soft .board-everyday-stage {
-  border-radius: calc(var(--ui-radius) + 2px);
+  border-radius: calc(var(--ui-radius) * 1.1);
   background: var(--ui-card-2);
 }
 
@@ -88,7 +88,7 @@
 
 .board-soft .board-everyday-say {
   padding: 8px 12px 8px 9px;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: calc(var(--ui-radius) * 0.9);
   background: var(--ui-card-2);
 }
 

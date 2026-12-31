@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, ReactNode, RefObject } from 'react';
+import '../shape'; // the lit edges of a style
 import { CROSS, LABELS } from './shared';
 import type { AlertItem, AlertProps, Labels, Tone } from './shared';
 import { edge } from './shapes';
@@ -226,7 +227,6 @@ function Message({ item, inMenu = false, isFirst = false }: { item: AlertItem; i
   const { art, signs, spots, labels, times, act, close } = usePage();
   const root = useRef<HTMLDivElement>(null);
   const { id, tone, text, action, about = '' } = item;
-  const lift = useId();
 
   const time = useTime(item, root);
   const places = usePlaces(item, root, inMenu, isFirst);
@@ -247,15 +247,7 @@ function Message({ item, inMenu = false, isFirst = false }: { item: AlertItem; i
       data-two-lines={(places && places.text.h > 24) || undefined}
       onKeyDown={(event) => event.key === 'Escape' && tone !== 'now' && close(item)}
     >
-      {space && (
-        <svg className="alert-art" style={{ left: -space.box.x, top: -space.box.y, '--lift': `url(#${lift})` } as CSSProperties} aria-hidden="true">
-          {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing */}
-          <filter id={lift} x={space.box.x - 20} y={space.box.y - 20} width={space.box.w + 40} height={space.box.h + 40} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-            <feDropShadow className="alert-shade" dx="0" dy="1" stdDeviation="5" />
-          </filter>
-          <g>{art(space, item).map(([part, path], index) => <path key={index} data-part={part} d={path} />)}</g>
-        </svg>
-      )}
+      {space && <Art space={space} shapes={art(space, item)} />}
       {signs && <span className="alert-sign" aria-hidden="true">{item.icon ?? signs[tone]}</span>}
       <span className="alert-text">
         {text}
@@ -269,6 +261,27 @@ function Message({ item, inMenu = false, isFirst = false }: { item: AlertItem; i
       )}
     </div>
   );
+}
+
+/** The drawing behind the words, all in one, so a style can lay its lit edge round it. A shape that is cut has a drawing of its own, and only what lies inside of it is seen. */
+function Art({ space: { box, entry }, shapes }: { space: Space; shapes: Shape[] }) {
+  const lift = useId();
+  // Room above and below for the edge and the shadow
+  const top = Math.min(0, entry?.y ?? 0) - 30;
+  const [width, height] = [box.x + box.w, box.y + box.h + 30 - top];
+  const isCut = ([part]: Shape) => part.endsWith(' cut');
+  const layers = [shapes.filter((shape) => !isCut(shape)), ...shapes.filter(isCut).map((shape) => [shape])];
+  return layers.map((layer, index) => (
+    <div key={index} className="alert-art-room" style={{ left: -box.x, top: -box.y, clipPath: index ? `path("${layer[0]?.[1]}")` : undefined }} aria-hidden="true">
+      <svg className="alert-art" data-ui-edge viewBox={`0 ${top} ${width} ${height}`} style={{ top, width, height, '--lift': `url(#${lift}${index})` } as CSSProperties}>
+        {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing */}
+        <filter id={`${lift}${index}`} x={box.x - 20} y={box.y - 20} width={box.w + 40} height={box.h + 40} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+          <feDropShadow className="alert-shade" dx="0" dy="1" stdDeviation="5" />
+        </filter>
+        <g>{layer.map(([part, path], at) => <path key={at} data-part={part} d={path} />)}</g>
+      </svg>
+    </div>
+  ));
 }
 
 /** Runs only while somebody can see the message. It stands still while you point at it, stand in it with the keyboard, or look at another window. */

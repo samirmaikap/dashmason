@@ -1,6 +1,6 @@
 /* Two-tone: blocks of two tones, close to each other as one piece. */
 .date-two-tone {
-  --outer: calc(var(--ui-radius) - 4px);
+  --outer: calc(var(--ui-radius) * 0.8);
   --joint: calc(var(--ui-radius) / 4);
 }
 

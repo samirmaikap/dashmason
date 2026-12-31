@@ -1,6 +1,7 @@
 .tags-nest {
   border-radius: 22px;
   background: var(--light);
+  box-shadow: var(--ui-lit-box);
 }
 .tags-nest > .tags-field {
   height: 56px;

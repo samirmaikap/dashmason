@@ -10,6 +10,7 @@
 }
 .network-everyday .network-card {
   padding: 24px;
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: var(--ui-radius);
 }
 .network-everyday .network-title {

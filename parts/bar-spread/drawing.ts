@@ -1,4 +1,5 @@
 /** Shapes and words in the drawing, in pixels from its upper left corner. No React in here. */
+import { soften } from '../shape';
 import type { Data, Write } from './data';
 
 /** Two decimals are enough for a drawing, and they come out the same on every machine. */
@@ -9,7 +10,7 @@ export const clamp = (least: number, value: number, most: number) => Math.max(le
 /** A box with its own corner at every side: top left, top right, bottom right, bottom left. A small box gets smaller ones. */
 export function box(x: number, y: number, width: number, height: number, corners: [number, number, number, number]) {
   if (width <= 0 || height <= 0) return '';
-  const [a, b, c, d] = corners.map((corner) => Math.min(corner, width / 2, height / 2)) as typeof corners;
+  const [a, b, c, d] = soften(corners).map((corner) => Math.min(corner, width / 2, height / 2)) as typeof corners;
   const [right, floor] = [x + width, y + height];
   const turn = (radius: number, toX: number, toY: number) => (radius ? `A${fix(radius)} ${fix(radius)} 0 0 1 ${fix(toX)} ${fix(toY)}` : '');
   return `M${fix(x + a)} ${fix(y)}H${fix(right - b)}${turn(b, right, y + b)}V${fix(floor - c)}${turn(c, right - c, floor)}H${fix(x + d)}${turn(d, x, floor - d)}V${fix(y + a)}${turn(a, x + a, y)}Z`;

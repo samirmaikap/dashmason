@@ -1,7 +1,7 @@
 /* Soft. What the three everyday designs share stands in everyday.css. */
 .stat-versus-soft {
   padding: 14px;
-  background: var(--ui-card);
+  background: var(--ui-pane);
   border-radius: calc(var(--ui-radius) * 1.3);
   box-shadow: var(--ui-shadow);
 }

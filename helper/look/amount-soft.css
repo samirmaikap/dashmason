@@ -121,7 +121,7 @@
   --on-pale: var(--ui-text);
 }
 /* Where a part has more fills than these. */
-:root .stat-charts:not(.stat-night, .stat-index) .stat-charts-item[data-ground='deep'] {
+:root .stat-charts:not(.stat-index) .stat-charts-item[data-ground='deep'] {
   --ground: light-dark(var(--ice), oklch(from var(--ui-lead, var(--ui-c1)) 0.33 min(c, 0.09, 0.33 * var(--ui-c1-dim, 1)) h));
   --on-ground: light-dark(var(--dark), var(--white));
   --bar: light-dark(var(--deep), var(--sky));
@@ -143,7 +143,7 @@
   --body: light-dark(var(--sky), var(--deep));
   --rim: light-dark(var(--ice), var(--sky));
 }
-:root .stat-charts:not(.stat-night, .stat-index) .stat-charts-item[data-ground='sky'] {
+:root .stat-charts:not(.stat-index) .stat-charts-item[data-ground='sky'] {
   --ground: light-dark(var(--ice), oklch(from var(--ui-lead, var(--ui-c1)) 0.33 min(c, 0.09, 0.33 * var(--ui-c1-dim, 1)) h));
   --on-ground: light-dark(var(--dark), var(--white));
   --bar: light-dark(var(--deep), var(--sky));
@@ -165,7 +165,7 @@
   --body: var(--deep);
   --rim: light-dark(light-dark(var(--ink), var(--dark)), var(--sky));
 }
-:root .stat-charts:not(.stat-night, .stat-index) .stat-charts-item[data-ground='ink'] {
+:root .stat-charts:not(.stat-index) .stat-charts-item[data-ground='ink'] {
   --ground: light-dark(var(--ice), var(--ink));
   --on-ground: light-dark(var(--dark), var(--white));
   --bar: light-dark(var(--deep), var(--sky));
@@ -184,6 +184,7 @@
 }
 :root .side-menu-frame {
   --raised: light-dark(color-mix(in oklab, var(--on-deep) 18%, var(--deep)), oklch(from color-mix(in oklab, var(--on-deep) 18%, var(--deep)) min(l, 0.535) c h));
+  --room: light-dark(var(--lighter), oklch(from var(--lighter) min(l, 0.57) c h));
 }
 :root .upload:not(.upload-everyday, [data-off]) {
   --edge: light-dark(color-mix(in oklab, var(--pale) 38%, var(--deep)), var(--ui-c5));

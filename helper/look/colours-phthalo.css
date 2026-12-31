@@ -22,6 +22,7 @@
   --ui-button: #0c172f;
   --ui-on-button: #ffffff;
   --ui-shadow: 0 1px 2px #0c172f0a, 0 10px 30px #0c172f12;
+  --ui-soft: #d2ebf5;
   --ui-lead: #000f89;
   --ui-accent: #000f89;
   --ui-on-accent: #02ccfe;
@@ -56,6 +57,7 @@
   --ui-button: #d5eef9;
   --ui-on-button: #050e25;
   --ui-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 12px 32px rgb(0 0 0 / 0.35);
+  --ui-soft: #1d3263;
   --ui-lead: #174de9;
   --ui-accent: #02ccfe;
   --ui-on-accent: #050e25;

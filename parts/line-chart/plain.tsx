@@ -5,7 +5,7 @@ import { Figure, Gap, Title } from './shared';
 import type { LineChart } from './shared';
 import './plain.css';
 
-/** What Night, Contours, Tube, Horn, Folders, Nest, Corner, Lake, Curtain and Stairs share: plain words above the drawing and plain times under it. */
+/** What Chips, Contours, Tube, Horn, Folders, Nest, Corner, Lake, Curtain and Stairs share: plain words above the drawing and plain times under it. */
 
 type Piece = { chart: LineChart };
 
@@ -20,16 +20,18 @@ export function Head({ chart }: Piece) {
 }
 
 /** Both values side by side, or one above the other if they are too long for that. `width` is the room for them. */
-export function Figures({ chart, width = chart.size.width }: Piece & { width?: number }) {
-  const { main, other } = chart.longest;
-  // At the smallest sizes of plain.css (22 and 16 px, where digits are a little narrower than in the labels), with 14 px between them
-  const tooLong = (widthOf(main) * 20 + widthOf(other) * 15) / 14 + 14 > width;
+export function Figures({ chart, width }: Piece & { width?: number }) {
   return (
-    <div className="line-figures" data-stacked={tooLong || undefined}>
+    <div className="line-figures" data-stacked={isTooLong(chart, width) || undefined}>
       <Figure chart={chart} line="main" />
       <Figure chart={chart} line="other" />
     </div>
   );
+}
+
+/** At the smallest sizes of plain.css (22 and 16 px, where digits are a little narrower than in the labels), with 14 px between them. */
+export function isTooLong({ longest: { main, other }, size }: LineChart, width = size.width) {
+  return (widthOf(main) * 20 + widthOf(other) * 15) / 14 + 14 > width;
 }
 
 /** The time still to come. */

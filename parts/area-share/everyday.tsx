@@ -5,6 +5,7 @@ import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { fix, nameRow } from './drawing';
 import { Card, Steady, Title, useAreaShare, walk } from './shared';
 import type { AreaShare, AreaShareProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './everyday.css';
 
 /** Soft, Sheet and Two-tone: one part is always in front, and you point at a moment. */
@@ -117,7 +118,7 @@ export function Moments({ chart }: { chart: Everyday }) {
 /** A drawing that is as wide as its box: 100 for each step from moment to moment, and 100 high. */
 export function Stretched({ chart, children }: { chart: Everyday; children: ReactNode }) {
   return (
-    <svg viewBox={`0 0 ${Math.max(1, chart.last) * 100} 100`} preserveAspectRatio="none" aria-hidden="true">
+    <svg data-ui-edge viewBox={`0 0 ${Math.max(1, chart.last) * 100} 100`} preserveAspectRatio="none" aria-hidden="true">
       {children}
     </svg>
   );

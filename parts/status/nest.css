@@ -34,6 +34,27 @@
   border-radius: 0 10px 10px 0;
 }
 
+/* The light on the edge goes round both halves as round one shape: each half draws it 20 px further than they meet, and cuts it off there. The first goes a quarter of a pixel further, so that no gap shows between them. */
+.status-table-list .status-nest-case {
+  position: relative;
+  isolation: isolate;
+}
+
+.status-table-list .status-nest-case::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -20px 0 0;
+  border-radius: inherit;
+  box-shadow: var(--ui-lit-box);
+  clip-path: inset(-20px 19.75px -20px -20px);
+  content: '';
+}
+
+.status-table-progress .status-nest-case::before {
+  inset: 0 0 0 -20px;
+  clip-path: inset(-20px -20px -20px 20px);
+}
+
 .status-nest-inside {
   display: flex;
   flex: 1;
@@ -42,6 +63,7 @@
   padding: 0 12px 0 14px;
   line-height: 20px;
   background: var(--ground);
+  box-shadow: var(--ui-lit-box);
   color: var(--ink);
 }
 
@@ -53,6 +75,7 @@
 /* Both are finished: one piece. */
 .status-nest-inside[data-whole] {
   background: none;
+  box-shadow: none;
 }
 
 .status-nest[data-lines='3'] tbody tr {
@@ -63,7 +86,17 @@
   border-radius: 10px 10px 0 0;
 }
 
+.status-nest[data-lines='3'] .status-table-payment .status-nest-case::before {
+  inset: 0 0 -20px;
+  clip-path: inset(-20px -20px 20px);
+}
+
 .status-nest[data-lines='3'] .status-table-progress .status-nest-case {
   padding-left: 7px;
   border-radius: 0 0 10px 10px;
+}
+
+.status-nest[data-lines='3'] .status-table-progress .status-nest-case::before {
+  inset: -20px 0 0;
+  clip-path: inset(20px -20px -20px);
 }

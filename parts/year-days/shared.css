@@ -22,7 +22,8 @@
 .year-days-card {
   position: relative;
   overflow: hidden;
-  background: var(--ui-card);
+  background: var(--ui-pane);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: calc(var(--ui-radius) * 1.4);
   box-shadow: var(--ui-shadow);
 }
@@ -63,6 +64,10 @@
   font-weight: 600;
 }
 /* Until the browser knows the width of the card, the drawing is as wide as the smallest card. It must not be blown up then */
+/* As wide as the card with its border, so every style draws the same picture */
+.year-days-stage {
+  margin: 0 calc(-1 * var(--ui-border));
+}
 .year-days-drawing {
   display: block;
   width: 100%;

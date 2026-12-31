@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Badge, Face, FoldIcon, usePointed, useSideMenu } from './shared';
 import type { MenuGroup, SideMenuProps } from './shared';
+import '../shape'; // the lit edges of a style
 import './shared.css';
 import './frame.css';
 
@@ -19,14 +20,16 @@ export type Place = {
 type Props = SideMenuProps & {
   /** The class name of the design. */
   look: string;
-  /** A shape behind a group of pages, and behind the button and the user. */
+  /** A shape behind each group of pages, and one behind the button and the user. It reads its place from --row and --group. */
   behind?: (group?: MenuGroup) => ReactNode;
   /** The shape of the open page in the list. Default: a bar that runs into the page. */
   mark?: (place: Place) => ReactNode;
+  /** Menu and page lie in a case of their own, which has the lit edge of a style. The light shape in it has only its shadow. */
+  inCase?: boolean;
 };
 
 /** Menu and page as one shape: the open page and its row in the menu are one light piece. The six designs differ in their styles. */
-export function MenuFrame({ look, behind, mark, ...props }: Props) {
+export function MenuFrame({ look, behind, mark, inCase, ...props }: Props) {
   const { brand, groups, user, locale, children } = props;
   const menu = useSideMenu(props);
   const { current, folded, labels } = menu;
@@ -39,6 +42,7 @@ export function MenuFrame({ look, behind, mark, ...props }: Props) {
 
   const pages = groups.flatMap(({ items }, group) => items.map(({ href }) => ({ href, group })));
   const row = pages.findIndex(({ href }) => href === current);
+  const above = (group: number) => groups.slice(0, group).reduce((sum, { items }) => sum + items.length, 0);
 
   // The open page is always in view, with half of the next one
   useEffect(() => {
@@ -78,7 +82,7 @@ export function MenuFrame({ look, behind, mark, ...props }: Props) {
       data-none={row < 0 || undefined}
       style={{ '--row': row, '--group': pages[row]?.group, '--scrolled': `${scrolled}px`, '--cut': cut && `${cut}px` } as CSSProperties}
     >
-      <div className="side-menu-shape" aria-hidden="true">
+      <div className="side-menu-shape" data-ui-edge={inCase ? undefined : ''} aria-hidden="true">
         {mark?.({ row, scrolled, cut, folded }) ?? (
           <div className="side-menu-window">
             <div className="side-menu-slider">
@@ -90,6 +94,7 @@ export function MenuFrame({ look, behind, mark, ...props }: Props) {
       </div>
 
       <nav ref={nav} className="side-menu-nav" aria-label={labels.menu}>
+        {behind?.()}
         <div className="side-menu-brand" title={brand.name}>
           <Face {...brand} />
           <span className="side-menu-who">{brand.name}</span>
@@ -97,9 +102,17 @@ export function MenuFrame({ look, behind, mark, ...props }: Props) {
         <div className="side-menu-room">
           <div ref={list} className="side-menu-list" onScroll={({ currentTarget }) => setScrolled(currentTarget.scrollTop)}>
             <div className="side-menu-groups">
+              {behind && (
+                <div className="side-menu-behind" data-ui-edge="" aria-hidden="true">
+                  {groups.map((group, index) => (
+                    <div key={index} style={{ '--row': above(index), '--group': index } as CSSProperties}>
+                      {behind(group)}
+                    </div>
+                  ))}
+                </div>
+              )}
               {groups.map((group, index) => (
                 <div key={index} className="side-menu-group">
-                  {behind?.(group)}
                   <ul role="list" aria-label={group.label}>
                     {group.items.map((item) => (
                       <li key={item.href}>
@@ -118,7 +131,6 @@ export function MenuFrame({ look, behind, mark, ...props }: Props) {
           </div>
         </div>
         <div className="side-menu-foot">
-          {behind?.()}
           <button type="button" className="side-menu-link side-menu-turn" onClick={menu.turn} {...named}>
             <span className="side-menu-icon">
               <FoldIcon />

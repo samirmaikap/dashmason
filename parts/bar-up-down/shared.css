@@ -7,7 +7,7 @@
   --won-2: var(--ui-c1);
   --won-3: color-mix(in oklab, var(--ui-c1) 62%, var(--ui-c2));
   --won-4: color-mix(in oklab, var(--ui-c2) 55%, var(--ui-c3));
-  /* The dark part under zero. In dark the dark blue would turn grey, so there it comes from the first blue */
+  /* The ring of Orbit and the column of Spine. In dark the dark blue would turn grey, so there it comes from the first blue */
   --night: light-dark(var(--ui-c5), oklch(from var(--ui-c1) 0.31 min(c, 0.13) h));
   --shade: light-dark(oklch(from var(--ui-c1) 0.16 min(c, 0.08) h / 0.38), oklch(from var(--ui-page) 0 0 h / 0.4));
   position: relative;
@@ -21,17 +21,18 @@
 }
 .bar-up-down-card {
   overflow: hidden;
-  background: var(--ui-card);
+  background: var(--ui-pane);
+  border: var(--ui-border) solid var(--ui-line);
   border-radius: calc(var(--ui-radius) + 8px);
   box-shadow: var(--ui-shadow);
 }
 
 /* The words. They lie over the drawing, and a press goes through them */
-.bar-up-down :is(.bar-up-down-title, .bar-up-down-figure, .bar-up-down-line) {
+.bar-up-down :is(.bar-up-down-title, .bar-up-down-figure, .bar-up-down-line, .bar-up-down-count) {
   margin: 0;
   white-space: nowrap;
 }
-.bar-up-down-card :is(.bar-up-down-title, .bar-up-down-figure, .bar-up-down-line) {
+.bar-up-down-card :is(.bar-up-down-title, .bar-up-down-figure, .bar-up-down-line, .bar-up-down-count) {
   position: absolute;
   z-index: 1;
   pointer-events: none;
@@ -49,8 +50,14 @@
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.bar-up-down-line {
+.bar-up-down-line,
+.bar-up-down-count {
   color: var(--ui-muted);
+}
+.bar-up-down-count b {
+  display: block;
+  color: var(--ui-text);
+  font-weight: 600;
 }
 .bar-up-down-card .is-start {
   translate: 0 -50%;

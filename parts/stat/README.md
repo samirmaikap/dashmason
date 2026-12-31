@@ -84,11 +84,19 @@ What each design needs beside `theme.css`:
   over: 'Over the {target} target', under: 'Under the {target} target', target: 'Target {target}',
   product: '{second} × {third} = {product}',
   rounded: '{product}. {name} is rounded, so this differs from {total} by {difference}',
-  empty: 'Nothing yet', attention: 'Needs a look' }
+  empty: 'Nothing yet', attention: 'Needs a look',
+  // Posts only
+  before: 'Before {value}', earlier: '{date} {value}', noBefore: 'No earlier figure',
+  upOn: 'Up {change} on {date}', downOn: 'Down {change} on {date}',
+  points: '{number} points', belowTarget: '{difference} below', overTarget: '{difference} over', onTarget: 'On target' }
 ```
 
 ## Good to know
 
+- Posts measures a column by what lies on the plate: the entry before the newest one, or the `target`. When `change` does not fit to the last two entries of `history`, the column follows `change` and the plate gives no amount. Without either, the plate is closed there and says "No earlier figure".
+- Posts shows the newest seven entries. Give eight, and the first of the seven has a day before it too. Set `labels.before`, such as `'Yesterday {value}'`, for the words on the plate. Without it the plate names the date.
+- In Posts one column is in the colour that asks for attention: the one that fell furthest against the day before, or rose furthest with `goodWhen: 'down'`. A missed target has it as well.
+- In Posts with the keyboard: Tab to a column and again to its days, then the arrow keys, Home and End.
 - Corner is one block of exactly four figures. With more it shows the first four. With any other number than four it writes a warning in the console while you develop. All other designs take any number.
 - In Corner, Horizon and Index you can point at a layer to read its name, date and amount. With the keyboard: Tab to the card, then the arrow keys, and Escape to put the note away.
 - In Spines and Index a closed figure is a button that opens it. Only the open one follows its `href`.
@@ -101,6 +109,8 @@ What each design needs beside `theme.css`:
 
 ## What it cannot do
 
+- In Posts a column over about 130% of the plate fades out at the upper edge, so 140% and 900% look alike. Under 9% it keeps a height of 25 px, or nobody would see it. A figure of zero, or below it, leaves an empty place on the floor. The words always give the exact change.
+- Posts ignores `icon` and `chart`: there is no room for an icon, and every history is drawn as bars.
 - No loading state and no "Try again" button. Show your own placeholder until the figures are there.
 - Links are plain `<a>` elements. With a router they load the whole page, unless your router catches links by itself.
 - The charts are small. About 30 entries in `history` stay readable. For a whole year, give 12 months, not 365 days.
@@ -109,4 +119,5 @@ What each design needs beside `theme.css`:
 - In Corner, keep `changeText` under about 26 letters. A longer line can reach into the chart.
 - The outline of the open figure in Index and the necks of Fuse keep their round corners, whatever `--ui-radius` says.
 - The first card of Sheet reaches 8 px over the edge of the sheet, so leave that much room around it.
+- In a browser without `@property` a column of Posts takes its new colour at once.
 - It needs a browser with `light-dark()`, relative colours and container queries: Chrome 123, Safari 17.5, Firefox 128 or newer.

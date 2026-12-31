@@ -4,6 +4,7 @@ import { useBeforePaint, useList } from './shared';
 import type { Entry, List, ListProps, Part } from './shared';
 import { box, fillOf } from './shapes';
 import type { Place, Room, Shape } from './shapes';
+import '../shape'; // the lit edges of a style
 import './drawn.css';
 
 export type Design = {
@@ -53,7 +54,7 @@ export function DrawnList({ design, ...props }: ListProps & { design: Design }) 
         {list.waiting && <button ref={top} type="button" data-new onClick={list.come}>{list.waiting}</button>}
       </header>
       <div data-box style={fitted}>
-        <svg aria-hidden="true" data-glide={glide || undefined} style={{ '--over': `url(#${id})` } as CSSProperties}>
+        <svg aria-hidden="true" data-ui-edge data-glide={glide || undefined} style={{ '--over': `url(#${id})` } as CSSProperties}>
           {/* An SVG filter, because Safari leaves out what CSS does to a part of a drawing */}
           <filter id={id} x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
             <feDropShadow dx="0" dy="1" stdDeviation="4" />

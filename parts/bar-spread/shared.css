@@ -20,7 +20,8 @@
 }
 .bar-spread-card {
   overflow: hidden;
-  background: var(--ui-card);
+  border: var(--ui-border) solid var(--ui-line);
+  background: var(--ui-pane);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-shadow);
 }
