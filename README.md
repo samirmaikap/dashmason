@@ -223,20 +223,19 @@ All designs of a part take the same props, typed. Another design is another impo
 **As an MCP server,** connected once for all your projects. In Claude Code:
 
 ```bash
-claude mcp add --scope user dashmason -- npx -y --allow-git=root github:samirmaikap/dashmason mcp
+claude mcp add --scope user dashmason -- npx -y dashmason mcp
 ```
 
-In Codex, which waits only 10 seconds for a server. The first line downloads it, the second adds it:
+In Codex:
 
 ```bash
-npx -y --allow-git=root github:samirmaikap/dashmason help
-codex mcp add dashmason -- npx -y --allow-git=root github:samirmaikap/dashmason mcp
+codex mcp add dashmason -- npx -y dashmason mcp
 ```
 
 In Cursor put this into the file `.cursor/mcp.json` in your home folder. Most other tools take the same text in their settings:
 
 ```json
-{ "mcpServers": { "dashmason": { "command": "npx", "args": ["-y","--allow-git=root","github:samirmaikap/dashmason","mcp"] } } }
+{ "mcpServers": { "dashmason": { "command": "npx", "args": ["-y","dashmason","mcp"] } } }
 ```
 
 Have you bought a key? Enter it at [dashmason.com/key](https://dashmason.com/key), and you get the same lines with your key in them.
@@ -244,9 +243,9 @@ Have you bought a key? Enter it at [dashmason.com/key](https://dashmason.com/key
 **By hand, without an AI:**
 
 ```bash
-npx -y --allow-git=root github:samirmaikap/dashmason list
-npx -y --allow-git=root github:samirmaikap/dashmason guide stat
-npx -y --allow-git=root github:samirmaikap/dashmason add stat/soft table/soft
+npx -y dashmason list
+npx -y dashmason guide stat
+npx -y dashmason add stat/soft table/soft
 ```
 
 ```tsx
@@ -256,8 +255,6 @@ import { StatSoft } from './parts/stat/soft';
 
 <StatSoft items={[{ label: 'Bookings', value: 142, change: 8.4 }]} />;
 ```
-
-`--allow-git=root` is there because this comes straight from GitHub and not from npm.
 
 ## Fair questions
 

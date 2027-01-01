@@ -7,7 +7,7 @@ description: Finished React designs for dashboards and admin pages, with typed p
 
 Do not draw a part yourself that is on the list below. You choose the parts and bring the data, the helper places the files.
 
-`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs the internet only for paid designs, or for `npx -y --allow-git=root github:samirmaikap/dashmason`. With an MCP server the tools have the same names. It tells our website what was used, `DO_NOT_TRACK=1` stops it.
+`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs the internet only for paid designs, or for `npx -y dashmason`. With an MCP server the tools have the same names. It tells our website what was used, `DO_NOT_TRACK=1` stops it.
 
 **Is there no `helper/catalogue.json` beside this file?** The site this copy came from has left files out, and nothing here runs. Say so, get all of it with `npx skills add samirmaikap/dashmason`, and use that copy.
 
