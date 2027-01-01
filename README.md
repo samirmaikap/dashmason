@@ -220,11 +220,26 @@ All designs of a part take the same props, typed. Another design is another impo
 /plugin install dashmason --marketplace samirmaikap/dashmason
 ```
 
-**As an MCP server:**
+**As an MCP server,** connected once for all your projects. In Claude Code:
+
+```bash
+claude mcp add --scope user dashmason -- npx -y --allow-git=root github:samirmaikap/dashmason mcp
+```
+
+In Codex, which waits only 10 seconds for a server. The first line downloads it, the second adds it:
+
+```bash
+npx -y --allow-git=root github:samirmaikap/dashmason help
+codex mcp add dashmason -- npx -y --allow-git=root github:samirmaikap/dashmason mcp
+```
+
+In Cursor put this into the file `.cursor/mcp.json` in your home folder. Most other tools take the same text in their settings:
 
 ```json
 { "mcpServers": { "dashmason": { "command": "npx", "args": ["-y","--allow-git=root","github:samirmaikap/dashmason","mcp"] } } }
 ```
+
+Have you bought a key? Enter it at [dashmason.com/key](https://dashmason.com/key), and you get the same lines with your key in them.
 
 **By hand, without an AI:**
 
@@ -263,7 +278,7 @@ import { StatSoft } from './parts/stat/soft';
 - It needs a browser from the second half of 2024 or later: Chrome 123, Safari 17.5, Firefox 128.
 - With TypeScript it needs `"lib": ["ES2023", "DOM", "DOM.Iterable"]` or newer in `tsconfig.json`. New projects of Vite and Next.js have that.
 - It is made for the web. Most parts work from 340 px wide. These need 720 px: who may do what, board, time plan, calendar, bill lines, file viewer and comments and chat. `list <part>` also names the designs that are not for a phone. All of them write from left to right only.
-- The 244 designs here are complete. They need no key and no account, and they work without internet. [dashmason.com](https://dashmason.com) has 387 paid designs too, see [prices](https://dashmason.com/pricing). Put your key into the environment variable `DASHBOARD_KEY`, and your AI builds with those as well. The key goes to dashmason.com and nowhere else, and it is never written into your project. The paid designs come with [a licence of their own](https://dashmason.com/licence).
+- The 244 designs here are complete. They need no key and no account, and they work without internet. [dashmason.com](https://dashmason.com) has 387 paid designs too, see [prices](https://dashmason.com/pricing). Enter your key at [dashmason.com/key](https://dashmason.com/key): the page gives you the line that connects your AI with it. Or set the environment variable `DASHBOARD_KEY` yourself. The key goes to dashmason.com and nowhere else, and it is never written into your project. The paid designs come with [a licence of their own](https://dashmason.com/licence).
 - **It counts its use.** Each time the skill adds, builds or changes something, it tells dashmason.com which of these it did, the names of the designs, the style and its version. We want to know which designs people like. Your data, your texts, your file names and the name of your project are never in it, see [privacy](https://dashmason.com/privacy). `DO_NOT_TRACK=1` switches it off.
 
 Missing a part or a chart? [Tell us](https://github.com/samirmaikap/dashmason/issues) what your business does.

@@ -508,7 +508,7 @@ async function move(project, folder, before, after, { force = false, data, icons
   const wanted = [...next.uses, ...more].filter((pick) => pick.design.free || !there(pick));
   const extra = wanted.filter(({ part, design }) => before && !design.free && ![...old.uses, ...Object.entries(before.designs).map(([id, name]) => get(full(id, name)))].some((one) => one.part.id === part.id && one.design.name === design.name));
   const closed = wanted.filter(({ design }) => !design.free).map((one) => short(one.part, one.design));
-  if (!before && closed.length > 1 && !process.env[keyName]) throw new Wrong(`This dashboard holds ${closed.length} paid designs: ${closed.join(', ')}. Get it at ${shop.replace(/\/$/, '')}/pricing${addressOf(after).match(/\?mix=[^&]*/)[0]}, then put your key into the environment variable ${keyName}. Nothing was written.`);
+  if (!before && closed.length > 1 && !process.env[keyName]) throw new Wrong(`This dashboard holds ${closed.length} paid designs: ${closed.join(', ')}. Get it at ${shop.replace(/\/$/, '')}/pricing${addressOf(after).match(/\?mix=[^&]*/)[0]}, then put your key into ${shop.replace(/\/$/, '')}/key: that page gives the line for your AI tool with the key in it. Or set the environment variable ${keyName}. Nothing was written.`);
   const fetched = await Promise.all(wanted.map((pick) => filesOf(pick).catch((error) => {
     if (!(error instanceof Wrong) || !extra.includes(pick)) throw error;
     const free = pick.part.designs.filter((one) => one.free && one.code).map((one) => short(pick.part, one));

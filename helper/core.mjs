@@ -100,7 +100,7 @@ export async function filesOf({ part, design }) {
 
   const name = short(part, design);
   const key = process.env[KEY];
-  if (!key) throw new Wrong(`${name} is a paid design. Get it at ${shop}, then put your key into the environment variable ${KEY}. Free designs of this part: ${part.designs.filter((one) => one.free && one.code).map((one) => short(part, one)).join(', ')}.`);
+  if (!key) throw new Wrong(`${name} is a paid design, and there is no key here yet. Get one at ${address}/pricing, then put it into ${address}/key: that page gives the line for your AI tool with the key in it. Or set the environment variable ${KEY}. Free designs of this part: ${part.designs.filter((one) => one.free && one.code).map((one) => short(part, one)).join(', ')}.`);
   // Only to our own website, or to a copy of it on this computer. Else whoever sets DASHBOARD_ADDRESS in a project gets the key of the buyer
   if (shop !== address && !(URL.canParse(shop) && ['localhost', '127.0.0.1'].includes(new URL(shop).hostname))) throw new Wrong(`The key is only sent to ${address}, and DASHBOARD_ADDRESS names ${shop}. Nothing was sent.`);
 
