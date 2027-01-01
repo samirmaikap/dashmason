@@ -1,16 +1,16 @@
 # Time plan
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/time-plan
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Pillars, Quadrant and Aisle.
 
-Tasks on their days: what is done, what runs today, what comes next, and who waits for whom. A new collection, a renovation, a software version. Three designs with the same props, so you swap one for another by changing the import.
+Tasks on their days: what is done, what runs today, what comes next, and who waits for whom. A new collection, a renovation, a software version. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { TimePlanSoft } from './soft';
+import { TimePlanPillars } from './pillars'; // or TimePlanQuadrant, TimePlanAisle, TimePlanSoft, TimePlanSheet, TimePlanTwoTone
 
-<TimePlanSoft
+<TimePlanPillars
   title="Spring collection"
   today="2026-12-19"
   locale="en-GB"
@@ -26,6 +26,9 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 
 | Design | What it is | Its files |
 | --- | --- | --- |
+| `TimePlanPillars` | Every task stands on the ones it waits for. Today is the plate they come through. | `pillars.tsx`, `card.*`, `drawing.ts`, `lanes.ts` |
+| `TimePlanQuadrant` | The plan grows out of a corner, and today is a ring. | `quadrant.tsx`, `card.*`, `drawing.ts`, `lanes.ts` |
+| `TimePlanAisle` | One block, cut open at today: done on one side, left on the other. For the full width of a page. | `aisle.tsx`, `card.*`, `drawing.ts`, `lanes.ts` |
 | `TimePlanSoft` | A pale block for each task, with its bar on the days. | `soft.*`, `everyday.*`, `icons.tsx` |
 | `TimePlanSheet` | The same as a sheet with fine lines. | `sheet.*`, `everyday.*`, `icons.tsx` |
 | `TimePlanTwoTone` | Each task in the colour of its state, joined to its days. | `two-tone.*`, `everyday.*`, `icons.tsx` |

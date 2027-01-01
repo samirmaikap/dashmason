@@ -1,17 +1,17 @@
 # Right now
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-live
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Turn and Deck.
 
-What is going on this minute: orders, arrivals or new accounts of the last sixty minutes, and how many people are here. Three designs with the same props, so you swap one for another by changing the import.
+What is going on this minute: orders, arrivals or new accounts of the last sixty minutes, and how many people are here. Five designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { StatLiveSoft } from './stat-live/soft';
+import { StatLiveTurn } from './stat-live/turn'; // or StatLiveSoft from './stat-live/soft', and so on
 
-<StatLiveSoft
+<StatLiveTurn
   title="Orders in the last hour"
   now={new Date().toISOString()}
   items={[
@@ -34,6 +34,8 @@ Every design needs `shared.tsx`, `shared.css` and `data.ts`, and these:
 
 | Design | Import | Files | What you see first |
 | --- | --- | --- | --- |
+| Turn | `StatLiveTurn` | `turn.tsx`, `turn.css` | One turn is one hour. Every order opens a chamber, and it grows until the next one comes: a large one is a long wait. |
+| Deck | `StatLiveDeck` | `deck.tsx`, `deck.css` | Every order lies under the one that came after it. The number stands largest here. It does not say how many people are here. |
 | Soft | `StatLiveSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `icons.tsx` | A column for every order at its minute, on a soft block. |
 | Sheet | `StatLiveSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `icons.tsx` | The hour comes forward in light blue. |
 | Two-tone | `StatLiveTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `icons.tsx` | The name in a block of colour, joined to the hour below it. |

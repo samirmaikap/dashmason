@@ -1,8 +1,8 @@
 # Switch
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/switch
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Glide, Tiles, Sides, Comb, Neck, Rocker and Pocket.
 
-Three designs of the same thing: a list of settings, each on or off, changed at once without a Save button. All take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
+Ten designs of the same thing: a list of settings, each on or off, changed at once without a Save button. All ten take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
 
 ## Use it
 
@@ -11,9 +11,9 @@ Three designs of the same thing: a list of settings, each on or off, changed at 
 3. Write:
 
 ```tsx
-import { SwitchSoft } from './switch/soft';
+import { SwitchGlide } from './switch/glide';
 
-<SwitchSoft
+<SwitchGlide
   title="Messages to Mira"
   defaultValue={['order', 'payment']}
   onChange={(value) => saveSettings(value)}
@@ -56,12 +56,20 @@ These are the browser's own checkboxes with the role of a switch. In a form with
 | Soft | `soft.tsx` `soft.css` `everyday.tsx` `everyday.css` `shared.ts` |
 | Sheet | `sheet.tsx` `sheet.css` `everyday.tsx` `everyday.css` `shared.ts` |
 | Two-tone | `two-tone.tsx` `two-tone.css` `everyday.tsx` `everyday.css` `shared.ts` |
+| Glide | `glide.tsx` `glide.css` `line.css` `list.tsx` `list.css` `shared.ts` |
+| Tiles | `tiles.tsx` `tiles.css` `list.tsx` `list.css` `shared.ts` |
+| Sides | `sides.tsx` `sides.css` `list.tsx` `list.css` `shared.ts` |
+| Comb | `comb.tsx` `comb.css` `line.css` `list.tsx` `list.css` `shared.ts` |
+| Neck | `neck.tsx` `neck.css` `list.tsx` `list.css` `shared.ts` |
+| Rocker | `rocker.tsx` `rocker.css` `list.tsx` `list.css` `shared.ts` |
+| Pocket | `pocket.tsx` `pocket.css` `line.css` `list.tsx` `list.css` `shared.ts` |
 
 `demo*`, `check*` and `ready.json` are not needed in your project.
 
 ## What it cannot do
 
 - It is a card with a title. The seven drawn designs go down to 300 px, Soft, Sheet and Two-tone to 340 px. It is too tall for a table row.
+- Sides: a name has only half of the card, so keep names short. Comb: made for two switches or more.
 - In a card under about 430 px "Not saved, still off" becomes "Not saved". The switch itself still shows it.
 - In a card under about 340 px Comb and Pocket leave out the icon beside the name.
 - A very long word breaks where the line ends. Put a soft hyphen (`\u00AD`) in it to choose the place.

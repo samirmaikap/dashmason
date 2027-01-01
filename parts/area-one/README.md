@@ -1,16 +1,16 @@
 # One area
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/area-one
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Strata.
 
-One amount that adds up: revenue by the hour, guests by the day, sales by the month. Three designs with the same props, so you swap one for another by changing the import.
+One amount that adds up: revenue by the hour, guests by the day, sales by the month. Four designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { AreaOneSoft } from './soft';
+import { AreaOneStrata } from './strata'; // or AreaOneSoft, AreaOneSheet, AreaOneTwoTone
 
-<AreaOneSoft
+<AreaOneStrata
   title="Revenue today"
   hint="Up 6.2% on yesterday"
   format="money" currency="USD" locale="en-US"
@@ -22,6 +22,7 @@ Every `y` is the sum so far, not what came in since the point before. Copy the f
 
 | Design | What it is | Its files |
 | --- | --- | --- |
+| `AreaOneStrata` | The rise opens into its own table: every layer is what those hours brought. | `strata.tsx`, `strata.css` |
 | `AreaOneSoft` | A full area on a soft block, with a ring at the time you are on. | `soft.tsx`, `soft.css`, `shared.*` |
 | `AreaOneSheet` | One sheet, and the chosen time is a strip that comes forward. | `sheet.tsx`, `sheet.css`, `shared.*` |
 | `AreaOneTwoTone` | What came before is one block of colour, the chosen time the other. | `two-tone.tsx`, `two-tone.css`, `shared.*` |

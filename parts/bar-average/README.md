@@ -1,16 +1,16 @@
 # Days and their average
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/bar-average
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Pegs, Rack and Notch.
 
-Was today a good day, or only a Saturday? Every day stands beside the average of the seven days up to it, so you see which days carry the week and where the average itself goes. Three designs with the same props, so you swap one for another by changing the import.
+Was today a good day, or only a Saturday? Every day stands beside the average of the seven days up to it, so you see which days carry the week and where the average itself goes. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BarAverageSoft } from './soft';
+import { BarAveragePegs } from './pegs'; // or BarAverageSoft from './soft', and so on
 
-<BarAverageSoft
+<BarAveragePegs
   title="Revenue per day"
   format="money" currency="USD" locale="en-US"
   now="2026-12-19"
@@ -28,6 +28,9 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 
 | Design | Import | Files | Shows |
 | --- | --- | --- | --- |
+| Pegs | `BarAveragePegs` | `pegs.tsx`, `pegs.css` | one block as high as the average: a good day stands out of it, a weak one lies in its hole, and equal weekdays stand under each other |
+| Rack | `BarAverageRack` | `rack.tsx`, `rack.css` | each day is a post, the average is a board with a hole for each: a good day comes through it |
+| Notch | `BarAverageNotch` | `notch.tsx`, `notch.css` | one row for each day with its amount: a good day reaches over the edge of the average, a weak one leaves a cut in it |
 | Soft | `BarAverageSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | a bar for each day, the average as a line across, and an arrow where the average goes |
 | Sheet | `BarAverageSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | one row for each day with its amount, and the day you are on stands in front |
 | Two-tone | `BarAverageTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | every bar is cut at its average: the usual below, what was more above it, or a hollow piece for what was missing |

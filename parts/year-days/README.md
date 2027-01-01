@@ -1,16 +1,16 @@
 # Every day of the year
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/year-days
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Rosette, Cobble and Cogs.
 
-365 days at once: orders, revenue, rooms taken, sign-ups. Three designs with the same props, so you swap one for another by changing the import.
+365 days at once: orders, revenue, rooms taken, sign-ups. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { YearDaysSoft } from './soft';
+import { YearDaysCobble } from './cobble'; // or YearDaysSoft from './soft', and so on
 
-<YearDaysSoft
+<YearDaysCobble
   title="Orders per day in 2026"
   now="2026-12-19"
   series={{ name: 'orders', one: 'order', points: [{ x: '2026-12-18', y: 131 }, { x: '2026-12-19', y: 142 }] }}
@@ -28,6 +28,9 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | Soft | `YearDaysSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | a square in one of four blues, on soft blocks |
 | Sheet | `YearDaysSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | the same on one sheet, the chosen month comes forward |
 | Two-tone | `YearDaysTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | the same under a coloured name for each month |
+| Rosette | `YearDaysRosette` | `rosette.tsx`, `rosette.css`, `petals.ts` | a scale of a petal, its thickness is the number, so the petal is as long as its month |
+| Cobble | `YearDaysCobble` | `cobble.tsx`, `cobble.css`, `stones.ts` | a stone, its area is the number |
+| Cogs | `YearDaysCogs` | `cogs.tsx`, `cogs.css`, `wheels.ts` | a tooth of a wheel, its length is the number |
 
 ## Props
 

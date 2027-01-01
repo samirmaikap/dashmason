@@ -1,8 +1,8 @@
 # Checkbox and radio
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/choice
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Corner, Niche, Rise, Fuse, Waves and Headline.
 
-Four designs of the same thing: a list to pick from. Several can be picked (boxes, "Select all" and a total), or only one (radios). All take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
+Ten designs of the same thing: a list to pick from. Several can be picked (boxes, "Select all" and a total), or only one (radios). All ten take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
 
 ## Use it
 
@@ -11,10 +11,10 @@ Four designs of the same thing: a list to pick from. Several can be picked (boxe
 3. Write:
 
 ```tsx
-import { ChoiceSoft } from './choice/soft';
+import { ChoiceWaves } from './choice/waves';
 
 <form action={refund}>
-  <ChoiceSoft
+  <ChoiceWaves
     title="Refund #4827"
     name="refund"
     multiple
@@ -61,7 +61,13 @@ In Corner, Niche and Rise what is picked grows together with the money: the pick
 | Soft | `soft.tsx` `soft.css` `everyday.tsx` `everyday.css` `shared.ts` |
 | Sheet | `sheet.tsx` `sheet.css` `everyday.tsx` `everyday.css` `shared.ts` |
 | Two-tone | `two-tone.tsx` `two-tone.css` `everyday.tsx` `everyday.css` `shared.ts` |
+| Corner | `corner.tsx` `corner.css` `joined.tsx` `joined.css` `card.css` `shapes.ts` `shared.ts` |
+| Niche | `niche.tsx` `niche.css` `joined.tsx` `joined.css` `card.css` `shapes.ts` `shared.ts` |
+| Rise | `rise.tsx` `rise.css` `joined.tsx` `joined.css` `card.css` `shapes.ts` `shared.ts` |
+| Fuse | `fuse.tsx` `fuse.css` `rows.tsx` `rows.css` `card.css` `shapes.ts` `shared.ts` |
 | Nest | `nest.tsx` `nest.css` `rows.tsx` `rows.css` `card.css` `shapes.ts` `shared.ts` |
+| Waves | `waves.tsx` `waves.css` `rows.tsx` `rows.css` `card.css` `shapes.ts` `shared.ts` |
+| Headline | `headline.tsx` `headline.css` `rows.tsx` `rows.css` `card.css` `shapes.ts` `shared.ts` |
 
 `demo*`, `check*` and `ready.json` are not needed in your project.
 

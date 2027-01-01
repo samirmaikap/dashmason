@@ -1,14 +1,14 @@
 # A line to reach
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/area-goal
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Cluster and Ledge.
 
-How often a number gets to where you want it: revenue per day against a daily goal, rooms taken per night against 80%, tickets answered against what the team promised. Three designs with the same props, so you swap one for another by changing the import.
+How often a number gets to where you want it: revenue per day against a daily goal, rooms taken per night against 80%, tickets answered against what the team promised. Five designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { GoalSoft } from './soft';
+import { GoalSoft } from './soft'; // or GoalCluster from './cluster', and so on
 
 <GoalSoft
   title="Revenue per day"
@@ -29,6 +29,8 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | Soft | `GoalSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | every day from zero up, the goal as a line across |
 | Sheet | `GoalSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | a bar for each day, up or down from the goal |
 | Two-tone | `GoalTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | days over against days under, as two blocks |
+| Cluster | `GoalCluster` | `cluster.tsx`, `cluster.css` | a calendar in which good days grow together |
+| Ledge | `GoalLedge` | `ledge.tsx`, `ledge.css` | all days in order of size, those over the goal stick out |
 
 ## Props
 

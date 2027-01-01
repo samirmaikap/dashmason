@@ -1,14 +1,14 @@
 # Slider
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/slider
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Snail, Drum, Rainbow, Spread, Arc, Pocket, Fold, Headline and Grip.
 
-From one amount to another, and how many orders, rooms or customers lie between them. Three designs with the same props, so you swap one for another by changing the import.
+From one amount to another, and how many orders, rooms or customers lie between them. Twelve designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { SliderSoft } from './soft';
+import { SliderSoft } from './soft'; // or SliderArc from './arc', and so on
 
 <SliderSoft
   title="Order total" currency="USD" labels={{ things: 'orders' }}
@@ -29,6 +29,15 @@ Every design needs `shared.tsx`, `shared.css` and `data.ts`, and these:
 | Soft | `SliderSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` |
 | Sheet | `SliderSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` |
 | Two-tone | `SliderTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` |
+| Drum | `SliderDrum` | `drum.tsx`, `drum.css`, `stage.tsx`, `stage.css`, `drawing.ts` |
+| Rainbow | `SliderRainbow` | `rainbow.tsx`, `rainbow.css`, `stage.tsx`, `stage.css`, `drawing.ts` |
+| Spread | `SliderSpread` | `spread.tsx`, `stage.tsx`, `stage.css`, `drawing.ts` |
+| Snail | `SliderSnail` | `snail.tsx`, `snail.css`, `stage.tsx`, `stage.css`, `drawing.ts` |
+| Arc | `SliderArc` | `arc.tsx`, `arc.css`, `stage.tsx`, `stage.css`, `drawing.ts` |
+| Pocket | `SliderPocket` | `pocket.tsx`, `pocket.css`, `stage.tsx`, `stage.css`, `drawing.ts` |
+| Fold | `SliderFold` | `fold.tsx`, `stage.tsx`, `stage.css`, `drawing.ts` |
+| Headline | `SliderHeadline` | `headline.tsx`, `headline.css`, `stage.tsx`, `stage.css`, `drawing.ts` |
+| Grip | `SliderGrip` | `grip.tsx`, `grip.css`, `stage.tsx`, `stage.css`, `drawing.ts` |
 
 Snail shows how large each item is while you choose, and the number stands in the middle of them. It needs the most height: 470 px in a card of 480 px. For a row of small filters take Soft, Sheet or Two-tone.
 

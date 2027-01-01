@@ -1,10 +1,17 @@
 # Status label
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/status
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Quilt, Sleeve, Route, Signet, Lanes, Point and Settle.
 
-Four designs that say how far something is: its payment, and its way to the customer. All take the same props, so you change the design by changing one import.
+Eleven designs that say how far something is: its payment, and its way to the customer. All take the same props, so you change the design by changing one import.
 
+- `StatusQuilt`: neighbours of one colour grow together. What is finished becomes one piece.
+- `StatusSleeve`: the order, its payment and its parcel slide into each other.
+- `StatusRoute`: the steps of the way, grown together. A step behind the order has a tick, the step where it is opens and says its name.
+- `StatusScenes` (Signet): a ring in parts fills up with every step. Once it is paid, the payment grows on to the ring.
+- `StatusLanes`: one lane for every step. You see at once how far each order is.
 - `StatusNest`: one order, one shape. The open part lies inside and grows until it fills it.
+- `StatusPoint`: on its way points forward, back points back. A notch waits for you.
+- `StatusSettle`: what needs you is big. It gets smaller as it leaves your hands, until only the word is left.
 - `StatusSoft`: a soft label with a round sign.
 - `StatusSheet`: a label with an outline and a clear sign. Done has a deep round sign.
 - `StatusTwoTone`: the sign in a block of colour, joined to its word.
@@ -14,10 +21,10 @@ Four designs that say how far something is: its payment, and its way to the cust
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { StatusSoft } from './status/soft';
+import { StatusQuilt } from './status/quilt';
 import { orderStates } from './status/order-states';
 
-<StatusSoft
+<StatusQuilt
   {...orderStates}
   title="Orders"
   items={[
@@ -42,8 +49,14 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
+| Quilt | `quilt.tsx`, `quilt.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
+| Sleeve | `sleeve.tsx`, `sleeve.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
+| Route | `route.tsx`, `route.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
 | Scenes | `scenes.tsx`, `scenes.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
+| Lanes | `lanes.tsx`, `lanes.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
 | Nest | `nest.tsx`, `nest.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
+| Point | `point.tsx`, `point.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
+| Settle | `settle.tsx`, `settle.css`, `table.tsx`, `table.css`, `shared.tsx`, `shared.css` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `shared.tsx`, `shared.css` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `shared.tsx`, `shared.css` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `shared.tsx`, `shared.css` |

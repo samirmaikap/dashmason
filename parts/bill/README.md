@@ -1,9 +1,15 @@
 # Bill
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/bill
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Bite, Index, Shelf, Stream, Arc and Waves.
 
-Four designs for the lines of an order, a stay or an invoice, with their total: you change how many and the price, take lines out and add new ones. All of them take the same props, so you change the design by changing one import.
+Ten designs for the lines of an order, a stay or an invoice, with their total: you change how many and the price, take lines out and add new ones. All of them take the same props, so you change the design by changing one import.
 
+- `BillBite`: the whole bill is one block, cut into fields as large as their money. The discount is a bite out of it, and what is left is what you pay.
+- `BillIndex`: the lines stand at the left like a register, each as high as its money. The one you are on opens into the large panel, in one shape with the total.
+- `BillShelf`: the lines stand side by side, each as wide as its money, and the total is the board under them. The discount is the slice that is missing from the top of all of them.
+- `BillStream`: every line is a stream as thick as its money. The discount runs off, shipping and tax run in, and what arrives is the total.
+- `BillArc`: the bill is half a disc with the total in the middle. Each line lies around it, as long as its money, and the discount is the piece that is missing.
+- `BillWaves`: the bill is the sea. Every line is a layer as thick as its money, the total is the ground, and the discount is how far the water has sunk.
 - `BillNest`: the lines lie in the subtotal, the subtotal lies in what comes on top, and all of it lies in the total. The discount is a corner cut out of all three.
 - `BillSoft`: soft blocks. The further a line is filled, the more it adds to the bill.
 - `BillSheet`: one sheet. The bar beside each price shows what costs the most.
@@ -14,9 +20,9 @@ Four designs for the lines of an order, a stay or an invoice, with their total: 
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { BillSoft } from './bill/soft';
+import { BillBite } from './bill/bite';
 
-<BillSoft
+<BillBite
   title="Order #4827"
   note="Aiko Tanaka"
   defaultValue={{
@@ -40,7 +46,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Nest | `<design>.tsx`, `<design>.css`, `card.tsx`, `card.css`, `data.ts`, `geometry.ts`, `hooks.ts`, `layout.ts`, `use-bill.ts` |
+| Bite, Index, Shelf, Stream, Arc, Waves, Nest | `<design>.tsx`, `<design>.css`, `card.tsx`, `card.css`, `data.ts`, `geometry.ts`, `hooks.ts`, `layout.ts`, `use-bill.ts` |
 | Soft, Sheet, Two-tone | `<design>.tsx`, `<design>.css`, `everyday.tsx`, `everyday.css`, `everyday-line.tsx`, `everyday-add.tsx`, `everyday-icon.tsx`, `data.ts`, `hooks.ts`, `use-bill.ts` |
 
 The narrowest card is 720 px for all of them. The files that begin with `demo` or `check` are not needed in your project.

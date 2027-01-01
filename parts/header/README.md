@@ -1,10 +1,16 @@
 # Header
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/header
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Slide, Tiles, Pocket, Fuse, Headline and Rise.
 
-Four designs for the top of a page: its name, a search, what needs attention, the person, and one main button. All take the same props, so you change the design by changing one import.
+Ten designs for the top of a page: its name, a search, what needs attention, the person, and one main button. All ten take the same props, so you change the design by changing one import.
 
+- `HeaderSlide`: the search is the whole bar. The name of the page and the people lie on its two ends.
+- `HeaderTiles`: every place is a tile. The one you are on grows round the page under it.
+- `HeaderPocket`: the page comes up into the bar with its name. The person and the main button lie loose in pockets of their own.
 - `HeaderNest`: one case with a place for everything. Open one and the case grows round it.
+- `HeaderFuse`: pills grown together. The one you press grows into what it opens.
+- `HeaderHeadline`: the name of the page is the design. No bar until you open something.
+- `HeaderRise`: the page reaches up into the bar with its own name.
 - `HeaderSoft`: soft blocks with round icons.
 - `HeaderSheet`: one sheet for the whole bar. What you open comes forward.
 - `HeaderTwoTone`: two blocks of colour, joined: the bell and its count, a name and its number.
@@ -34,7 +40,13 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
+| Slide | `slide.tsx`, `slide.css`, `bar.tsx`, `bar.css`, `shared.tsx` |
+| Tiles | `tiles.tsx`, `tiles.css`, `bar.tsx`, `bar.css`, `shared.tsx` |
+| Pocket | `pocket.tsx`, `pocket.css`, `bar.tsx`, `bar.css`, `shared.tsx` |
 | Nest | `nest.tsx`, `nest.css`, `bar.tsx`, `bar.css`, `shared.tsx` |
+| Fuse | `fuse.tsx`, `fuse.css`, `bar.tsx`, `bar.css`, `shared.tsx` |
+| Headline | `headline.tsx`, `headline.css`, `bar.tsx`, `bar.css`, `shared.tsx` |
+| Rise | `rise.tsx`, `rise.css`, `bar.tsx`, `bar.css`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `card.tsx`, `card.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `card.tsx`, `card.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `card.tsx`, `card.css`, `shared.tsx` |

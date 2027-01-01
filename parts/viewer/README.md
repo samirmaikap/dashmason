@@ -1,12 +1,19 @@
 # File viewer
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/viewer
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Halves, Lens, Shelf, Ring, Corner, Bloom and Piles.
 
-Three designs for a file that somebody reads and signs, such as an agreement or an order. They turn pages, come nearer, search, and take a name that is drawn or typed. All take the same props, so you change the design by changing one import.
+Ten designs for a file that somebody reads and signs, such as an agreement or an order. They turn pages, come nearer, search, and take a name that is drawn or typed. All ten take the same props, so you change the design by changing one import.
 
 - `ViewerSoft`: the place you are at stands out on a card of its own. A deep tick means signed.
 - `ViewerSheet`: small pages, the page and your places lie on one sheet.
 - `ViewerTwoTone`: every place is joined to what stands in it: nothing yet, or your name.
+- `ViewerHalves`: every place is one round piece in two halves, yours and theirs. When both have signed, they are one.
+- `ViewerLens`: a large glass lies on the place where you sign, and you write right into the page.
+- `ViewerShelf`: the pages are books. The one you read stands open, and a book with a window still needs your name.
+- `ViewerRing`: the file is a ring and every page is a piece of it. You write in the middle.
+- `ViewerCorner`: one square cut in pieces: the page with your field, and one piece for every other place.
+- `ViewerBloom`: the place on the page opens downwards into a field as wide as the card.
+- `ViewerPiles`: what is left lies on the left, what is done lies on the right, and the page you are on is between them.
 
 ## Use it
 
@@ -37,6 +44,7 @@ What each design needs beside `theme.css`:
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css`, `search.ts` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css`, `search.ts` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css`, `search.ts` |
+| Halves, Lens, Shelf, Ring, Corner, Bloom, Piles | the two files with the name of the design, such as `lens.tsx` and `lens.css`, and `drawn.tsx`, `drawn.css`, `paper.tsx`, `shapes.ts`, `shared.tsx`, `shared.css`, `search.ts` |
 
 ## Props
 
@@ -124,7 +132,12 @@ labels={{ sign: 'Unterschreiben', with: (name) => `Mit ${name}`, left: (count) =
 Many pages and many places:
 
 - Soft, Sheet and Two-tone: the list of your places scrolls from five on.
+- Halves: every place keeps a piece of at least 40 px, so the card gets higher.
+- Lens: two small glasses for other places. The rest is counted.
 - Shelf, Ring: pages that are far away share one piece, such as "7 to 39". At 720 px Ring is 1,142 px high.
+- Corner: up to twelve places have a piece each. From eleven on, at 720 px from ten on, the last piece says how many more there are.
+- Bloom: up to six small pages, first those that need your name. In a card without much room they are smaller.
+- Piles: from about 14 places on, at 720 px from about 18, those farthest away share one slab. At 720 px a slab shows only its number.
 
 ## What it cannot do
 

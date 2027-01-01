@@ -1,10 +1,19 @@
 # Tabs
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/tabs
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Wheel, Arc, Stage, Tiles, Pocket, Fuse, Index, Shelf and Waves.
 
-Four designs for a card with tabs. All take the same props, so you change the design by changing one import.
+Thirteen designs for a card with tabs. All take the same props, so you change the design by changing one import.
 
+- `TabsWheel`: a round of tabs. The piece you pick opens into its page.
+- `TabsArc`: the tabs stand over the page like a rainbow. Yours comes down into it.
+- `TabsStage`: the sheet you pick stands in front. The others step back.
+- `TabsTiles`: pieces of one block. Yours is the big one, the others show their count.
+- `TabsPocket`: every count is a ball in a pocket. Yours opens into the page.
+- `TabsWaves`: no boxes. The water rises round the name you are on.
 - `TabsNest`: one case with everything inside. The tab you pick opens into the big compartment.
+- `TabsShelf`: the other tabs stand like book spines. The one you pick is the book in your hands.
+- `TabsFuse`: loose pills. The one you pick grows together with its page.
+- `TabsIndex`: an address book. The tabs stick out at the side.
 - `TabsSoft`: soft blocks with the count in a round disc.
 - `TabsSheet`: tabs and page are one sheet. The open tab comes forward.
 - `TabsTwoTone`: the name in a block of colour, joined to its count.
@@ -14,9 +23,9 @@ Four designs for a card with tabs. All take the same props, so you change the de
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { TabsSoft } from './tabs/soft';
+import { TabsWheel } from './tabs/wheel';
 
-<TabsSoft
+<TabsWheel
   title="Orders"
   note="Updated 2 min ago"
   items={[
@@ -34,6 +43,7 @@ What each design needs beside `theme.css`:
 | Design | Files |
 | --- | --- |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
+| the ten others | its own `.tsx` and `.css`, `drawn.tsx`, `drawn.css`, `shapes.ts`, `shared.tsx` |
 
 ## Props
 
@@ -64,7 +74,9 @@ What each design needs beside `theme.css`:
 
 | Design | Narrowest card with five tabs | Most tabs |
 | --- | --- | --- |
-| Nest | 640 px, with three tabs 480 px | 7 at 800 px |
+| Wheel, Arc, Stage, Tiles | 340 px, in a form of its own under 568 px | 7 from 480 px on, 6 below |
+| Pocket | 428 px | about one per 76 px |
+| Waves, Nest, Shelf, Fuse, Index | 640 px, with three tabs 480 px | 7 at 800 px |
 | Soft, Sheet, Two-tone | 340 px, the row scrolls sideways | any number |
 
 ## Good to know

@@ -1,16 +1,16 @@
 # Busy hours
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/busy-hours
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Unfurl.
 
-When is the most going on? Orders by day and hour, arrivals in a hotel, sign-ins in an app. One week, seven days with 24 hours each. Three designs with the same props, so you swap one for another by changing the import.
+When is the most going on? Orders by day and hour, arrivals in a hotel, sign-ins in an app. One week, seven days with 24 hours each. Four designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BusyHoursSoft } from './soft';
+import { BusyHoursUnfurl } from './unfurl'; // or BusyHoursSoft from './soft', and so on
 
-<BusyHoursSoft
+<BusyHoursUnfurl
   title="Orders by day and hour"
   period="last 4 weeks"
   unit={{ one: 'order', many: 'orders' }}
@@ -27,6 +27,7 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 
 | Design | Import | Files | Shows |
 | --- | --- | --- | --- |
+| Unfurl | `BusyHoursUnfurl` | `unfurl.tsx`, `unfurl.css`, `unfurl-drawing.ts`, `card.tsx`, `card.css` | half a wheel of seven days: one day stands open and spreads its 24 hours, a shut day is as long as its busiest hour |
 | Soft | `BusyHoursSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | every day is a soft block of 24 hours, with the hour and its whole day on top |
 | Sheet | `BusyHoursSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | the week on one sheet, and the hour you are on comes forward as a flag with its column |
 | Two-tone | `BusyHoursTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | the name of each day in a block of colour, joined to its 24 hours |
@@ -51,7 +52,7 @@ One hour is always chosen, at first the busiest one. When two hours have the sam
 
 | | Left and Right | Up and Down | Home and End |
 | --- | --- | --- | --- |
-| Soft, Sheet, Two-tone | another hour, and on into the next day | another day | first and last hour |
+| Unfurl, Soft, Sheet, Two-tone | another hour, and on into the next day | another day | first and last hour |
 
 The whole chart takes one press of Tab. Screen readers hear the day, the hour and the amount. The wheel of the mouse scrolls the page and never turns the chart.
 

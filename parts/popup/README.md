@@ -1,12 +1,19 @@
 # Popup
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/popup
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Folders, Waves, Fold, Pocket, Corner, Stack and Headline.
 
-Four designs for one step in the middle of a page: refund an order, add something to a booking, cancel a plan. All take the same props, so you change the design by changing one import.
+Eleven designs for one step in the middle of a page: refund an order, add something to a booking, cancel a plan. All eleven take the same props, so you change the design by changing one import.
 
 Eight are drawn as one piece with the row they come from:
 
+- `PopupFolders`: the entry is a folder, and its row is the tab you pull it out by.
+- `PopupWaves`: the row swells into a wave that carries the popup.
 - `PopupNest`: the row opens up into a case, and what you do with it lies inside.
+- `PopupFold`: a paper leaflet. The row is one panel of it, and the rest unfolds from there.
+- `PopupPocket`: the main button is a pocket with the rest standing in it. Sending pushes it in.
+- `PopupCorner`: one block cut in pieces, and the row is one of them.
+- `PopupStack`: three sheets, for the page, the entry and what you do with it.
+- `PopupHeadline`: the row stays whole. Under it stands in large words what will happen to it.
 
 Three stand in the middle of the window over a darker page, and work down to 360 px:
 
@@ -20,12 +27,12 @@ Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
 import { useRef, useState } from 'react';
-import { PopupSoft } from './popup/soft';
+import { PopupFolders } from './popup/folders';
 
 const row = useRef<HTMLTableRowElement>(null);
 const [open, setOpen] = useState(false);
 
-<PopupSoft
+<PopupFolders
   title="Refund #4827"
   entry={{ name: 'Aiko Tanaka', total: 312.4 }}
   items={[{ id: 'mug', label: 'Stoneware mug', count: 2, value: 48 }, { id: 'runner', label: 'Linen table runner', value: 68 }]}
@@ -48,7 +55,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Nest | its own `.tsx` and `.css`, `joined.tsx`, `joined.css`, `outline.ts`, `shared.ts` |
+| Folders, Waves, Nest, Fold, Pocket, Corner, Stack, Headline | its own `.tsx` and `.css`, `joined.tsx`, `joined.css`, `outline.ts`, `shared.ts` |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `everyday.tsx`, `everyday.css`, `shared.ts` |
 
 ## Three forms

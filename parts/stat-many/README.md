@@ -1,17 +1,17 @@
 # Many figures
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-many
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Cells, Braid and Lens.
 
-How everything stands, at one look: three to about thirty figures in one card, and one of them has the word. It stands large and says more. Three designs with the same props, so you swap one for another by changing the import.
+How everything stands, at one look: three to about thirty figures in one card, and one of them has the word. It stands large and says more. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { StatManySoft } from './stat-many/soft';
+import { StatManyCells } from './stat-many/cells'; // or StatManySoft from './stat-many/soft', and so on
 
-<StatManySoft
+<StatManyCells
   label="Today"
   items={[
     { label: 'Revenue', value: 18420.5, format: 'money', digits: 2, change: 6.2 },
@@ -33,6 +33,9 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts`, `geometry.ts`, `paint.
 
 | Design | Import | Files | What you see first |
 | --- | --- | --- | --- |
+| Cells | `StatManyCells` | `cells.tsx`, `cells-plan.ts`, `seats.ts`, `swell.tsx` | All figures pressed into one plate, the first one largest. The one you press swells, and the others give way. |
+| Braid | `StatManyBraid` | `braid.tsx`, `braid-plan.ts`, `swell.tsx` | Rows that lean into each other. The one you press gets more room, in its own row and out of the others. |
+| Lens | `StatManyLens` | `lens.tsx`, `lens.css`, `lens-plan.ts`, `seats.ts` | One figure stands large in the middle, the others turn around it. The one you press changes places with it. |
 | Soft | `StatManySoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `icons.tsx` | Every figure on a soft tile, one of them large in front. |
 | Sheet | `StatManySheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `icons.tsx` | All figures on one sheet. The one you press comes forward in light blue. |
 | Two-tone | `StatManyTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `icons.tsx` | An icon in a block of colour, joined to its figure. |

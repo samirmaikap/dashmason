@@ -1,10 +1,17 @@
 # Page numbers
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/page-numbers
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Folders, Waves, Headline, Days, Slide, Ruler and Corner.
 
-Four designs for the bar under a long list. All take the same props, so you change the design by changing one import.
+Eleven designs for the bar under a long list. All take the same props, so you change the design by changing one import.
 
+- `PageNumbersFolders`: folder tabs that hang from the list. The page you are on stands in front.
+- `PageNumbersWaves`: one bar of soft waves. What you have seen is deep, what comes is pale.
 - `PageNumbersNest`: the page you are on lies inside what you have seen, and that lies inside the whole list.
+- `PageNumbersHeadline`: "25 to 36 of 142" in large, and the pages to the left and right in small.
+- `PageNumbersDays`: the bar is a week. Press Tuesday and you are at Tuesday.
+- `PageNumbersSlide`: one bar as long as the list. Pull the light piece to where you want to be.
+- `PageNumbersRuler`: a ruler with the order numbers on it.
+- `PageNumbersCorner`: one sheet with a turned corner. Press the corner for the next page.
 - `PageNumbersSoft`: soft keys, and the page you are on in a round pill.
 - `PageNumbersSheet`: the numbers are the foot of the list's own sheet.
 - `PageNumbersTwoTone`: blocks of colour, and the page you are on is white with a deep edge.
@@ -14,11 +21,11 @@ Four designs for the bar under a long list. All take the same props, so you chan
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { PageNumbersSoft } from './page-numbers/soft';
+import { PageNumbersFolders } from './page-numbers/folders';
 
 const [page, setPage] = useState(1);
 
-<PageNumbersSoft
+<PageNumbersFolders
   title="Orders"
   total={142}
   pageSize={12}
@@ -26,7 +33,7 @@ const [page, setPage] = useState(1);
   onChange={async (next) => { await loadOrders(next); setPage(next); }}
 >
   <YourList page={page} />
-</PageNumbersSoft>;
+</PageNumbersFolders>;
 ```
 
 With `value` the bar moves when your page says so. With `defaultValue` it moves at once, and the entries follow. In both, a promise from `onChange` makes it show that the page loads, or that it did not and can be tried again.
@@ -37,7 +44,14 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
+| Folders | `folders.tsx`, `folders.css`, and the shared files |
+| Waves | `waves.tsx`, and the shared files |
 | Nest | `nest.tsx`, `nest.css`, and the shared files |
+| Headline | `headline.tsx`, `headline.css`, and the shared files |
+| Days | `days.tsx`, `days.css`, and the shared files |
+| Slide | `slide.tsx`, `slide.css`, and the shared files |
+| Ruler | `ruler.tsx`, `ruler.css`, and the shared files |
+| Corner | `corner.tsx`, `corner.css`, and the shared files |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |

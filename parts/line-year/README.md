@@ -1,14 +1,14 @@
 # A whole year
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/line-year
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Carousel and Rooms.
 
-One number for each month, a whole year at a glance: revenue, rooms taken, profit. Three designs with the same props, so you swap one for another by changing the import.
+One number for each month, a whole year at a glance: revenue, rooms taken, profit. Five designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { LineYearSoft } from './soft';
+import { LineYearSoft } from './soft'; // or LineYearSheet, LineYearTwoTone, LineYearCarousel, LineYearRooms
 
 <LineYearSoft
   title="Revenue in 2026"
@@ -26,6 +26,8 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 | `LineYearSoft` | The year and the one before as two lines. The four columns under them are the buttons. | `soft.*`, `everyday.*` |
 | `LineYearSheet` | One sheet with four parts. The three months you choose come forward. | `sheet.*`, `everyday.*` |
 | `LineYearTwoTone` | Each column is joined to its sum in a second colour. | `two-tone.*`, `everyday.*` |
+| `LineYearCarousel` | The year as a ring. Its wall is as high as the number, and the month you choose turns to the front. | `carousel.*`, `ring.ts` |
+| `LineYearRooms` | Four rooms and one line through all of them. The three months you choose open and show each month. | `rooms.*` |
 
 `name.*` is a `.tsx` and a `.css`. The chart is as wide as the box you put it in, from 340 px up. Set `--ui-brand` on the same element as `data-theme`, or on `:root`, and every colour follows.
 

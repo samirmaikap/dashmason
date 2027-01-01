@@ -139,7 +139,7 @@ const worn = (style, colours) => {
   return `/* The style "${name}" in ${said}. */\n${both.map((names, at) => `${[":root,\n[data-theme='light']", "[data-theme='dark']"][at]} {\n${Object.entries(names).map(([key, value]) => `  --ui-${key}: ${key === 'card-2' ? quiet(value) : value};\n`).join('')}}\n`).join('')}`;
 };
 
-/** The text of look.css. Nothing when all of it is as the parts come. `more` holds what some designs bring along: each rule with the file it belongs in and how many rules stand before it. */
+/** The text of look.css. Nothing when all of it is as the parts come. `more` holds what the paid designs in the project bring along: each rule with the file it belongs in and how many rules stand before it. */
 export function lookCss({ style = 'clean', colours, amount = 'full' }, more = []) {
   const added = {};
   for (const text of more) for (const [, name, at, rule] of text.matchAll(/\/\* ([\w-]+) (\d+) \*\/\n([^]*?)(?=\/\* [\w-]+ \d+ \*\/\n|$(?![^]))/g)) (((added[name] ??= {})[at] ??= new Set()).add(rule));

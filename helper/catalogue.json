@@ -1,6 +1,7 @@
 {
  "command": "dashmason",
  "address": "https://dashmason.com",
+ "key": "DASHBOARD_KEY",
  "parts": [
   {
    "id": "side-menu",
@@ -73,6 +74,32 @@
      ]
     },
     {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "Four folders, one for each kind of work. The page you pick is pulled out of its folder.",
+     "good": "For menus where people look for a page by kind of work. The pages are grouped in four folders without extra headings.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "SideMenuFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. The water runs into the name you are on.",
+     "good": "For a soft look without boxes. The menu and the page meet in one wavy line, with no gap between them.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "SideMenuWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "One case with everything inside. Pages that belong together share a compartment.",
@@ -92,6 +119,45 @@
       "frame.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Loose pills, each as wide as its name. The one you pick grows until it reaches its page.",
+     "good": "For a lighter menu without a solid block of colour. The picked page grows until it reaches its content.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "SideMenuFuse"
+    },
+    {
+     "name": "split",
+     "title": "Split",
+     "idea": "Two blocks with your page running between them. Where the menu splits is where you are.",
+     "good": "For readers who should see where they are from the shape alone. The menu splits at the current page.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "split",
+     "component": "SideMenuSplit"
+    },
+    {
+     "name": "slide",
+     "title": "Slide",
+     "idea": "The icons stay where they are. The names are a leaf that slides out from behind them.",
+     "good": "For a menu that folds in and out. The icons never move or change, so the change is easy to follow.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "slide",
+     "component": "SideMenuSlide"
     }
    ]
   },
@@ -164,6 +230,45 @@
      ]
     },
     {
+     "name": "slide",
+     "title": "Slide",
+     "idea": "The search is the whole bar. The page name and the people lie on its two ends.",
+     "good": "For screens where search matters most. The search fills the bar, with the page name and the people at its two ends.",
+     "least": 672,
+     "room": 672,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "slide",
+     "component": "HeaderSlide"
+    },
+    {
+     "name": "tiles",
+     "title": "Tiles",
+     "idea": "Every place is a tile. The one you are on grows round the page under it.",
+     "good": "For screens where the page you are on must be clear at a glance. Its tile runs on round the whole page, and what needs attention stands large beside the bell.",
+     "least": 672,
+     "room": 672,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "tiles",
+     "component": "HeaderTiles"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "The page comes up into the bar with its name. The person and the main button lie loose in pockets of their own.",
+     "good": "For pages where one button matters most. The page and its name are one piece, and New order stands out in a pocket of its own.",
+     "least": 672,
+     "room": 672,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "HeaderPocket"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "One case with a place for everything. Open one and the case grows round it.",
@@ -182,6 +287,45 @@
       "bar.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Pills grown together. The one you press grows into what it opens.",
+     "good": "For bars where each thing to press needs its own clear shape. The pressed item grows into what it opens.",
+     "least": 672,
+     "room": 672,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "HeaderFuse"
+    },
+    {
+     "name": "headline",
+     "title": "Headline",
+     "idea": "The page name is the design. No bar until you open something.",
+     "good": "For a calm top of page next to a dark side menu. The reader knows at once which page is open.",
+     "least": 672,
+     "room": 672,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "headline",
+     "component": "HeaderHeadline"
+    },
+    {
+     "name": "rise",
+     "title": "Rise",
+     "idea": "The page reaches up into the bar with its own name. The bar keeps what is the same on every page.",
+     "good": "For keeping page actions apart from global ones. The page name and its button rise into the bar.",
+     "least": 672,
+     "room": 672,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "rise",
+     "component": "HeaderRise"
     }
    ]
   },
@@ -258,6 +402,110 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "grip",
+     "title": "Grip",
+     "idea": "Page header with the path in it. The order holds everything you can press: the one before, the one after, the way back and the next thing to do.",
+     "good": "For going from one order to the next. The one before, the one after, the way back and the next thing to do all lie around the order.",
+     "least": 348,
+     "room": 528,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "grip",
+     "component": "BreadcrumbsGrip"
+    },
+    {
+     "name": "narrow",
+     "title": "Narrow",
+     "idea": "Page header with the path in it. All 142 orders run together into the 23 you still have to send, and open into this one.",
+     "good": "For working through a list. All orders run together into the ones still waiting, and open into the one you are on.",
+     "least": 348,
+     "room": 528,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "narrow",
+     "component": "BreadcrumbsNarrow"
+    },
+    {
+     "name": "sunrise",
+     "title": "Sunrise",
+     "idea": "Page header with the path in it. Home is the sun on the ground. Every page is one bow above it, and the last bow opens into the page.",
+     "good": "For a page header where the way home must be found without reading. Home is always the same warm spot.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "sunrise",
+     "component": "BreadcrumbsSunrise"
+    },
+    {
+     "name": "slide",
+     "title": "Slide",
+     "idea": "Page header with the path in it. Every page slides out from under the one before. The longest one is the page you are on.",
+     "good": "For a page header where the current page should be the largest piece. The order of pages is clear without separators.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "slide",
+     "component": "BreadcrumbsSlide"
+    },
+    {
+     "name": "bend",
+     "title": "Bend",
+     "idea": "Page header with the path in it. One round block, cut in pieces. The page you are on bends round the pages above it.",
+     "good": "For a page header where the path runs along the top, where people usually look for it.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "bend",
+     "component": "BreadcrumbsBend"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Page header with the path in it. The pages above stand like books on a shelf. The page you are on is the book in your hands.",
+     "good": "For tight places. The pages above stand like books, and four levels need only 240 px of width.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "BreadcrumbsShelf"
+    },
+    {
+     "name": "window",
+     "title": "Window",
+     "idea": "The last piece is a window on the list. The orders before and after yours look in from the sides.",
+     "good": "For moving between items in a list. The reader reaches the next or previous order in one press, without going back.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "window",
+     "component": "BreadcrumbsWindow"
+    },
+    {
+     "name": "drawers",
+     "title": "Drawers",
+     "idea": "Every page above is a drawer. Pull it open and the other pages beside it are inside.",
+     "good": "For moving sideways in a site. Each page above opens to show the pages beside it, without going up first.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "drawers",
+     "component": "BreadcrumbsDrawers"
     }
    ]
   },
@@ -337,6 +585,110 @@
      ]
     },
     {
+     "name": "wheel",
+     "title": "Wheel",
+     "idea": "A round of tabs. The piece you pick opens into its page.",
+     "good": "For tabs where counts matter. The counts are large, and the open piece always points at its page.",
+     "least": 640,
+     "room": 640,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "wheel",
+     "component": "TabsWheel"
+    },
+    {
+     "name": "arc",
+     "title": "Arc",
+     "idea": "The tabs stand over the page like a rainbow. Yours comes down into it.",
+     "good": "For tab names that must stay whole. Each name has its own piece, and it is clear which one holds the page.",
+     "least": 640,
+     "room": 640,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "arc",
+     "component": "TabsArc"
+    },
+    {
+     "name": "stage",
+     "title": "Stage",
+     "idea": "The sheet you pick stands in front. The others step back.",
+     "good": "For pages where the open list needs the most room. The other tabs stay in sight, in order.",
+     "least": 640,
+     "room": 640,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "stage",
+     "component": "TabsStage"
+    },
+    {
+     "name": "tiles",
+     "title": "Tiles",
+     "idea": "Pieces of one block. Yours is the big one, the others show their count.",
+     "good": "For comparing counts across tabs. The reader sees the counts of the other tabs without opening them.",
+     "least": 640,
+     "room": 640,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "tiles",
+     "component": "TabsTiles"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "Every count is a ball in a pocket. Yours opens into the page.",
+     "good": "For readers who expect ordinary tabs. One row on top, and no tab ever moves.",
+     "least": 428,
+     "room": 640,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "TabsPocket"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Loose pills. The one you pick grows together with its page.",
+     "good": "For readers who already know pill buttons. The picked pill grows into its page, so the link is clear.",
+     "least": 640,
+     "room": 640,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "TabsFuse"
+    },
+    {
+     "name": "index",
+     "title": "Index",
+     "idea": "An address book. The tabs stick out at the side, and yours is part of the page.",
+     "good": "For scanning tab names as a list. The tabs stand under each other at the side, like an address book.",
+     "least": 640,
+     "room": 640,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "index",
+     "component": "TabsIndex"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "The other tabs stand like book spines. The one you pick is the book in your hands.",
+     "good": "For places with little height. Tabs and page together can be as low as 222 px.",
+     "least": 640,
+     "room": 640,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "TabsShelf"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "One case with everything inside. The tab you pick opens into the big compartment.",
@@ -356,6 +708,19 @@
       "drawn.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. The water rises round the name you are on.",
+     "good": "For a light look without boxes or frames. The water shape rises round the current tab name.",
+     "least": 640,
+     "room": 640,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "TabsWaves"
     }
    ]
   },
@@ -434,6 +799,162 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "drum",
+     "title": "Drum",
+     "idea": "The steps stand around a drum. The one you are on faces you, the ones that are done have turned away.",
+     "good": "For showing one step at a time without losing the others. Done steps have gone round to the left, the next ones wait on the right.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "drum",
+     "component": "StepsDrum"
+    },
+    {
+     "name": "fan",
+     "title": "Fan",
+     "idea": "Five blades turn on one hub. The step you are on is spread wide, the ones before and after it are closed.",
+     "good": "For showing where an order stands. Every step is one leaf of a fan, and the one you are on is spread wide open.",
+     "least": 460,
+     "room": 460,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fan",
+     "component": "StepsFan"
+    },
+    {
+     "name": "eclipse",
+     "title": "Eclipse",
+     "idea": "Moons. What is done lies behind, what is now lies in front, what is to come is on its way round.",
+     "good": "For showing before, now and next in one look. Each has its own place.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "eclipse",
+     "component": "StepsEclipse"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "What is done sits in the top edge, like eggs in a box. What is next waits in the corner.",
+     "good": "For steps with a lot of content. The current step gets nearly the whole card, and the others stay in sight.",
+     "least": 420,
+     "room": 420,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "StepsPocket"
+    },
+    {
+     "name": "parcel",
+     "title": "Parcel",
+     "idea": "For orders and deliveries only. The parcel itself: what is done is its lid, and the label is stuck on the front.",
+     "good": "For order and delivery progress. The parcel picture tells readers what it is about before they read.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "parcel",
+     "component": "StepsParcel"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A file drawer. The step you are on is the folder that stands open.",
+     "good": "For steps that work like a file drawer, where the current step stands open.",
+     "least": 320,
+     "room": 320,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "StepsFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. Each step is a layer, and the one you are on swells.",
+     "good": "For a light look without boxes. Each step is a layer, and the current one swells.",
+     "least": 300,
+     "room": 320,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "StepsWaves"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Steps stand like book spines, in order. The one you are on is the open book.",
+     "good": "For steps in order side by side, with the current one open like a book.",
+     "least": 460,
+     "room": 460,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "StepsShelf"
+    },
+    {
+     "name": "stairs",
+     "title": "Stairs",
+     "idea": "Every step reaches further than the last. You stand on the light one.",
+     "good": "For progress that should look like climbing. Every step reaches further than the last, and the current one is light.",
+     "least": 300,
+     "room": 320,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "stairs",
+     "component": "StepsStairs"
+    },
+    {
+     "name": "road",
+     "title": "Road",
+     "idea": "One road. Done runs along the top, turns into the step you are on, and turns again into what comes.",
+     "good": "For showing done, current and coming steps along one road.",
+     "least": 460,
+     "room": 460,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "road",
+     "component": "StepsRoad"
+    },
+    {
+     "name": "clock",
+     "title": "Clock",
+     "idea": "It fills up like a clock. The middle belongs to the step you are on.",
+     "good": "For progress that fills up like a clock, with the current step in the middle.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "clock",
+     "component": "StepsClock"
+    },
+    {
+     "name": "column",
+     "title": "Column",
+     "idea": "The column fills up from the top and nothing in it moves. The step you are on opens to the side.",
+     "good": "For steps that should stay still. A column fills from the top and the current step opens to the side.",
+     "least": 420,
+     "room": 420,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "column",
+     "component": "StepsColumn"
     }
    ]
   },
@@ -506,6 +1027,32 @@
      ]
     },
     {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A drawer of folders. The page you are on hangs in front.",
+     "good": "For paging under a table. The current page hangs in front and is joined to the edge of the table.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "PageNumbersFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. One bar that swells where you are.",
+     "good": "For showing how far into a list the reader is. One bar stands for the whole list.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "PageNumbersWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "The page lies in what you have passed, and that lies in the whole list.",
@@ -525,6 +1072,71 @@
       "bar.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "headline",
+     "title": "Headline",
+     "idea": "The orders are the headline. Left and right say what comes when you press.",
+     "good": "For lists where people want to know what comes next. They read which orders follow before pressing.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "headline",
+     "component": "PageNumbersHeadline"
+    },
+    {
+     "name": "days",
+     "title": "Days",
+     "idea": "The bar is a week. Press Tuesday and you are at Tuesday.",
+     "good": "For lists people search by date. They pick a day of the week instead of a page number.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "days",
+     "component": "PageNumbersDays"
+    },
+    {
+     "name": "slide",
+     "title": "Slide",
+     "idea": "One bar, as long as the list. Take the light piece and pull it to where you want to be.",
+     "good": "For lists of any length. The reader drags one piece to the place they want, with 2 pages or 240.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "slide",
+     "component": "PageNumbersSlide"
+    },
+    {
+     "name": "ruler",
+     "title": "Ruler",
+     "idea": "A ruler with the order numbers on it. Press near the number you look for.",
+     "good": "For lists where people know the order number they want. They press near it and need no page number.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ruler",
+     "component": "PageNumbersRuler"
+    },
+    {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "Your page is a sheet with its corner turned up. The next page already shows.",
+     "good": "For a preview of the next page. It shows under the turned corner of the current one.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "PageNumbersCorner"
     }
    ]
   },
@@ -607,6 +1219,97 @@
      ]
     },
     {
+     "name": "ball",
+     "title": "Ball",
+     "idea": "The open section is the large sheet. The closed ones wait as one ball in its corner.",
+     "good": "For one section that matters now and a few that wait. The closed ones form a ball in its corner and change places with it.",
+     "least": 440,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ball",
+     "component": "AccordionBall"
+    },
+    {
+     "name": "barrel",
+     "title": "Barrel",
+     "idea": "One round column of slabs. The one you press grows, and those above it lift off.",
+     "good": "For sections in a fixed order on a narrow card. They are the slabs of one round column, and the open one grows.",
+     "least": 300,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "barrel",
+     "component": "AccordionBarrel"
+    },
+    {
+     "name": "swirl",
+     "title": "Swirl",
+     "idea": "Blades round one point. Press one, and the swirl turns until it is the wide one.",
+     "good": "For a card that should be remembered. The sections turn round one point until the pressed one is the wide one.",
+     "least": 440,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "swirl",
+     "component": "AccordionSwirl"
+    },
+    {
+     "name": "arch",
+     "title": "Arch",
+     "idea": "Four stones make one arch over one room. The stone you press opens into the room and puts its answer there. Needs a card of 440 px or wider.",
+     "good": "For seeing all sections at once and where the open one belongs.",
+     "least": 440,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "arch",
+     "component": "AccordionArch"
+    },
+    {
+     "name": "gallery",
+     "title": "Gallery",
+     "idea": "Every answer hangs on the wall in large letters. The one you press grows into the panel beside it, and nothing else moves.",
+     "good": "For sections whose answers should be read without opening them. The open one joins its text into one shape.",
+     "least": 300,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "gallery",
+     "component": "AccordionGallery"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A file drawer. The folder you open comes to the front of its tab.",
+     "good": "For sections that work like a file drawer. The folder you open comes to the front.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "AccordionFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. Each section is a layer, and the open one swells.",
+     "good": "For a light look without boxes. Each section is a layer, and the open one swells.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "AccordionWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "Each section sits inside the one before it. Opening makes room between two walls.",
@@ -626,6 +1329,58 @@
       "drawn.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Closed sections stand like book spines. The open one is the book in your hands.",
+     "good": "For closed sections that stand side by side like books, with the open one in the reader's hands.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "AccordionShelf"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "Each edge dips to hold its own button, so you always see where to press.",
+     "good": "For a clear place to press. Each section edge dips to hold its own button.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "AccordionPocket"
+    },
+    {
+     "name": "stack",
+     "title": "Stack",
+     "idea": "A pile of sheets with the open one in front. The further away, the further back.",
+     "good": "For a pile of sheets with the open one in front and the others further back.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "stack",
+     "component": "AccordionStack"
+    },
+    {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "Four corners of one square. The open one takes the room, the others stay readable.",
+     "good": "For four sections of equal weight. The open one takes the room, and the others stay readable.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "AccordionCorner"
     }
    ]
   },
@@ -701,6 +1456,20 @@
      ]
     },
     {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A drawer with a tab for the search and one for every filter. The orders lie in it.",
+     "good": "For keeping every filter in sight and one press away, each with its own tab.",
+     "least": 808,
+     "room": 808,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "SearchFolders",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "Every filter is a wall round the orders it lets through.",
@@ -721,6 +1490,76 @@
       "line.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fold",
+     "title": "Fold",
+     "idea": "A sheet of paper. What is on lies flat, what you can add is still folded, and orders that do not match are folded away.",
+     "good": "For telling active filters from available ones without reading. Flat means on, folded means off.",
+     "least": 808,
+     "room": 808,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fold",
+     "component": "SearchFold",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "A filter melts into the search. What you can add is still a drop of its own.",
+     "good": "For showing search and active filters as one body: this is what the reader is looking at now.",
+     "least": 808,
+     "room": 808,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "SearchFuse",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "idea": "The field is lit as far as there are orders left. Three of twelve light a quarter of it.",
+     "good": "For showing how much each filter removes. The search field lights up as far as rows remain.",
+     "least": 808,
+     "room": 808,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "level",
+     "component": "SearchLevel",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "column",
+     "title": "Column",
+     "idea": "A filter stands on the column it filters. Switched on, it runs down through the orders.",
+     "good": "For tables where each filter belongs to a column. The filters form the table head and never move.",
+     "least": 808,
+     "room": 808,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "column",
+     "component": "SearchColumn",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "headline",
+     "title": "Headline",
+     "idea": "You read the search as one line of large words. The only box is the one you type in.",
+     "good": "For screens read from a distance. One line of large words says what the list shows.",
+     "least": 808,
+     "room": 808,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "headline",
+     "component": "SearchHeadline",
+     "shape": "<Record<string, unknown>>"
     }
    ]
   },
@@ -791,6 +1630,84 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "dial",
+     "title": "Dial",
+     "idea": "Rings you turn until your question stands at the top. Every other answer stays in sight, with how many orders it has.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "dial",
+     "component": "FilterBarDial",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "overlap",
+     "title": "Overlap",
+     "idea": "Each filter is a round field with its orders in it. Where all of them lie on each other is your answer.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "overlap",
+     "component": "FilterBarOverlap",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "stream",
+     "title": "Stream",
+     "idea": "All orders flow in from the left. Each filter lets fewer through, and those that are left run on into the list.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "stream",
+     "component": "FilterBarStream",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "One chain of round pieces. A filter is a piece, and the more orders it leaves, the larger it is.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "FilterBarFuse",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "views",
+     "title": "Views",
+     "idea": "You choose in a picture, not in a list. What you keep stands out, and each picture shows how much that is.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "views",
+     "component": "FilterBarViews",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Everything you can filter on is a book. The more orders it lets through, the higher it is, and the one you take out shows its own picture.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "FilterBarShelf",
+     "shape": "<Record<string, unknown>>"
     },
     {
      "name": "nest",
@@ -905,6 +1822,136 @@
      ]
     },
     {
+     "name": "knob",
+     "title": "Knob",
+     "idea": "Turn the knob for the price, pull the level for the stock, or simply type.",
+     "good": "For a price and a count that people like to try out. Turn the knob, pull the level, or type.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "knob",
+     "component": "FormKnob"
+    },
+    {
+     "name": "stretch",
+     "title": "Stretch",
+     "idea": "A sheet as high as the price and as wide as the stock. Pull its corner, or type.",
+     "good": "For seeing what two numbers come to. The sheet is as high as the price and as wide as the stock, and one corner sets both.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "stretch",
+     "component": "FormStretch"
+    },
+    {
+     "name": "swell",
+     "title": "Swell",
+     "idea": "Four answers in one round body. The one you type in swells, the next one to fill in is coral.",
+     "good": "For a short form that shows what is missing. The question you are in grows, and the next empty one is coral.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "swell",
+     "component": "FormSwell"
+    },
+    {
+     "name": "window",
+     "title": "Window",
+     "idea": "The name in large letters over the window, the price round in the middle. Every pane you fill in grows on to it.",
+     "good": "For a short product form. The name and the price stand out, and each answer joins the others as it is filled in.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "window",
+     "component": "FormWindow"
+    },
+    {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "A square cut in four. The cut moves to give you room, and closes between the fields that are filled in.",
+     "good": "For four questions where the current one should be the largest thing on the card. The answered ones close up to one square.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "FormCorner"
+    },
+    {
+     "name": "clover",
+     "title": "Clover",
+     "idea": "Four leaves. A filled one grows on to the round middle, which counts them.",
+     "good": "For four questions with visible progress. Each answer joins the round middle, which counts them.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "clover",
+     "component": "FormClover"
+    },
+    {
+     "name": "drum",
+     "title": "Drum",
+     "idea": "Four bands. The filled ones close up to one drum, the empty one lies loose in its place.",
+     "good": "For forms read from top to bottom, with each name on the left and its answer on the right. The answered rows close up to one shape.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "drum",
+     "component": "FormDrum"
+    },
+    {
+     "name": "hand",
+     "title": "Hand",
+     "idea": "A hand of cards. The question you are on comes to the front.",
+     "good": "For a form shown like a hand of cards, with the current question in front.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "hand",
+     "component": "FormHand"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Answers stand like book spines. The question you are on opens wide.",
+     "good": "For a form where answers stand like books and the current question opens wide.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "FormShelf"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "Each question is a folder. The one you open slides out from the pile.",
+     "good": "For a form where each question is a folder that slides out when opened.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "FormFolders"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "Each question sits inside the one before it.",
@@ -924,6 +1971,71 @@
       "shared.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. Each question is a layer, and the one you are on swells.",
+     "good": "For a light form without boxes, where the current question swells.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "FormWaves"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Answered questions grow into each other. A finished form is one shape.",
+     "good": "For showing progress by shape. Answered questions grow together, and a finished form is one shape.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "FormFuse"
+    },
+    {
+     "name": "puzzle",
+     "title": "Puzzle",
+     "idea": "An answered question clicks into its neighbours. A gap means it is not done.",
+     "good": "For spotting unanswered questions. Answered ones click together, and a gap means not done.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "puzzle",
+     "component": "FormPuzzle"
+    },
+    {
+     "name": "ring",
+     "title": "Ring",
+     "idea": "One place to type, in the middle. Four answers close the ring around it.",
+     "good": "For four questions with one place to type. The answers close a ring around it.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ring",
+     "component": "FormRing"
+    },
+    {
+     "name": "river",
+     "title": "River",
+     "idea": "One band runs through the whole form. It fills as far as you have got.",
+     "good": "For showing how far the reader is. One band runs through the form and fills up.",
+     "least": 480,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "river",
+     "component": "FormRiver"
     }
    ]
   },
@@ -996,6 +2108,32 @@
      ]
     },
     {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "Every choice is a tab in one file drawer. Yours is the deep one.",
+     "good": "For a list where each choice should have its own place. The tabs step to the right.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "DropdownFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. Each choice is a layer, and yours is the deep one.",
+     "good": "For a light list without lines or gaps to read past. The chosen item is the dark layer.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "DropdownWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "A box in a box. The other choices lie inside, yours is part of the box itself.",
@@ -1015,6 +2153,84 @@
       "piece.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fold",
+     "title": "Fold",
+     "idea": "A paper leaflet. Closed it is folded flat, open it folds out.",
+     "good": "For lists where the eye should stay on its line. The folds make natural stripes.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fold",
+     "component": "DropdownFold"
+    },
+    {
+     "name": "stack",
+     "title": "Stack",
+     "idea": "A pile of sheets with your choice on top. The others slide out from behind it.",
+     "good": "For a list where items near your choice are wide and far ones are narrow.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "stack",
+     "component": "DropdownStack"
+    },
+    {
+     "name": "beside",
+     "title": "Beside",
+     "idea": "The list opens next to the field, and your choice stays joined to it.",
+     "good": "For keeping the question in view. The list opens beside the field, left of the answers.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "beside",
+     "component": "DropdownBeside"
+    },
+    {
+     "name": "tiles",
+     "title": "Tiles",
+     "idea": "One block cut into pieces. Every choice is one short move away.",
+     "good": "For quick choosing with the mouse. Two columns keep every choice a short move away.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "tiles",
+     "component": "DropdownTiles"
+    },
+    {
+     "name": "river",
+     "title": "River",
+     "idea": "One band runs through every choice. The deep stretch is where the order is now.",
+     "good": "For choices that follow each other, such as the stages of an order.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "river",
+     "component": "DropdownRiver"
+    },
+    {
+     "name": "headline",
+     "title": "Headline",
+     "idea": "The words are the design. No box until you open it.",
+     "good": "For screens read from a distance. The words are large and there is no box until opened.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "headline",
+     "component": "DropdownHeadline"
     }
    ]
   },
@@ -1102,6 +2318,58 @@
      ]
     },
     {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Every week is a book. The one you are in stands open, with its days written out.",
+     "good": "For long date ranges. Weeks show as books, and the current one opens with its days written out.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "DateShelf"
+    },
+    {
+     "name": "lift",
+     "title": "Lift",
+     "idea": "The weeks you choose come forward and get large.",
+     "good": "For making the chosen dates the largest thing in the calendar.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lift",
+     "component": "DateLift"
+    },
+    {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "A square cut in four. The part you fill in takes the room.",
+     "good": "For ranges with a time. Start, end and time stand large, and the start says how far away it is.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "DateCorner"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. Every week is a wave, and the days you choose are deep water.",
+     "good": "For date ranges that should read as one band, with no lines between the days.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "DateWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "A box in a box. The field holds the month, the month holds your days, your days hold the day you are on.",
@@ -1123,6 +2391,45 @@
       "shared.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "joined",
+     "title": "Joined",
+     "idea": "The part you fill in runs down into its own page.",
+     "good": "For making clear whether the reader is choosing the start, the end or the time.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "joined",
+     "component": "DateJoined"
+    },
+    {
+     "name": "pad",
+     "title": "Pad",
+     "idea": "A pad of months. The one before looks out at the top, the one after at the bottom.",
+     "good": "For ranges across nearby months. The months before and after are named and easy to press.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pad",
+     "component": "DatePad"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Every week is a pill. The days you choose run together into one.",
+     "good": "For ranges over several weeks. Each week is separate, and a range still reads as one piece.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "DateFuse"
     }
    ]
   },
@@ -1195,6 +2502,58 @@
      ]
     },
     {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "One square cut up. A piece you pick loses the gap to the money and becomes one shape with it. For 2 to 6 items, on a narrow card up to 4.",
+     "good": "For picking from a few priced items. What is picked grows together, and the total sits in the last corner.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "ChoiceCorner"
+    },
+    {
+     "name": "niche",
+     "title": "Niche",
+     "idea": "One block with the money. What you leave out is a niche in it, what you pick closes its niche. For 2 to 6 items, best with 3.",
+     "good": "For a few priced items side by side. A picked item joins the wall behind it, the others stay in their own arches.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "niche",
+     "component": "ChoiceNiche"
+    },
+    {
+     "name": "rise",
+     "title": "Rise",
+     "idea": "Coins over a bar of money. A coin you pick grows together with the bar. For 2 to 6 items, on a narrow card up to 4.",
+     "good": "For showing how each picked price adds to the total. A picked round grows out of the total bar.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "rise",
+     "component": "ChoiceRise"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "What you pick grows together with the money. The rest stays loose.",
+     "good": "For showing what adds to the total. A picked price moves into the money column.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "ChoiceFuse"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "A case. Every item has a compartment of its own.",
@@ -1215,6 +2574,32 @@
       "rows.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "Still water is flat. What you pick makes waves.",
+     "good": "For showing picked items by shape: they make waves, the others stay flat.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "ChoiceWaves"
+    },
+    {
+     "name": "headline",
+     "title": "Headline",
+     "idea": "Big words. What you pick reaches all the way to its price.",
+     "good": "For large, easy words. A picked item reaches all the way to its price.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "headline",
+     "component": "ChoiceHeadline"
     }
    ]
   },
@@ -1285,6 +2670,97 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "glide",
+     "title": "Glide",
+     "idea": "The whole row is the switch. A round disc slides across.",
+     "good": "For a settings list where the whole row switches. A tick means on, an empty place means off.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "glide",
+     "component": "SwitchGlide"
+    },
+    {
+     "name": "tiles",
+     "title": "Tiles",
+     "idea": "Like the light controls at home. A tile that is on is deep blue.",
+     "good": "For quick, large switches. A tile that is on is deep blue, so they are easy to count.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "tiles",
+     "component": "SwitchTiles"
+    },
+    {
+     "name": "sides",
+     "title": "Sides",
+     "idea": "Two sides, Off and On. A press moves the message over.",
+     "good": "For seeing everything that is on in one place. Settings move between an Off side and an On side.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "sides",
+     "component": "SwitchSides"
+    },
+    {
+     "name": "comb",
+     "title": "Comb",
+     "idea": "Two posts. Every message hangs on Off or on On.",
+     "good": "For long lists where rows must not be mixed up. Each line starts at its On or Off post.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "comb",
+     "component": "SwitchComb"
+    },
+    {
+     "name": "neck",
+     "title": "Neck",
+     "idea": "A big round knob that flows into its bar.",
+     "good": "For a familiar switch at a much larger size, with the setting's icon in the knob.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "neck",
+     "component": "SwitchNeck"
+    },
+    {
+     "name": "rocker",
+     "title": "Rocker",
+     "idea": "A wall switch. One side is pressed in.",
+     "good": "For a switch like a wall switch, which everybody knows. The pressed side is the active one.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "rocker",
+     "component": "SwitchRocker"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "One block. A round knob sits in a pocket at the left or the right edge.",
+     "good": "For a calm single block. The knob at the left or right edge alone shows the state.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "SwitchPocket"
     }
    ]
   },
@@ -1361,6 +2837,123 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "snail",
+     "title": "Snail",
+     "idea": "The orders grow round the answer, each as large as its amount. Two grips hold the ones you want.",
+     "good": "For choosing a range when the size of each order matters. Every order is a leaf as large as its amount, and the number stands in the middle.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "snail",
+     "component": "SliderSnail"
+    },
+    {
+     "name": "drum",
+     "title": "Drum",
+     "idea": "High amounts at the top. Your layer lies between two rings.",
+     "good": "For amounts where high should be up and low down, like a gauge.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "drum",
+     "component": "SliderDrum"
+    },
+    {
+     "name": "rainbow",
+     "title": "Rainbow",
+     "idea": "Every order is an arch. The two thick ones are your handles.",
+     "good": "For choosing a range order by order. Every order has the same room and is easy to take.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "rainbow",
+     "component": "SliderRainbow"
+    },
+    {
+     "name": "spread",
+     "title": "Spread",
+     "idea": "The bar stands upright. Your part opens into the panel.",
+     "good": "For a range where bar, amounts and result should be one piece.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "spread",
+     "component": "SliderSpread"
+    },
+    {
+     "name": "arc",
+     "title": "Arc",
+     "idea": "A half ring with the answer in the middle.",
+     "good": "For putting the result in large type in the middle, with a longer track than a straight slider.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "arc",
+     "component": "SliderArc"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "Round handles sit in pockets in the edge of the bar.",
+     "good": "For handles that are easy to see and to take.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "SliderPocket"
+    },
+    {
+     "name": "fold",
+     "title": "Fold",
+     "idea": "A paper screen. The stretch lies flat, the rest zigzags.",
+     "good": "For seeing at a glance what is left out. The chosen stretch lies flat, the rest zigzags.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fold",
+     "component": "SliderFold"
+    },
+    {
+     "name": "headline",
+     "title": "Headline",
+     "idea": "The two amounts are the biggest thing on the card.",
+     "good": "For typing amounts and easy reading. The two amounts are the largest thing on the card.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "headline",
+     "component": "SliderHeadline"
+    },
+    {
+     "name": "grip",
+     "title": "Grip",
+     "idea": "You hold the amount itself.",
+     "good": "For dragging without looking elsewhere. The number is on the handle, and you can press it to type.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "grip",
+     "component": "SliderGrip"
     }
    ]
   },
@@ -1436,6 +3029,71 @@
      ]
     },
     {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Every tag that is on is a board on the same wall, as long as its name. What you can add fills the room beside it.",
+     "good": "For reading what is on from across the desk. Chosen tags form one wall, with the tags you can add beside it.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "TagsShelf"
+    },
+    {
+     "name": "quilt",
+     "title": "Quilt",
+     "idea": "Patches above and below the field. A patch that is on is sewn to the field and to its neighbours, and it stays where it is.",
+     "good": "For tags that should stay in place when you add or remove one you can see.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "quilt",
+     "component": "TagsQuilt"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "A pocket with the field in its opening. What you add drops in, what you could add lies outside.",
+     "good": "For keeping chosen and available tags in two places, with the chosen names large.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "TagsPocket"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A drawer of folders. You type on the front one, and every tag sticks out under it.",
+     "good": "For tags that should stay where they are and only change colour. The field on top never moves.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "TagsFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "Three layers: the one you type in, what is on, and what you can add.",
+     "good": "For separating chosen tags from available ones by place, so nobody has to compare colours.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "TagsWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "A box in a box in a box. What is on lies inside the field, what you can add lies inside that.",
@@ -1455,6 +3113,58 @@
       "pieces.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fold",
+     "title": "Fold",
+     "idea": "A leaflet. Every line of tags is one more leaf.",
+     "good": "For several lines of tags. Each line is its own leaf, which keeps the eye on it.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fold",
+     "component": "TagsFold"
+    },
+    {
+     "name": "bend",
+     "title": "Bend",
+     "idea": "One block you read like text. It is deep up to the last tag you added, then it turns pale.",
+     "good": "For seeing in one look how far the chosen tags go. They read like text in one block.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "bend",
+     "component": "TagsBend"
+    },
+    {
+     "name": "sides",
+     "title": "Sides",
+     "idea": "One block with two sides. On the left what is on, on the right what you can add. Each is as long as its list.",
+     "good": "For chosen tags on the left and a one-per-line list of suggestions on the right.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "sides",
+     "component": "TagsSides"
+    },
+    {
+     "name": "keys",
+     "title": "Keys",
+     "idea": "A row of keys. What is on is pressed down.",
+     "good": "For showing on and off by shape as well as colour. Chosen tags look like pressed keys.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "keys",
+     "component": "TagsKeys"
     }
    ]
   },
@@ -1537,6 +3247,136 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "patch",
+     "title": "Patch",
+     "idea": "The photos are the card, edge to edge. Press one and the borders give way to it.",
+     "good": "For product photos that people should see large. They fill the card from edge to edge, and the one you press gets the most room.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "patch",
+     "component": "UploadPatch"
+    },
+    {
+     "name": "iris",
+     "title": "Iris",
+     "idea": "The opening of a lens. The photos are its blades, and you look through at one of them.",
+     "good": "For looking at one photo at a time. It stands in the middle like in a lens, and the others are the blades around it.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "iris",
+     "component": "UploadIris"
+    },
+    {
+     "name": "stage",
+     "title": "Stage",
+     "idea": "Every photo has its row. The one you pick opens into one shape with it, large, with its share and a bar.",
+     "good": "For following one photo closely. The one you pick opens large, with its name and its share or size.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "stage",
+     "component": "UploadStage"
+    },
+    {
+     "name": "wall",
+     "title": "Wall",
+     "idea": "What is in is wall. What is not is a loose brick, and a bar in it fills as the photo comes in.",
+     "good": "For seeing all six places at once. What is in becomes one wall, and what is not stands loose.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "wall",
+     "component": "UploadWall"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "What is in is one piece with the shelf. What is too big sticks out over the others. The one that needs you is open.",
+     "good": "For fixing failed uploads. A failed photo opens by itself, with a button to replace it.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "UploadShelf"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "Each photo is a layer. The calm water below is where you drop.",
+     "good": "For showing free space by shape. The water left is the room left.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "UploadWaves"
+    },
+    {
+     "name": "fold",
+     "title": "Fold",
+     "idea": "A map folded in six. Every photo lies on its own panel.",
+     "good": "For showing all six places before any photo is added.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fold",
+     "component": "UploadFold"
+    },
+    {
+     "name": "ribbon",
+     "title": "Ribbon",
+     "idea": "One ribbon. It fills from the start, and you drop on what is still pale.",
+     "good": "For photos where order matters. One ribbon runs from the first to the last.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ribbon",
+     "component": "UploadRibbon"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "What is in grows together. A photo that failed stays loose.",
+     "good": "For spotting problems. Finished photos grow together, and a failed one stays loose.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "UploadFuse"
+    },
+    {
+     "name": "pile",
+     "title": "Pile",
+     "idea": "Photos land on the pile. The air above them is where you drop.",
+     "good": "For adding photos in turn. Each new one drops in from above, onto the others.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pile",
+     "component": "UploadPile"
     }
    ]
   },
@@ -1608,6 +3448,90 @@
       "table.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "rooms",
+     "title": "Rooms",
+     "idea": "Areas are rooms on one hall. A door is as wide, and she comes in as far, as she may do things there.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "rooms",
+     "component": "AccessRooms"
+    },
+    {
+     "name": "key",
+     "title": "Key",
+     "idea": "Her rights are the teeth of a key. The higher the tooth, the more she may do. Everybody has a small key below.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "key",
+     "component": "AccessKey"
+    },
+    {
+     "name": "stream",
+     "title": "Stream",
+     "idea": "Streams run from her to the areas, and from the people to the area. Each step makes a stream thicker.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "stream",
+     "component": "AccessStream"
+    },
+    {
+     "name": "petals",
+     "title": "Petals",
+     "idea": "Eight areas round the person, a petal reaches as far out as she may go. The area you ask about opens into a panel.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "petals",
+     "component": "AccessPetals"
+    },
+    {
+     "name": "stairs",
+     "title": "Stairs",
+     "idea": "Her areas climb from the left, the people of one area from the right. Each stands on the step it has.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "stairs",
+     "component": "AccessStairs"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "An area is a book, as tall as the number of people who get in. Those she may use have grown into her board.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "AccessShelf"
+    },
+    {
+     "name": "cross",
+     "title": "Cross",
+     "idea": "Her column and the row of the area are one shape, the answer stands where they meet.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "cross",
+     "component": "AccessCross"
     }
    ]
   },
@@ -1676,6 +3600,71 @@
      ]
     },
     {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "One block, cut in four. The main action is the large piece, and Undo is cut off its end.",
+     "good": "For a main action that must be easy to hit, with Undo cut from its end.",
+     "least": 528,
+     "room": 528,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "ButtonCorner"
+    },
+    {
+     "name": "horizon",
+     "title": "Horizon",
+     "idea": "Layers of land. The main action is the ground you stand on, and the round button rests above the highest wave.",
+     "good": "For wide buttons that are hard to miss at the bottom of a card.",
+     "least": 528,
+     "room": 528,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "horizon",
+     "component": "ButtonHorizon"
+    },
+    {
+     "name": "arc",
+     "title": "Arc",
+     "idea": "A quarter of a dial in the corner of the card. The main action is its middle, and the light turns like a hand.",
+     "good": "For actions a thumb can reach from one corner. In wide cards it stands beside the text.",
+     "least": 528,
+     "room": 528,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "arc",
+     "component": "ButtonArc"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Pills grown together. The neck runs along the main one and pinches Undo off its end.",
+     "good": "For buttons that belong together while each keeps its own outline.",
+     "least": 528,
+     "room": 528,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "ButtonFuse"
+    },
+    {
+     "name": "hook",
+     "title": "Hook",
+     "idea": "The main button bends round the others. The bend at its end becomes Undo.",
+     "good": "For narrow cards. The main button bends round the others and holds the set together.",
+     "least": 528,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "hook",
+     "component": "ButtonHook"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "The main button is the case. Every next one lies inside the one before it.",
@@ -1696,6 +3685,32 @@
       "sizes.ts",
       "nest.css"
      ]
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "The big ones make room for a round one where they meet. Undo is the fourth piece round it.",
+     "good": "For four actions close together, none of them small. It also suits narrow cards.",
+     "least": 528,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "ButtonPocket"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "One bar, cut by waves. The wave runs through while it works and stops in front of Undo.",
+     "good": "For a set of actions that reads as one bar, with a wave that moves while working.",
+     "least": 528,
+     "room": 528,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "ButtonWaves"
     }
    ]
   },
@@ -1770,6 +3785,58 @@
      ]
     },
     {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "A block cut into tiles. Every action is a large tile with its icon.",
+     "good": "For large targets found by icon and place. Cancel order is a wide tile, apart from the rest.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "MenuCorner"
+    },
+    {
+     "name": "rail",
+     "title": "Rail",
+     "idea": "The icons stand on a rail. The line you are on grows out of it.",
+     "good": "For running the eye down the icons without losing the current line.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "rail",
+     "component": "MenuRail"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A folder. The button you press is its tab. Cancel order is a folder of its own behind it.",
+     "good": "For keeping button and menu as one piece, with Cancel order clearly apart.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "MenuFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "One block, cut once by a wave. What lies behind the cut cannot be taken back.",
+     "good": "For marking the one action that cannot be undone. It is the only cut in the block.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "MenuWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "The order is the case. Its actions lie inside it, Cancel order in a box of its own.",
@@ -1790,6 +3857,19 @@
       "block.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Grown together. One neck holds the menu to its order, a second one holds Cancel order.",
+     "good": "For showing which item the menu belongs to. A neck joins them, and Cancel order hangs apart.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "MenuFuse"
     }
    ]
   },
@@ -1857,6 +3937,90 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "bend",
+     "title": "Bend",
+     "idea": "One field cut into pieces that lock together. Each stage is one piece, as large as it has cards.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "bend",
+     "component": "BoardBend"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "The stages are books on a shelf. Two stand open, the one you work in and the next. The others stay slim and show a face for every card.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "BoardShelf"
+    },
+    {
+     "name": "stream",
+     "title": "Stream",
+     "idea": "One broad stream from left to right, as thick as there are cards in each stage. Where it is thick, work is waiting.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "stream",
+     "component": "BoardStream"
+    },
+    {
+     "name": "domes",
+     "title": "Domes",
+     "idea": "Every stage is a pile under a round roof. A tall pile is a lot of money.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "domes",
+     "component": "BoardDomes"
+    },
+    {
+     "name": "wallet",
+     "title": "Wallet",
+     "idea": "Four pockets side by side with the cards sticking out at the top. The further they stick out, the more there are.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "wallet",
+     "component": "BoardWallet"
+    },
+    {
+     "name": "arc",
+     "title": "Arc",
+     "idea": "The whole board is one half ring. Each stage is a piece of it, as long as it has cards, and every card is a face on it. The one you are on lies large in the middle.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "arc",
+     "component": "BoardArc"
+    },
+    {
+     "name": "index",
+     "title": "Index",
+     "idea": "The stages stand at the left as one column, each as high as it has cards. The open one runs into the sheet with its cards. You drop a card on the column.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "index",
+     "component": "BoardIndex"
     }
    ]
   },
@@ -1925,6 +4089,45 @@
      ]
     },
     {
+     "name": "posts",
+     "title": "Posts",
+     "idea": "Four columns come up through one plate, and the plate is yesterday.",
+     "good": "For seeing at once which figures beat yesterday. A column that stands above the plate did better, and one below it did worse.",
+     "least": 700,
+     "room": 700,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "posts",
+     "component": "StatPosts"
+    },
+    {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "One block, cut in four. Revenue is the large piece, and its layers are the sales channels.",
+     "good": "For showing which figure matters most. The large revenue piece also splits it by sales channel.",
+     "least": 700,
+     "room": 700,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "StatCorner"
+    },
+    {
+     "name": "horizon",
+     "title": "Horizon",
+     "idea": "Every card is a small landscape, and the icon is its sun.",
+     "good": "For four cards that look like one series, with each icon placed in its chart.",
+     "least": 700,
+     "room": 700,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "horizon",
+     "component": "StatHorizon"
+    },
+    {
      "name": "drums",
      "title": "Drums",
      "idea": "Coins for revenue, parcels for orders, a road for the average, and a glass that is full at the target.",
@@ -1943,6 +4146,58 @@
       "charts.css",
       "drums.css"
      ]
+    },
+    {
+     "name": "spines",
+     "title": "Spines",
+     "idea": "One figure lies open, the others stand beside it like books. A press opens another.",
+     "good": "For keeping four figures in sight while one has room to name each day.",
+     "least": 700,
+     "room": 700,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "spines",
+     "component": "StatSpines"
+    },
+    {
+     "name": "index",
+     "title": "Index",
+     "idea": "The figures stand in a column, and the open one grows into a wide chart. A press opens another.",
+     "good": "For the widest chart, with sales channels by name. The other figures stand in a column.",
+     "least": 700,
+     "room": 700,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "index",
+     "component": "StatIndex"
+    },
+    {
+     "name": "slide",
+     "title": "Slide",
+     "idea": "Big round cards, each lying on the next.",
+     "good": "For a low row of round cards read from left to right.",
+     "least": 700,
+     "room": 700,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "slide",
+     "component": "StatSlide"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Revenue is orders times average order value, so these three grow together. Return rate stands apart.",
+     "good": "For showing why revenue moved: more orders, or more money in each order.",
+     "least": 700,
+     "room": 700,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "StatFuse"
     }
    ]
   },
@@ -2013,6 +4268,32 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "lap",
+     "title": "Lap",
+     "idea": "One full turn is all of yesterday. Today closes the ring and runs on in coral.",
+     "good": "For one figure against all of yesterday. A closed ring means today has caught up, and coral is the lead.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lap",
+     "component": "StatOneLap"
+    },
+    {
+     "name": "snowball",
+     "title": "Snowball",
+     "idea": "The day grows as it rolls on. Each ball is all the money up to that hour.",
+     "good": "For showing how a day built up to its figure. The area of each ball is all the money up to that hour.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "snowball",
+     "component": "StatOneSnowball"
     }
    ]
   },
@@ -2083,6 +4364,19 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "swell",
+     "title": "Swell",
+     "idea": "The round edge is last week. Days that brought more swell out over it, days that brought less bite into it.",
+     "good": "For seeing at once which days beat last week. What swells out brought more, and coral bites in where a day brought less.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "swell",
+     "component": "StatVersusSwell"
     }
    ]
   },
@@ -2153,6 +4447,19 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "ahead",
+     "title": "Ahead",
+     "idea": "The month is one plate of days, and every day is an equal part of the goal. What the money covers runs ahead of today, or stays behind it.",
+     "good": "For seeing how many days ahead of the goal you are, or behind it. Press a day to read what is due by then.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ahead",
+     "component": "StatGoalAhead"
     }
    ]
   },
@@ -2232,6 +4539,32 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "turn",
+     "title": "Turn",
+     "idea": "One turn is one hour. Every order opens a chamber, and the chamber grows until the next order comes.",
+     "good": "For seeing how regularly orders come in. A large chamber is a long wait.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "turn",
+     "component": "StatLiveTurn"
+    },
+    {
+     "name": "deck",
+     "title": "Deck",
+     "idea": "Every order lies under the one that came after it. What looks out is the time in between.",
+     "good": "For one large number, with the orders of the last hour as joined sheets beside it.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "deck",
+     "component": "StatLiveDeck"
     }
    ]
   },
@@ -2309,6 +4642,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "shell",
+     "title": "Shell",
+     "idea": "Chambers of one shell, the largest channel opens it and the smallest closes it.",
+     "good": "For one figure and its shares in a round shape. The area of each chamber shows its share.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "shell",
+     "component": "MadeOfShell"
+    },
+    {
+     "name": "sway",
+     "title": "Sway",
+     "idea": "One slab of bodies that lie on each other, each name written along its own curve.",
+     "good": "For one figure and its shares side by side, each name written along its own curve.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "sway",
+     "component": "MadeOfSway"
+    },
+    {
+     "name": "wheel",
+     "title": "Wheel",
+     "idea": "The whole card is cut up around the figure. Press a piece and it runs into the middle.",
+     "good": "For a card that is all colour: the figure in the middle, its shares around it.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "wheel",
+     "component": "MadeOfWheel"
     }
    ]
   },
@@ -2379,6 +4751,19 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "socket",
+     "title": "Socket",
+     "idea": "All that is well lies flat in one quiet card. What needs you has come up out of its place.",
+     "good": "For seeing in one look whether you have to do something. What needs you has come up out of its place, with its button.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "socket",
+     "component": "StatWellSocket"
     }
    ]
   },
@@ -2467,6 +4852,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "cells",
+     "title": "Cells",
+     "idea": "Ten cells pressed into one plate, the important ones larger. A press lets one swell, and the others give way.",
+     "good": "For all figures of a day in one card, with the most important one largest.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cells",
+     "component": "StatManyCells"
+    },
+    {
+     "name": "braid",
+     "title": "Braid",
+     "idea": "Two rows that lean into each other. A press gives one more room, in its own row and out of the other.",
+     "good": "For ten figures that are read in order, row by row, in a calm shape.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "braid",
+     "component": "StatManyBraid"
+    },
+    {
+     "name": "lens",
+     "title": "Lens",
+     "idea": "One figure stands large in the middle, nine turn around it. A press brings another one into the middle.",
+     "good": "For one figure that everybody should see from afar, with the others around it.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lens",
+     "component": "StatManyLens"
     }
    ]
   },
@@ -2548,6 +4972,71 @@
      ]
     },
     {
+     "name": "fan",
+     "title": "Fan",
+     "idea": "The week opens like a fan out of the corner, one blade for each day.",
+     "good": "For a week at a glance, with the amount of the chosen day large in the corner.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fan",
+     "component": "BarFan"
+    },
+    {
+     "name": "spool",
+     "title": "Spool",
+     "idea": "The week as one turned body. The wider and darker, the better.",
+     "good": "For reading every day with its full amount, on blocks as wide as the amount.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "spool",
+     "component": "BarSpool"
+    },
+    {
+     "name": "carousel",
+     "title": "Carousel",
+     "idea": "Seven columns on a round plate. A press turns the day to the front.",
+     "good": "For looking at one day at a time. A press turns that day to the front.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "carousel",
+     "component": "BarCarousel"
+    },
+    {
+     "name": "arena",
+     "title": "Arena",
+     "idea": "The week stands around its figure as a curved wall.",
+     "good": "For one large amount with the whole week standing around it.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "arena",
+     "component": "BarArena"
+    },
+    {
+     "name": "sweep",
+     "title": "Sweep",
+     "idea": "Seven strips cross the floor and climb the wall as high as the day.",
+     "good": "For comparing days side by side, each bar running out to its name at the edge.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "sweep",
+     "component": "BarSweep"
+    },
+    {
      "name": "drums",
      "title": "Drums",
      "idea": "Each day is a drum, cut into the five sales channels.",
@@ -2569,6 +5058,97 @@
       "round.css",
       "drums.css"
      ]
+    },
+    {
+     "name": "vials",
+     "title": "Vials",
+     "idea": "Seven glasses. A full glass is the best day of the week.",
+     "good": "For seeing how far each day is from the best day. The empty part is the gap.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "vials",
+     "component": "BarVials"
+    },
+    {
+     "name": "rainbow",
+     "title": "Rainbow",
+     "idea": "Every day is a ring that starts beside its name. The further round, the more came in.",
+     "good": "For daily amounts as rings, with every amount written beside the start of its ring.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "rainbow",
+     "component": "BarRainbow"
+    },
+    {
+     "name": "seeds",
+     "title": "Seeds",
+     "idea": "Every dot is $500, in the colour of its sales channel.",
+     "good": "For amounts you can count. Each dot is a fixed sum, coloured by sales channel.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "seeds",
+     "component": "BarSeeds"
+    },
+    {
+     "name": "core",
+     "title": "Core",
+     "idea": "The whole week is one drum. Each day is a layer as thick as its amount.",
+     "good": "For showing the whole week and every day in one shape, with names and amounts.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "core",
+     "component": "BarCore"
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "idea": "The day you are on becomes the wall behind the others, so you see who is above it and who is below.",
+     "good": "For seeing at once which days were above or below the chosen day.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "level",
+     "component": "BarLevel"
+    },
+    {
+     "name": "crown",
+     "title": "Crown",
+     "idea": "What every day brought in is one solid block. The gaps start where the days begin to differ.",
+     "good": "For seeing the amount you can count on every day, shown as one solid block.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "crown",
+     "component": "BarCrown"
+    },
+    {
+     "name": "grow",
+     "title": "Grow",
+     "idea": "The bars grow out of the card, and each name stands on its own bar.",
+     "good": "For reading each name at the height of its bar, not at the bottom.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "grow",
+     "component": "BarGrow"
     }
    ]
   },
@@ -2649,6 +5229,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "bloom",
+     "title": "Bloom",
+     "idea": "The goal is a round plate, a day that made it grows over the edge.",
+     "good": "For counting the days on goal. A day that made it is a petal that grows over the edge of the plate.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "bloom",
+     "component": "BarGoalBloom"
+    },
+    {
+     "name": "reach",
+     "title": "Reach",
+     "idea": "The goal is one body, a day that made it grows into it.",
+     "good": "For seeing how far each day is over or short. A day that made it grows into the goal.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "reach",
+     "component": "BarGoalReach"
+    },
+    {
+     "name": "wall",
+     "title": "Wall",
+     "idea": "The goal is a wall with a hole for every day, a day that made it comes through.",
+     "good": "For counting at a glance: what comes out on the right of the wall made the goal.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "wall",
+     "component": "BarGoalWall"
     }
    ]
   },
@@ -2729,6 +5348,32 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "halves",
+     "title": "Halves",
+     "idea": "One turned body in two halves, last week left and this week right.",
+     "good": "For this week beside last week, day by day. What a day has more or less stands out at its end.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "halves",
+     "component": "BarVersusHalves"
+    },
+    {
+     "name": "ledge",
+     "title": "Ledge",
+     "idea": "Last week is a ledge. Only the difference stands on it or hangs under it.",
+     "good": "For seeing at once which days were better than last week and which were worse.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ledge",
+     "component": "BarVersusLedge"
     }
    ]
   },
@@ -2809,6 +5454,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "flare",
+     "title": "Flare",
+     "idea": "Ninety days on top. The week you press flows down and becomes large.",
+     "good": "For seeing a whole season and reading the seven days of one week in large type below it.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "flare",
+     "component": "BarManyFlare"
+    },
+    {
+     "name": "swell",
+     "title": "Swell",
+     "idea": "Ninety days in one body. It swells around the day you press.",
+     "good": "For finding one single day in ninety and still seeing it among all the others, on one scale.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "swell",
+     "component": "BarManySwell"
+    },
+    {
+     "name": "weeks",
+     "title": "Weeks",
+     "idea": "Thirteen weeks, each a column of seven days. The one you press opens.",
+     "good": "For comparing thirteen weeks by their height and opening one to read its seven days.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "weeks",
+     "component": "BarManyWeeks"
     }
    ]
   },
@@ -2888,6 +5572,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "pawn",
+     "title": "Pawn",
+     "idea": "The whole year turned out of one piece: where a month won it stands out, where a month lost it is cut in.",
+     "good": "For a year as one turned piece: months that won stand out, months that lost are cut in, and each one carries its amount.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pawn",
+     "component": "BarUpDownPawn"
+    },
+    {
+     "name": "orbit",
+     "title": "Orbit",
+     "idea": "The year is a ring: won reaches out of it, lost into it.",
+     "good": "For a whole year as a ring, with December beside January and the chosen amount in the middle.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "orbit",
+     "component": "BarUpDownOrbit"
+    },
+    {
+     "name": "spine",
+     "title": "Spine",
+     "idea": "The months are one column: won grows to the right, lost to the left.",
+     "good": "For reading every amount without pressing. Won grows to the right of the months, lost to the left.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "spine",
+     "component": "BarUpDownSpine"
     }
    ]
   },
@@ -2965,6 +5688,32 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "ground",
+     "title": "Ground",
+     "idea": "The best seller is the whole card, and the others lie on it, each as long as its sales.",
+     "good": "For showing what sells best, and how far the others are behind. The best one is the whole card.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ground",
+     "component": "BarRankingGround"
+    },
+    {
+     "name": "lineup",
+     "title": "Lineup",
+     "idea": "The products stand in a row like spines, as tall as their sales, and the one you press opens.",
+     "good": "For reading one product in detail while the others stay in sight, as tall as their sales.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lineup",
+     "component": "BarRankingLineup"
     }
    ]
   },
@@ -3042,6 +5791,19 @@
       "measure.ts",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "twin",
+     "title": "Twin",
+     "idea": "Left is the price before anything came off, right is what is paid.",
+     "good": "For one bill at a glance: left the first price and what came off it, right what is paid and what came on top.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "twin",
+     "component": "BuildTwin"
     }
    ]
   },
@@ -3121,6 +5883,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "cocoon",
+     "title": "Cocoon",
+     "idea": "Eight round bodies on one middle line. The usual order lies in front.",
+     "good": "For seeing at once which size is usual and how fast the others thin out to both sides.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cocoon",
+     "component": "BarSpreadCocoon"
+    },
+    {
+     "name": "deck",
+     "title": "Deck",
+     "idea": "All orders side by side, small to large. The wider a sheet, the more orders it holds.",
+     "good": "For seeing how much of the whole each group is. The middle of the row is the middle one.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "deck",
+     "component": "BarSpreadDeck"
+    },
+    {
+     "name": "swathe",
+     "title": "Swathe",
+     "idea": "All orders of the day are one soft body, cut where the prices are.",
+     "good": "For showing all sizes as one shape, cut exactly where one group ends and the next begins.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "swathe",
+     "component": "BarSpreadSwathe"
     }
    ]
   },
@@ -3201,6 +6002,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "pegs",
+     "title": "Pegs",
+     "idea": "Two weeks as pegs in one thick block. A good day stands out of it, a weak day sinks in.",
+     "good": "For seeing which days carried the week. Good days stand out of the average, weak ones sink in, and equal weekdays stand under each other.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pegs",
+     "component": "BarAveragePegs"
+    },
+    {
+     "name": "rack",
+     "title": "Rack",
+     "idea": "The average is a thick board. Good days push through it, weak days leave their hole empty.",
+     "good": "For seeing how high each day is and how much of it lies above the average.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "rack",
+     "component": "BarAverageRack"
+    },
+    {
+     "name": "notch",
+     "title": "Notch",
+     "idea": "The average is the edge of one large body. Good days come out from under it, weak days are cut into it.",
+     "good": "For reading every amount and its distance from the average without pressing.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "notch",
+     "component": "BarAverageNotch"
     }
    ]
   },
@@ -3276,6 +6116,71 @@
      ]
     },
     {
+     "name": "chips",
+     "title": "Chips",
+     "idea": "Every hour is a pile of discs, and one disc is always the same amount. The coral ones are what you are ahead.",
+     "good": "For counting how far today is ahead of yesterday. One disc is always the same amount.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "chips",
+     "component": "LineChips"
+    },
+    {
+     "name": "contours",
+     "title": "Contours",
+     "idea": "Today is land in five layers, one for each channel. Yesterday is the line over it.",
+     "good": "For seeing what today is made of by sales channel, and whether it is above yesterday.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "contours",
+     "component": "LineContours"
+    },
+    {
+     "name": "tube",
+     "title": "Tube",
+     "idea": "Each day is a tube that lies flat at zero and climbs as money comes in. Today is open where it is now.",
+     "good": "For making clear that today is not over yet: its tube is still open.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "tube",
+     "component": "LineTube"
+    },
+    {
+     "name": "horn",
+     "title": "Horn",
+     "idea": "The wider the horn, the more money so far. Yesterday comes out of its face and goes on.",
+     "good": "For showing how far ahead today is. The pale ring between the days is the lead.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "horn",
+     "component": "LineHorn"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "Yesterday is the folder at the back. Today is the front one, and it carries the figures.",
+     "good": "For amounts written directly on the shape they belong to.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "LineFolders"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "The amount is the thickness. Yesterday lies inside today like a core.",
@@ -3299,6 +6204,58 @@
       "sheets.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "A day that adds up leaves its top left corner free. The words stand there, so the chart gets the whole card.",
+     "good": "For a larger chart in the same card. The words sit in the empty top left corner.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "LineCorner"
+    },
+    {
+     "name": "lake",
+     "title": "Lake",
+     "idea": "Today stands above the hours and yesterday hangs below them, like a shore and its reflection.",
+     "good": "For two days that never cover each other: today above the hours, yesterday mirrored below.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lake",
+     "component": "LineLake"
+    },
+    {
+     "name": "curtain",
+     "title": "Curtain",
+     "idea": "Today is a curtain drawn over yesterday, up to the hour you are on.",
+     "good": "For comparing today with yesterday up to the current hour, then seeing yesterday alone.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "curtain",
+     "component": "LineCurtain"
+    },
+    {
+     "name": "stairs",
+     "title": "Stairs",
+     "idea": "Every two hours lay one more sheet on the pile, as thick as what came in.",
+     "good": "For seeing in which two hours the money came in. Every two hours add a step.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "stairs",
+     "component": "LineStairs"
     }
    ]
   },
@@ -3379,6 +6336,19 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "marbles",
+     "title": "Marbles",
+     "idea": "Every channel is a ball as large as its money, and its line runs through it.",
+     "good": "For showing which channel brings the most and which one grows. Every ball is as large as its last amount.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "marbles",
+     "component": "LineSeveralMarbles"
     }
    ]
   },
@@ -3459,6 +6429,32 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "carousel",
+     "title": "Carousel",
+     "idea": "The year stands in front of you as a ring. Turn it, and the month you want comes to the front.",
+     "good": "For showing one month against the whole year. The month you choose turns to the front of the ring.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "carousel",
+     "component": "LineYearCarousel"
+    },
+    {
+     "name": "rooms",
+     "title": "Rooms",
+     "idea": "The year is a block of four rooms. One line runs through all of them and changes its colour in each.",
+     "good": "For reading a year in quarters: four rooms, one line, and the open room shows each month.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "rooms",
+     "component": "LineYearRooms"
     }
    ]
   },
@@ -3532,6 +6528,19 @@
       "shared.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "slots",
+     "title": "Slots",
+     "idea": "What happened is one solid line. Every month to come is a slot, and its ball can still end anywhere in it.",
+     "good": "For showing what is known and what is a guess. Every month to come is a slot, and its ball can still end anywhere in it.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "slots",
+     "component": "LineNextSlots"
     }
    ]
   },
@@ -3605,6 +6614,19 @@
       "shared.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "strata",
+     "title": "Strata",
+     "idea": "The rise of the day opens into its own table: every layer is what those hours brought.",
+     "good": "For seeing when the money came in. Each layer is what those hours brought, with its amount.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "strata",
+     "component": "AreaOneStrata"
     }
    ]
   },
@@ -3679,6 +6701,32 @@
       "shared.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "fall",
+     "title": "Fall",
+     "idea": "The channels hang on each other like curtains and wave with the year. Beside them stands every month with its amount.",
+     "good": "For seeing how the parts make up each month. The parts hang side by side, and every month stands beside them with its amount.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fall",
+     "component": "AreaLayersFall"
+    },
+    {
+     "name": "loaf",
+     "title": "Loaf",
+     "idea": "The year is one long round body. Each channel is a layer of it, as thick as its money.",
+     "good": "For showing how a whole year is built from its parts, as one body. A pressed part lies down alone.",
+     "least": 340,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "loaf",
+     "component": "AreaLayersLoaf"
     }
    ]
   },
@@ -3759,6 +6807,19 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "dome",
+     "title": "Dome",
+     "idea": "One dome, with January at its top and December at its rim. The borders bend as the split shifts.",
+     "good": "For how a whole splits up today and how that split has shifted since the first month.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "dome",
+     "component": "ShareDome"
     }
    ]
   },
@@ -3839,6 +6900,32 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "cluster",
+     "title": "Cluster",
+     "idea": "All 90 days lie in one field, a week in each column. Good days that touch grow together into one bright shape.",
+     "good": "For seeing which days reached the goal and which of them came in a row.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cluster",
+     "component": "GoalCluster"
+    },
+    {
+     "name": "ledge",
+     "title": "Ledge",
+     "idea": "All days lie on each other in order of size. What is over the goal sticks out past the edge.",
+     "good": "For seeing how many days made it, how far they got, and how much the others were short.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ledge",
+     "component": "GoalLedge"
     }
    ]
   },
@@ -3918,6 +7005,201 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "scut",
+     "title": "S-cut",
+     "idea": "A circle cut by waves instead of straight lines.",
+     "good": "For a round share chart with waves as cuts. The area of each wave shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "scut",
+     "component": "PieScut"
+    },
+    {
+     "name": "twist",
+     "title": "Twist",
+     "idea": "The same slices, stirred. Every cut is a curve.",
+     "good": "For a round share chart with curved cuts. The area of each blade shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "twist",
+     "component": "PieTwist"
+    },
+    {
+     "name": "bowls",
+     "title": "Nested bowls",
+     "idea": "Bowls inside bowls, all resting on one point.",
+     "good": "For shares drawn as bowls inside bowls. The visible ring of each bowl shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "bowls",
+     "component": "PieBowls"
+    },
+    {
+     "name": "horizon",
+     "title": "Horizon",
+     "idea": "A round window. Sky, hills and water are the parts.",
+     "good": "For shares drawn as a landscape in a round window. The area of each layer shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "horizon",
+     "component": "PieHorizon"
+    },
+    {
+     "name": "cells",
+     "title": "Cells",
+     "idea": "Five living cells pressed into one skin.",
+     "good": "For shares drawn as cells in one skin. The area of each cell shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cells",
+     "component": "PieCells"
+    },
+    {
+     "name": "moons",
+     "title": "Moons",
+     "idea": "Each part is a moon. All the light together makes one full moon.",
+     "good": "For shares drawn as moons. The lit areas together make one full moon.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "moons",
+     "component": "PieMoons"
+    },
+    {
+     "name": "prism",
+     "title": "Prism",
+     "idea": "One beam of sales splits into its parts.",
+     "good": "For showing total sales splitting into parts, where each angle shows a share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "prism",
+     "component": "PiePrism"
+    },
+    {
+     "name": "relay",
+     "title": "Relay",
+     "idea": "Each part starts where the last one stopped. Together they run one lap.",
+     "good": "For shares shown as parts of one lap, each starting where the last one stopped.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "relay",
+     "component": "PieRelay"
+    },
+    {
+     "name": "coil",
+     "title": "Coil",
+     "idea": "One roll, cut into five and curled up.",
+     "good": "For shares drawn as one curled roll. The length of each piece shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "coil",
+     "component": "PieCoil"
+    },
+    {
+     "name": "stack",
+     "title": "Stack",
+     "idea": "The pie on its side, stacked into a drum.",
+     "good": "For shares stacked as a drum. The thickness of each layer shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "stack",
+     "component": "PieStack"
+    },
+    {
+     "name": "mobile",
+     "title": "Mobile",
+     "idea": "Discs that hang in balance.",
+     "good": "For shares drawn as hanging discs. The area of each disc shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "mobile",
+     "component": "PieMobile"
+    },
+    {
+     "name": "cairn",
+     "title": "Cairn",
+     "idea": "Five stones, biggest at the bottom.",
+     "good": "For shares drawn as stones, biggest at the bottom. The face of each stone shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cairn",
+     "component": "PieCairn"
+    },
+    {
+     "name": "seeds",
+     "title": "Seeds",
+     "idea": "A sunflower head with 100 seeds.",
+     "good": "For shares you can count. Each of the 100 seeds is 1 percent.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "seeds",
+     "component": "PieSeeds"
+    },
+    {
+     "name": "cushion",
+     "title": "Cushions",
+     "idea": "The normal pie with soft corners.",
+     "good": "For a normal pie chart with soft corners. Angles show the shares.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cushion",
+     "component": "PieCushion"
+    },
+    {
+     "name": "melt",
+     "title": "Melt",
+     "idea": "Each colour drips into the one below.",
+     "good": "For shares drawn as colours dripping into each other. The area of each colour shows its share.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "melt",
+     "component": "PieMelt"
     }
    ]
   },
@@ -3988,6 +7270,32 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "slice",
+     "title": "Slice",
+     "idea": "Half a round block, cut like a cake at the value now.",
+     "good": "For one number on a scale, cut like a cake at the value. What is reached stands up, what is still free lies low.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "slice",
+     "component": "GaugeSlice"
+    },
+    {
+     "name": "cutaway",
+     "title": "Cutaway",
+     "idea": "A round block with a layer for each range, cut open, and the value stands in it.",
+     "good": "For seeing every range with its name and its borders at once, and how high the value stands among them.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cutaway",
+     "component": "GaugeCutaway"
     }
    ]
   },
@@ -4067,6 +7375,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "axle",
+     "title": "Axle",
+     "idea": "One thick axle goes through a disc at every step and comes out thinner.",
+     "good": "For seeing at which step most people leave. The axle gets thinner there, and that disc is coral.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "axle",
+     "component": "FunnelAxle"
+    },
+    {
+     "name": "carve",
+     "title": "Carve",
+     "idea": "The card is everyone who came, and every step cuts off the ones who leave.",
+     "good": "For seeing where all visits ended. The whole card is everyone who came, and the orders are what is left.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "carve",
+     "component": "FunnelCarve"
+    },
+    {
+     "name": "hundred",
+     "title": "Hundred",
+     "idea": "A hundred visits stand on a plate, each one as tall as the step it reached.",
+     "good": "For telling somebody how few come to the end: out of a hundred visits, two order.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "hundred",
+     "component": "FunnelHundred"
     }
    ]
   },
@@ -4146,6 +7493,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "load",
+     "title": "Load",
+     "idea": "Each part stands on the one it needs. What waits floats, and nothing holds it up.",
+     "good": "Everything stands on one plate, and the plate on its channels. You see what carries most and what gets nothing.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "load",
+     "component": "NetworkLoad"
+    },
+    {
+     "name": "hollow",
+     "title": "Hollow",
+     "idea": "Everything runs as solid rods through one wall. Behind a part that stands still, the tube is empty.",
+     "good": "Rods run into a wall and come out again. A part that waits is hollow, so you see at once what gets nothing.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "hollow",
+     "component": "NetworkHollow"
+    },
+    {
+     "name": "bell",
+     "title": "Bell",
+     "idea": "One body opens to everything that needs it. Every field is full, and what waits is an empty hole.",
+     "good": "A few channels run into one body, and it opens to everything that needs it. What waits is an empty field.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "bell",
+     "component": "NetworkBell"
     }
    ]
   },
@@ -4225,6 +7611,19 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "unfurl",
+     "title": "Unfurl",
+     "idea": "Half a wheel of seven days. One day stands open and spreads its hours.",
+     "good": "For seeing how one day runs, hour by hour, beside the busiest hour of every other day.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "unfurl",
+     "component": "BusyHoursUnfurl"
     }
    ]
   },
@@ -4305,6 +7704,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "rosette",
+     "title": "Rosette",
+     "idea": "Twelve petals, one for each month, and every petal is made of its days. A day is a scale as thick as it had orders, so a strong month grows further out.",
+     "good": "For seeing the shape of the year at a glance: twelve petals made of their days, and the longest one is the strongest month.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "rosette",
+     "component": "YearDaysRosette"
+    },
+    {
+     "name": "cobble",
+     "title": "Cobble",
+     "idea": "The year is one plate, cut into months and days. A stone is as large as its day.",
+     "good": "For seeing which months and days carried the year. The year is one plate, and a stone is as large as its day.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cobble",
+     "component": "YearDaysCobble"
+    },
+    {
+     "name": "cogs",
+     "title": "Cogs",
+     "idea": "Twelve wheels, one for each month. A tooth is a day, as long as its orders. The month begins at the 1.",
+     "good": "For seeing the rhythm of the weeks: twelve wheels, with a tooth as long as each day.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cogs",
+     "component": "YearDaysCogs"
     }
    ]
   },
@@ -4382,6 +7820,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "nudge",
+     "title": "Nudge",
+     "idea": "All products lie on one pile, the best seller on top. Every place climbed since the first month pushes a disc to the right, every place lost to the left.",
+     "good": "For seeing who climbed and who fell: the best seller lies on top, and every place won or lost since the first month pushes a disc to the side.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "nudge",
+     "component": "RankRaceNudge"
+    },
+    {
+     "name": "hoops",
+     "title": "Hoops",
+     "idea": "Every month is a column of all the products, the best seller on top. One product lies around it as a hoop, and you see it climb.",
+     "good": "For seeing who climbed and how much all of them sold: every month is a column, and one product goes up it like a hoop.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "hoops",
+     "component": "RankRaceHoops"
+    },
+    {
+     "name": "lock",
+     "title": "Lock",
+     "idea": "One wheel for each month on one axle, like a number lock. Each is turned until the product stands in front, so its places read as one row of figures.",
+     "good": "For following one product: its place and its amount in every month, with the ones just ahead and just behind.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lock",
+     "component": "RankRaceLock"
     }
    ]
   },
@@ -4462,6 +7939,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "pillars",
+     "title": "Pillars",
+     "idea": "Every task stands on the ones it waits for. Today is the plate they come through.",
+     "good": "For seeing what carries what: every task stands on the ones it waits for, and today is the plate they come through.",
+     "least": 340,
+     "room": 340,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "pillars",
+     "component": "TimePlanPillars"
+    },
+    {
+     "name": "quadrant",
+     "title": "Quadrant",
+     "idea": "The plan grows out of the corner. Each task comes out from under the ones it waits for.",
+     "good": "For seeing at once how much of a plan lies behind you and how much is left.",
+     "least": 340,
+     "room": 340,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "quadrant",
+     "component": "TimePlanQuadrant"
+    },
+    {
+     "name": "aisle",
+     "title": "Aisle",
+     "idea": "The whole plan is one block, and today it is cut open: left what is done, right what is left.",
+     "good": "For the full width of a page: left what is done, right what is left, and today cut open between them.",
+     "least": 340,
+     "room": 480,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "aisle",
+     "component": "TimePlanAisle"
     }
    ]
   },
@@ -4541,6 +8057,45 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "spindle",
+     "title": "Spindle",
+     "idea": "Every service is a column of its days, broken where a plate sticks out.",
+     "good": "For seeing which service stopped, on which day and for how long, side by side.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "spindle",
+     "component": "UptimeSpindle"
+    },
+    {
+     "name": "crest",
+     "title": "Crest",
+     "idea": "Every time without a fault grows into a quarter disc, and a fault throws it back to zero.",
+     "good": "For showing how long everything has run without a fault: the longest good time is the largest shape.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "crest",
+     "component": "UptimeCrest"
+    },
+    {
+     "name": "hub",
+     "title": "Hub",
+     "idea": "A field for each service around one plate. A ball lies on its edge where a service stopped.",
+     "good": "For the good days as one large figure, with every fault around it as a ball as large as its minutes.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "hub",
+     "component": "UptimeHub"
     }
    ]
   },
@@ -4626,6 +8181,32 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "seam",
+     "title": "Seam",
+     "idea": "Coloured sheets lie on each other, and their edges are the charts.",
+     "good": "For a list people read from left to right. Each column is a sheet of colour, and two of the edges are charts themselves.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "seam",
+     "component": "RowChartsSeam"
+    },
+    {
+     "name": "floors",
+     "title": "Floors",
+     "idea": "Five solid bodies stand side by side, and each row is one floor through all of them.",
+     "good": "For seeing who carries the most. The share is a tower that gets thinner from floor to floor.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "floors",
+     "component": "RowChartsFloors"
     }
    ]
   },
@@ -4701,6 +8282,84 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "van",
+     "title": "Tally",
+     "idea": "One piece for every order. What is done grows into one block, what is left stands loose.",
+     "good": "For orders or items that are counted: one piece for each, and what is done grows into one block.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "van",
+     "component": "ProgressVan"
+    },
+    {
+     "name": "drops",
+     "title": "Drops",
+     "idea": "What is left runs into what is done. The small ball is being packed now.",
+     "good": "For comparing done and left by size, with a small round for the item in work.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "drops",
+     "component": "ProgressDrops"
+    },
+    {
+     "name": "road",
+     "title": "Road",
+     "idea": "The way to the pickup in three bends. The ball is where you are.",
+     "good": "For showing how far there is still to go: a way in three bends, with the number in work where you are.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "road",
+     "component": "ProgressRoad"
+    },
+    {
+     "name": "arches",
+     "title": "Arches",
+     "idea": "Three goals of the day, one arch inside the other: orders, time and returns.",
+     "good": "For three daily goals at once, such as whether orders are ahead of the clock.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "arches",
+     "component": "ProgressArches"
+    },
+    {
+     "name": "tank",
+     "title": "Tank",
+     "idea": "A glass drum. The work rises in it until it is full.",
+     "good": "For a familiar kind of progress: work rises in a glass drum until it is full.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "tank",
+     "component": "ProgressTank"
+    },
+    {
+     "name": "ring",
+     "title": "Ring",
+     "idea": "A thick ring that closes. What is being packed rides at the front.",
+     "good": "For the most familiar progress shape, a thick ring that closes.",
+     "least": 348,
+     "room": 348,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "ring",
+     "component": "ProgressRing"
     }
    ]
   },
@@ -4775,6 +8434,71 @@
      ]
     },
     {
+     "name": "quilt",
+     "title": "Quilt",
+     "idea": "Neighbours of one colour grow together. What is finished becomes one piece.",
+     "good": "For seeing blocks of done and waiting work in a sorted list.",
+     "least": 820,
+     "room": 820,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "quilt",
+     "component": "StatusQuilt"
+    },
+    {
+     "name": "sleeve",
+     "title": "Sleeve",
+     "idea": "The order, its payment and its fulfilment slide into each other.",
+     "good": "For reading each order, its payment and its delivery state as one thing.",
+     "least": 820,
+     "room": 820,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "sleeve",
+     "component": "StatusSleeve"
+    },
+    {
+     "name": "route",
+     "title": "Route",
+     "idea": "Four stops grown together. The stop where the order is opens and says its name.",
+     "good": "For showing what is behind, where an order is now and what comes next.",
+     "least": 820,
+     "room": 820,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "route",
+     "component": "StatusRoute"
+    },
+    {
+     "name": "scenes",
+     "title": "Signet",
+     "idea": "A ring in four parts fills up with every step. Once it is paid, the payment grows on to the ring.",
+     "good": "For states that must be known on sight: a ring fills with each step, and the payment joins it once paid.",
+     "least": 820,
+     "room": 820,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "scenes",
+     "component": "StatusScenes"
+    },
+    {
+     "name": "lanes",
+     "title": "Lanes",
+     "idea": "One lane for every step. You see at once how far each order is.",
+     "good": "For seeing where orders pile up. Each step has its own lane.",
+     "least": 820,
+     "room": 820,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lanes",
+     "component": "StatusLanes"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "One order, one shape. The open part lies inside and grows until it fills it.",
@@ -4795,6 +8519,32 @@
       "nest.css",
       "order-states.tsx"
      ]
+    },
+    {
+     "name": "point",
+     "title": "Point",
+     "idea": "On its way points forward, back points back. A notch waits for you.",
+     "good": "For showing which way an order moves: forward, back, or waiting for you.",
+     "least": 820,
+     "room": 820,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "point",
+     "component": "StatusPoint"
+    },
+    {
+     "name": "settle",
+     "title": "Settle",
+     "idea": "What needs you is big. It gets smaller as it leaves your hands, until only the word is left.",
+     "good": "For a calm column where only open work stands out. It shrinks as it leaves your hands.",
+     "least": 820,
+     "room": 820,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "settle",
+     "component": "StatusSettle"
     }
    ]
   },
@@ -4872,6 +8622,110 @@
       "two-tone.css",
       "faces.tsx"
      ]
+    },
+    {
+     "name": "peek",
+     "title": "Peek",
+     "idea": "Everybody has a tube. Whoever is here has popped out of it, whoever is away is down inside. Up to 7 people, 4 on a narrow card.",
+     "good": "For seeing at a glance who can be asked now. Whoever is here has popped out of their tube, whoever is away is down inside.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "peek",
+     "component": "AvatarPeek"
+    },
+    {
+     "name": "arches",
+     "title": "Arches",
+     "idea": "A tall window for everybody. Yours is wide, and whoever is away sits lower. Up to 7 people, 4 on a narrow card.",
+     "good": "For teams where the reader must see at once who is away. Everyone has a face and name.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "arches",
+     "component": "AvatarArches"
+    },
+    {
+     "name": "hand",
+     "title": "Hand",
+     "idea": "A hand of cards, one for everybody. Yours is in front. Up to 7 people, 5 on a narrow card.",
+     "good": "For showing one person large with the rest of the team around them.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "hand",
+     "component": "AvatarHand"
+    },
+    {
+     "name": "crowd",
+     "title": "Crowd",
+     "idea": "One picture of everybody. Whoever is here stands in front. Up to 7 people, 3 of them in front; 5 on a narrow card.",
+     "good": "For seeing at a glance who you can ask now.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "crowd",
+     "component": "AvatarCrowd"
+    },
+    {
+     "name": "arc",
+     "title": "Arc",
+     "idea": "Everybody sits round the one you are on. Up to 7 people, 6 on a narrow card.",
+     "good": "For putting the chosen person in the middle, with everyone else one press away.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "arc",
+     "component": "AvatarArc"
+    },
+    {
+     "name": "cells",
+     "title": "Cells",
+     "idea": "One picture, cut up. The one you are on has the biggest piece. Up to 7 people, 5 on a narrow card.",
+     "good": "For a picture that fills its block, with a name on every piece and the chosen person largest.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cells",
+     "component": "AvatarCells"
+    },
+    {
+     "name": "bend",
+     "title": "Bend",
+     "idea": "One long band. It turns round the one you are on. Up to 7 people, 5 on a narrow card.",
+     "good": "For a low team picture on wide cards, one long band that turns round the chosen person.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "bend",
+     "component": "AvatarBend"
+    },
+    {
+     "name": "hills",
+     "title": "Hills",
+     "idea": "Close by is here now. Behind the hill is away. Up to 3 here, 3 away and 1 invited; 2 away on a narrow card.",
+     "good": "For showing by place who is here, away or invited. Near means here.",
+     "least": 300,
+     "room": 300,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "hills",
+     "component": "AvatarHills"
     }
    ]
   },
@@ -4940,6 +8794,48 @@
      ]
     },
     {
+     "name": "chapters",
+     "title": "Chapters",
+     "idea": "The column you sort by cuts the orders into groups, each with its own sum.",
+     "good": "For seeing a sum for each group of the sorted column without adding anything up.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "chapters",
+     "component": "TableChapters",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A folder with a tab for each column. The column you sort by comes to the front.",
+     "good": "For making clear which column the table is sorted by, and that headings can be pressed.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "TableFolders",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. Orders in the same state are one layer, and the picked one is a wave of its own.",
+     "good": "For seeing what is still to do without reading the status column.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "TableWaves",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "The headings hold the orders, and the orders hold the one you picked.",
@@ -4959,6 +8855,62 @@
       "drawn.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Each column stands on its own, like books on a shelf. A picked order lies across all four.",
+     "good": "For reading down one column at a time. A picked row reaches across all columns.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "TableShelf",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "tee",
+     "title": "Crossroads",
+     "idea": "The headings turn down into the column you sort by. The picked order crosses it.",
+     "good": "For finding one number where the sorted column and the picked row cross.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "crossroads",
+     "component": "TableCrossroads",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "joined",
+     "title": "Joined",
+     "idea": "The order you pick opens to the side, and the two stay one piece. Pick more and they add up.",
+     "good": "For opening row details beside the table without a new page. Picked rows add up.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "joined",
+     "component": "TableJoined",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "index",
+     "title": "Thumb index",
+     "idea": "Order numbers are tabs down the side, like an address book. The picked tab opens its whole row.",
+     "good": "For finding rows by number. Numbers run down the side like tabs in an address book.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "thumb-index",
+     "component": "TableThumbIndex",
+     "shape": "<Record<string, unknown>>"
     }
    ]
   },
@@ -5030,6 +8982,71 @@
      ]
     },
     {
+     "name": "mosaic",
+     "title": "Mosaic",
+     "idea": "Every order is a tile. The one you open grows over the full width and says what is in it.",
+     "good": "For seeing all items at once, with the current one taking the most room.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "mosaic",
+     "component": "ListMosaic"
+    },
+    {
+     "name": "desk",
+     "title": "Desk",
+     "idea": "All orders stay on the left. Yours opens beside them. Needs a card of 470 px or more.",
+     "good": "For working through a list while it stays in place and details open beside it.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "desk",
+     "component": "ListDesk"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Orders stand side by side under one panel. The one you open grows into it. A handled one becomes part of the shelf.",
+     "good": "For many items in little space. The open one grows into a large panel, and handled ones become part of the shelf.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "ListShelf"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A pile of folders with the money on the tab. A handled order is filed: its tab is gone.",
+     "good": "For counting what is left to do. A handled item loses its tab.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "ListFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "The edge is a wave. It swells where an order needs you and draws in where it is handled.",
+     "good": "For telling from far away what needs you. The edge swells there.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "ListWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "One case. What still needs you lies in it, and what is handled becomes part of the case.",
@@ -5049,6 +9066,32 @@
       "drawn.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "zip",
+     "title": "Zip",
+     "idea": "Two combs in one another. From the left what needs you, from the right what is handled.",
+     "good": "For two groups, to do and handled, while items stay in order of time.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "zip",
+     "component": "ListZip"
+    },
+    {
+     "name": "point",
+     "title": "Point",
+     "idea": "A signpost. What needs you points the way, and what is handled ends flat.",
+     "good": "For showing where you still have to go. Open items point, handled ones end flat.",
+     "least": 340,
+     "room": 340,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "point",
+     "component": "ListPoint"
     }
    ]
   },
@@ -5124,6 +9167,58 @@
      ]
     },
     {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "Groups stand like books, six at most. The product you are on grows out of the back of its book.",
+     "good": "For seeing how much is in every main group while you stay on one item.",
+     "least": 280,
+     "room": 280,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "TreeShelf"
+    },
+    {
+     "name": "column",
+     "title": "Column",
+     "idea": "The open group runs into the room beside it, straight to the product you are on.",
+     "good": "For one open group at a time beside still group names, as in a mail program.",
+     "least": 280,
+     "room": 280,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "column",
+     "component": "TreeColumn"
+    },
+    {
+     "name": "house",
+     "title": "House",
+     "idea": "Every group is a floor of one house. The product you are on carries it, the others stand free.",
+     "good": "For opening more than one group and seeing where each one ends.",
+     "least": 280,
+     "room": 280,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "house",
+     "component": "TreeHouse"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "One piece with a wave for an edge. The further in, the further the edge runs in.",
+     "good": "For showing how deep you are by the left edge alone, in one piece with a wavy edge.",
+     "least": 280,
+     "room": 280,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "TreeWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "A box in a box. What is inside a group lies inside its box.",
@@ -5141,6 +9236,45 @@
       "shared.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "Every row is as wide as its name, and what belongs together has melted into one piece.",
+     "good": "For a light filled tree. Each row is as wide as its name, and each main group has one outline.",
+     "least": 280,
+     "room": 280,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "TreeFuse"
+    },
+    {
+     "name": "cutout",
+     "title": "Cut-out",
+     "idea": "A group is one solid piece, and its products lie in the openings cut into it.",
+     "good": "For keeping groups and items clearly apart: a group is solid, an item is an opening.",
+     "least": 280,
+     "room": 280,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cutout",
+     "component": "TreeCutout"
+    },
+    {
+     "name": "trail",
+     "title": "Trail",
+     "idea": "A light road runs from the top to where you are.",
+     "good": "For showing in one line where you are and every group around it.",
+     "least": 280,
+     "room": 280,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "trail",
+     "component": "TreeTrail"
     }
    ]
   },
@@ -5214,6 +9348,78 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "bowls",
+     "title": "Bowls",
+     "idea": "Every day is a round bowl. The more is on, the fuller it is, and the day you press opens as a large one.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "bowls",
+     "component": "CalendarBowls"
+    },
+    {
+     "name": "fill",
+     "title": "Fill",
+     "idea": "Seven glasses. What takes time lies in them, so the empty part is the room you still have, in hours.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fill",
+     "component": "CalendarFill"
+    },
+    {
+     "name": "mosaic",
+     "title": "Mosaic",
+     "idea": "One plate. The day with the most on takes the most room, and a piece is as large as its time.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "mosaic",
+     "component": "CalendarMosaic"
+    },
+    {
+     "name": "desk",
+     "title": "Desk",
+     "idea": "The month on the left fills up day by day. The day you press grows into the panel with its hours.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "desk",
+     "component": "CalendarDesk"
+    },
+    {
+     "name": "clock",
+     "title": "Clock",
+     "idea": "The day you are on is a large clock: an event lies where the hand stands at that hour. The rest of the week is small.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "clock",
+     "component": "CalendarClock"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "The weeks stand like books. The one you are in is open, and every weekday is one line through all of them.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "CalendarShelf"
     },
     {
      "name": "nest",
@@ -5324,6 +9530,102 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "cells",
+     "title": "Cells",
+     "idea": "The country is cut into joined pieces, one around each place. The more a piece stands out from the card, the larger the order.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "cells",
+     "component": "MapCells"
+    },
+    {
+     "name": "reach",
+     "title": "Reach",
+     "idea": "One, two and three days from the shop are three round areas, and each says how many orders lie in it.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "reach",
+     "component": "MapReach"
+    },
+    {
+     "name": "bridge",
+     "title": "Bridge",
+     "idea": "The line in the list and the place on the map are one piece.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "bridge",
+     "component": "MapBridge"
+    },
+    {
+     "name": "towers",
+     "title": "Towers",
+     "idea": "A round tower stands on every place, as high as its amount.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "towers",
+     "component": "MapTowers"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "The country stands in four upright books. Under each region stands its sum and its orders.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "MapShelf"
+    },
+    {
+     "name": "lens",
+     "title": "Lens",
+     "idea": "A large round lens shows the place you picked from near, with its facts in it.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lens",
+     "component": "MapLens"
+    },
+    {
+     "name": "dial",
+     "title": "Dial",
+     "idea": "The round of the van is a ring of time, and the town lies in it.",
+     "least": 720,
+     "room": 720,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "dial",
+     "component": "MapDial"
+    },
+    {
+     "name": "straight",
+     "title": "Straight",
+     "idea": "The round lies in the town, and once more below it, pulled straight.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "straight",
+     "component": "MapStraight"
     }
    ]
   },
@@ -5407,6 +9709,78 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "bite",
+     "title": "Bite",
+     "idea": "The whole bill is one block, cut into fields as large as their money. The discount is a bite out of it, and what is left is what you pay.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "bite",
+     "component": "BillBite"
+    },
+    {
+     "name": "index",
+     "title": "Index",
+     "idea": "The lines stand at the left like a register, each as high as its money. The one you are on opens into the large panel, in one shape with the total.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "index",
+     "component": "BillIndex"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "The lines stand side by side, each as wide as its money, and the total is the board under them. The discount is the slice that is missing from the top of all of them.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "BillShelf"
+    },
+    {
+     "name": "stream",
+     "title": "Stream",
+     "idea": "Every line is a stream as thick as its money. The discount runs off, shipping and tax run in, and what arrives is the total.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "stream",
+     "component": "BillStream"
+    },
+    {
+     "name": "arc",
+     "title": "Arc",
+     "idea": "The bill is half a disc with the total in the middle. Each line lies round it, as long as its money, and the discount is the piece that is missing.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "arc",
+     "component": "BillArc"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "The bill is the sea. Every line is a layer as thick as its money, the total is the ground, and the discount is how far the water has sunk.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "BillWaves"
     },
     {
      "name": "nest",
@@ -5504,6 +9878,90 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "halves",
+     "title": "Halves",
+     "idea": "Every place is one round piece in two halves, yours and hers. Hers are full. Yours is open until you sign, then both become one.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "halves",
+     "component": "ViewerHalves"
+    },
+    {
+     "name": "lens",
+     "title": "Lens",
+     "idea": "A large glass lies on the place where you sign, and you write right into the page. The small glasses are the places that still wait.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "lens",
+     "component": "ViewerLens"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "The pages are books. The one you read stands open, a book with a window still needs your name, and a search makes the books with hits stand taller.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "ViewerShelf"
+    },
+    {
+     "name": "ring",
+     "title": "Ring",
+     "idea": "The file is a ring and every page is a piece of it. A piece with a hole needs your name, and you write it in the middle.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "ring",
+     "component": "ViewerRing"
+    },
+    {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "One square cut in pieces: the page with the place you are at, and one piece for every other place. The names themselves are the picture, and a piece with a hole is a missing name.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "ViewerCorner"
+    },
+    {
+     "name": "bloom",
+     "title": "Bloom",
+     "idea": "The place on the page opens downwards and becomes a field as wide as the card. You write large, and the name goes back to its place.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "bloom",
+     "component": "ViewerBloom"
+    },
+    {
+     "name": "piles",
+     "title": "Piles",
+     "idea": "What is left lies on the left, what is done lies on the right. The page you are on is between them, and a page with a place is a thick one.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "piles",
+     "component": "ViewerPiles"
     }
    ]
   },
@@ -5577,6 +10035,32 @@
      ]
     },
     {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "The order is a folder, and its row is the tab you pull it out by. The refund lies in front.",
+     "good": "For a refund popup opened from a row, with named tabs for its parts.",
+     "least": 860,
+     "room": 860,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "PopupFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. The row swells into a wave that carries the refund.",
+     "good": "For a popup that flows out of its row, so nothing looks laid on top.",
+     "least": 860,
+     "room": 860,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "PopupWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "The row opens up into a case, and the refund lies inside it.",
@@ -5596,6 +10080,71 @@
       "joined.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fold",
+     "title": "Fold",
+     "idea": "A paper leaflet. The row is one panel of it, and the rest unfolds from there.",
+     "good": "For steps read from top to bottom, unfolding from the row like a leaflet.",
+     "least": 860,
+     "room": 860,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fold",
+     "component": "PopupFold"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "The main button is a pocket with the refund standing in it. Sending pushes it in.",
+     "good": "For showing what the main button sends: the refund stands in it like in a pocket.",
+     "least": 860,
+     "room": 860,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "PopupPocket"
+    },
+    {
+     "name": "corner",
+     "title": "Corner",
+     "idea": "One block cut in pieces, and the row is one of them. The last piece is the main button.",
+     "good": "For large Close and main buttons, each a piece of its own.",
+     "least": 860,
+     "room": 860,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "corner",
+     "component": "PopupCorner"
+    },
+    {
+     "name": "stack",
+     "title": "Stack",
+     "idea": "Three sheets: the page, the order, the refund. Press the page and you are back on it.",
+     "good": "For a way back that can be seen and pressed: the page stays behind as a sheet.",
+     "least": 860,
+     "room": 860,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "stack",
+     "component": "PopupStack"
+    },
+    {
+     "name": "headline",
+     "title": "Headline",
+     "idea": "The row stays whole. Under it stands in large words what will happen to it.",
+     "good": "For making the order and the amount the largest words before the action.",
+     "least": 860,
+     "room": 860,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "headline",
+     "component": "PopupHeadline"
     }
    ]
   },
@@ -5665,6 +10214,71 @@
      ]
     },
     {
+     "name": "readon",
+     "title": "Read on",
+     "idea": "The word is the start of the sentence. The rest follows on the same line.",
+     "good": "For a short note read as part of the sentence. It is flat, only 28 px high.",
+     "least": 440,
+     "room": 440,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "readon",
+     "component": "TooltipReadon"
+    },
+    {
+     "name": "point",
+     "title": "Point",
+     "idea": "The word is the arrow. It points into its note.",
+     "good": "For making clear which word is explained: the word points into its note.",
+     "least": 440,
+     "room": 440,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "point",
+     "component": "TooltipPoint"
+    },
+    {
+     "name": "marker",
+     "title": "Marker",
+     "idea": "No box at all. Only the words are marked, line by line.",
+     "good": "For a note that stays part of the text, with no box.",
+     "least": 440,
+     "room": 440,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "marker",
+     "component": "TooltipMarker"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A folder. The word is its tab, and the note is the sheet in it.",
+     "good": "For tooltips that match other folder designs. The word is the tab of its note.",
+     "least": 440,
+     "room": 440,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "TooltipFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. The word runs out in a wave, and the note floats on it.",
+     "good": "For a note that floats out from the word on a wave, without a box.",
+     "least": 440,
+     "room": 440,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "TooltipWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "A box in a box. The word lies inside its own note.",
@@ -5683,6 +10297,19 @@
       "shapes.ts",
       "drawn.css"
      ]
+    },
+    {
+     "name": "fold",
+     "title": "Fold",
+     "idea": "A paper leaflet. It folds up out of the word, one leaf for every line.",
+     "good": "For covering as little of the page as possible. The note unfolds from the word.",
+     "least": 440,
+     "room": 440,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "fold",
+     "component": "TooltipFold"
     }
    ]
   },
@@ -5752,6 +10379,32 @@
      ]
     },
     {
+     "name": "coin",
+     "title": "Coin",
+     "idea": "A coin with its sign, and the words slide out from behind it. The time for Undo runs round the coin.",
+     "good": "For messages with Undo. The sign says what happened, and a ring shows the time left.",
+     "least": 1120,
+     "room": 1120,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "coin",
+     "component": "AlertCoin"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "The row is under water. The tide goes out, column by column, and what is still wet is your time for Undo.",
+     "good": "For an Undo message over a table row. The water going out shows the time left.",
+     "least": 1120,
+     "room": 1120,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "AlertWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "The row is a case with the message in it. The case draws in, column by column, until only the message is left.",
@@ -5771,6 +10424,71 @@
       "page.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "fold",
+     "title": "Fold",
+     "idea": "The words and Undo are joined by a folded strip. One fold after the other closes.",
+     "good": "For an Undo message joined by a folded strip that closes as time passes.",
+     "least": 1120,
+     "room": 1120,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fold",
+     "component": "AlertFold"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "A drop that pinches in two. When the neck breaks, Undo is gone.",
+     "good": "For making the end of Undo clear: a drop pinches in two, and Undo is gone.",
+     "least": 1120,
+     "room": 1120,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "AlertFuse"
+    },
+    {
+     "name": "slide",
+     "title": "Slide",
+     "idea": "Undo stands in an open door, and the door slides shut.",
+     "good": "For showing Undo time as a door sliding shut.",
+     "least": 1120,
+     "room": 1120,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "slide",
+     "component": "AlertSlide"
+    },
+    {
+     "name": "level",
+     "title": "Level",
+     "idea": "Undo stands beside a glass that empties.",
+     "good": "For showing Undo time as a glass that empties.",
+     "least": 1120,
+     "room": 1120,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "level",
+     "component": "AlertLevel"
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "Messages stand in a pocket under the menu. The card gets lower, and then it slips in.",
+     "good": "For keeping past messages. They go into a pocket under the menu and can be found again.",
+     "least": 1120,
+     "room": 1120,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "AlertPocket"
     }
    ]
   },
@@ -5849,6 +10567,58 @@
      ]
     },
     {
+     "name": "sunrise",
+     "title": "Figure",
+     "idea": "What there is, as large as the place allows. The number and the bar with the button are one shape.",
+     "good": "For an empty view where the number of rows that come back should be seen first, very large.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "sunrise",
+     "component": "EmptySunrise"
+    },
+    {
+     "name": "bowls",
+     "title": "Count",
+     "idea": "A mark for every order there is. Where you are now, there is none.",
+     "good": "For showing an empty view beside what is hidden, with one mark for every hidden row.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "bowls",
+     "component": "EmptyBowls"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "A file drawer. The empty folder stands behind, and the one in front of it has something in it.",
+     "good": "For comparing the empty view with the filled one: each folder shows its count.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "EmptyFolders"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "No boxes. The empty part is one layer, and the way on is the next.",
+     "good": "For a calm empty state without boxes, where the next action is its own layer.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "EmptyWaves"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "A box in a box. The one you look in is empty, the one round it is not.",
@@ -5869,6 +10639,58 @@
       "scene.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "pocket",
+     "title": "Pocket",
+     "idea": "An empty pocket. One that could have been in it looks out at the top.",
+     "good": "For showing the item the reader was probably looking for before they press.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "pocket",
+     "component": "EmptyPocket"
+    },
+    {
+     "name": "stream",
+     "title": "Stream",
+     "idea": "The orders flow in from the left. You see at which step the last one is held back.",
+     "good": "For showing at which step items are held back. Line thickness is the number after each step.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "stream",
+     "component": "EmptyStream"
+    },
+    {
+     "name": "room",
+     "title": "Zero",
+     "idea": "A nought as high as the place. Its line runs on to what there is.",
+     "good": "For an empty view that says at once there is nothing here: a large zero leads on to what there is.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "room",
+     "component": "EmptyRoom"
+    },
+    {
+     "name": "lead",
+     "title": "Lead",
+     "idea": "The button is tied to the thing it changes, so you see what it will do.",
+     "good": "For showing what the button will change, such as which filter comes off.",
+     "least": 360,
+     "room": 360,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "lead",
+     "component": "EmptyLead"
     }
    ]
   },
@@ -5942,6 +10764,104 @@
       "everyday.css",
       "two-tone.css"
      ]
+    },
+    {
+     "name": "columns",
+     "title": "Columns",
+     "idea": "The four columns are already there. The orders fill them from the top.",
+     "good": "For tables: the columns are there from the start, so readers know what is coming.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "columns",
+     "component": "LoadingColumns",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "queue",
+     "title": "Queue",
+     "idea": "The orders to come stand in line, one behind the other, and step forward.",
+     "good": "For showing that loading moves on and how many rows are left.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "queue",
+     "component": "LoadingQueue",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "folders",
+     "title": "Folders",
+     "idea": "The orders to come are still in the folder in front. Each one that comes out lies above it.",
+     "good": "For loading with words on a quiet background. Loaded rows lift out of the front folder.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "folders",
+     "component": "LoadingFolders",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "waves",
+     "title": "Waves",
+     "idea": "A tide comes in. Deep water is here, the wave is on its way, the pale shore still waits.",
+     "good": "For showing from a distance whether loading is moving or has stopped.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "waves",
+     "component": "LoadingWaves",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "slide",
+     "title": "Slide",
+     "idea": "Orders come in from the side. What is still to come only shows its edge.",
+     "good": "For quiet loading. Rows come in from the side.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "slide",
+     "component": "LoadingSlide",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "headline",
+     "title": "Headline",
+     "idea": "The empty place says in one large number how many are still to come.",
+     "good": "For screens read from a distance. One large number says how many are still to come.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "headline",
+     "component": "LoadingHeadline",
+     "shape": "<Record<string, unknown>>"
+    },
+    {
+     "name": "roll",
+     "title": "Roll",
+     "idea": "A rolled-up sheet. The roll moves on and leaves the orders behind it.",
+     "good": "For showing clearly where loading has got to, as a sheet unrolls.",
+     "least": 480,
+     "room": 480,
+     "phone": true,
+     "free": false,
+     "code": true,
+     "main": "roll",
+     "component": "LoadingRoll",
+     "shape": "<Record<string, unknown>>"
     }
    ]
   },
@@ -6026,6 +10946,30 @@
      ]
     },
     {
+     "name": "shores",
+     "title": "Shores",
+     "idea": "Two grounds with a soft coast. Where a word stands says who can read it.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shores",
+     "component": "ChatShores"
+    },
+    {
+     "name": "rooms",
+     "title": "Rooms",
+     "idea": "The customer stands outside, the team inside. What is said in a room stays there.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "rooms",
+     "component": "ChatRooms"
+    },
+    {
      "name": "nest",
      "title": "Nest",
      "idea": "The answer lies in the question, the thanks in the answer. An open question has an empty place.",
@@ -6045,6 +10989,66 @@
       "card.css",
       "nest.css"
      ]
+    },
+    {
+     "name": "stem",
+     "title": "Stem",
+     "idea": "Every message grows out of the thing it is about. The customer’s stand left, the team’s right.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "stem",
+     "component": "ChatStem"
+    },
+    {
+     "name": "slide",
+     "title": "Slide",
+     "idea": "Two sheets. The one in front is the one you write on, and it says who reads it.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "slide",
+     "component": "ChatSlide"
+    },
+    {
+     "name": "fuse",
+     "title": "Fuse",
+     "idea": "A question and its answer are one shape. What still waits stands last, and you write in it.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "fuse",
+     "component": "ChatFuse"
+    },
+    {
+     "name": "shelf",
+     "title": "Shelf",
+     "idea": "What you talk about stands like books. The open one is where you write.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "shelf",
+     "component": "ChatShelf"
+    },
+    {
+     "name": "zip",
+     "title": "Zip",
+     "idea": "Mainly the customer’s chat. Your words and hers reach into each other. A note for the team lies apart.",
+     "least": 720,
+     "room": 720,
+     "phone": false,
+     "free": false,
+     "code": true,
+     "main": "zip",
+     "component": "ChatZip"
     }
    ]
   }

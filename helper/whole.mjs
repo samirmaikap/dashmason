@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Wrong, add as addDesigns, baseOf, build as buildPage, camel, columnsOf, command, arrange, filesOf, findDesign, findPart, inStyle, lookFile, untouched, ownFile, print, readMix, readPackages, shop, short, tell as tellPage, typesIn } from './core.mjs';
+import { Wrong, add as addDesigns, baseOf, build as buildPage, camel, columnsOf, command, arrange, filesOf, findDesign, findPart, inStyle, keyName, lookFile, untouched, ownFile, print, readMix, readPackages, shop, short, tell as tellPage, typesIn } from './core.mjs';
 import { Code, propsOf, readPacks, signOf, titleOf } from './example.mjs';
 import { AMOUNTS, cornersOf, pairs, recoloured, styles } from './look.mjs';
 import { PAGES, chosenIn, like, mixOf } from './pages.mjs';
@@ -73,10 +73,6 @@ function readAddress(text, options) {
     if (!(key in found)) found[key] = read;
   }
   if (!found.mix?.trim()) throw new Wrong('This address holds no designs. Put a dashboard together on the website and copy its address there.');
-  // The website shows more designs than are free. All that is missing in one answer, not one after the other
-  const have = (name, find) => { try { return !!find(name); } catch { return false; } };
-  const gone = [...new Set(found.mix.toLowerCase().split(',').map((one) => one.trim()))].filter((one) => /^[a-z-]+\/[a-z0-9-]+$/.test(one) && have(one.split('/')[0], findPart) && !have(one, findDesign));
-  if (gone.length) throw new Wrong(`The free project does not have ${gone.length} ${gone.length > 1 ? 'designs' : 'design'} of this dashboard: ${and(gone)}. Nothing was written. Ask whether others may take ${gone.length > 1 ? 'their' : 'its'} place: "${command} list ${[...new Set(gone.map((one) => one.split('/')[0]))].join(' ')}" shows which there are, and their names go into the address. If only free ones were picked, the address is cut off: copy it again on the website.`);
   return { mix: found.mix, look: lookFor(options, found) };
 }
 
@@ -507,10 +503,18 @@ async function move(project, folder, before, after, { force = false, data, icons
   const missing = next.missing.filter(({ field, path }) => !text(path)?.includes(`export const ${field}`)).map(({ key }) => key);
   if (missing.length) throw new Wrong(`There is no example data for ${and(missing)}. Give the props in the data: { "${missing[0]}": { ... } }. "guide ${missing[0]}" shows them.`);
 
-  // The designs.
+  // The designs. What is there already is not fetched again, so a change of colour needs no key.
   const there = ({ part, design }) => before && existsSync(join(folder, 'parts', part.id, `${design.main}.tsx`));
   const wanted = [...next.uses, ...more].filter((pick) => pick.design.free || !there(pick));
-  const fetched = await Promise.all(wanted.map(filesOf));
+  const extra = wanted.filter(({ part, design }) => before && !design.free && ![...old.uses, ...Object.entries(before.designs).map(([id, name]) => get(full(id, name)))].some((one) => one.part.id === part.id && one.design.name === design.name));
+  const closed = wanted.filter(({ design }) => !design.free).map((one) => short(one.part, one.design));
+  if (!before && closed.length > 1 && !process.env[keyName]) throw new Wrong(`This dashboard holds ${closed.length} paid designs: ${closed.join(', ')}. Get it at ${shop.replace(/\/$/, '')}/pricing${addressOf(after).match(/\?mix=[^&]*/)[0]}, then put your key into the environment variable ${keyName}. Nothing was written.`);
+  const fetched = await Promise.all(wanted.map((pick) => filesOf(pick).catch((error) => {
+    if (!(error instanceof Wrong) || !extra.includes(pick)) throw error;
+    const free = pick.part.designs.filter((one) => one.free && one.code).map((one) => short(pick.part, one));
+    const paid = old.uses.filter(({ design }) => !design.free).map((one) => short(one.part, one.design));
+    throw new Wrong(`This needs ${short(pick.part, pick.design)}, a paid design that is not in your dashboard. ${paid.length ? `Your key covers the paid designs of this dashboard: ${paid.join(', ')}.` : 'All designs of this dashboard are free, so it came without a key.'} Nothing was changed. Take a free one of the same part, ${and(free)}, or get the other at ${shop.replace(/\/$/, '')}/${pick.part.id}-${pick.design.name}. (${error.message})`);
+  })));
   const files = new Map(baseOf(after.style).map(([path, content]) => [`parts/${path}`, content]));
   for (const { path, text: content } of inStyle(fetched.flat(), after.style)) files.set(`parts/${path}`, content);
   const idle = [], designFiles = new Set(files.keys());
@@ -523,7 +527,7 @@ async function move(project, folder, before, after, { force = false, data, icons
   old?.files.set(LOOK, untouched(text(LOOK) ?? '') ? text(LOOK) : lookFile(lookOfState(before), folder));
   for (const [path, content] of next.files) files.set(path, content);
 
-  const report = { folder, project, state: after, written: [], kept: [], entries: next.entries, own: next.own, tight: next.tight.filter(({ page }) => !old?.entries.some(({ title }) => title === page)), uses: next.uses, types: typesIn(project) };
+  const report = { folder, project, state: after, written: [], kept: [], entries: next.entries, own: next.own, tight: next.tight.filter(({ page }) => !old?.entries.some(({ title }) => title === page)), uses: next.uses, extra: extra.map((pick) => short(pick.part, pick.design)), types: typesIn(project) };
   if (!before && !force) {
     const ours = existsSync(join(folder, 'parts/theme.css')) && readFileSync(join(folder, 'parts/theme.css'), 'utf8').includes('--ui-brand');
     const foreign = [...files].filter(([path, content]) => (!ours || !path.startsWith('parts/')) && existsSync(join(folder, path)) && !readFileSync(join(folder, path)).equals(Buffer.from(content))).map(([path]) => path);
@@ -629,7 +633,7 @@ async function single(mix, read, data, { brand, style, theme, amount, industry, 
 /** One more page, or more parts on a page that is there. */
 export async function page(title, parts, data, options = {}) {
   const { project = '.', to, force, icons } = options, found = load(project, to);
-  if (!found) throw new Wrong(`There is no ${FILE} in ${resolve(project, to ?? '.')}, so there is no dashboard to add a page to. Build one first: ${command} build "table/soft, stat/soft" --data data.json`);
+  if (!found) throw new Wrong(`There is no ${FILE} in ${resolve(project, to ?? '.')}, so there is no dashboard to add a page to. Build one first: ${command} build "<the address from the website>".`);
   const { folder, state } = found, name = String(title).replace(/\s+/g, ' ').trim();
   if (!name || name.length > 60) throw new Wrong('A page needs a name of 1 to 60 letters, such as "Customers".');
   const id = known(state, name), at = state.pages.findIndex((entry) => entry.title.toLowerCase() === name.toLowerCase() || (id && entry.page === id));
@@ -679,7 +683,7 @@ function together(old, more) {
 /** Another design for a part, another style, other colours, light or dark, another step. Everything else stays. */
 export async function change(designs, options = {}) {
   const { project = '.', to, force } = options, found = load(project, to);
-  if (!found) throw new Wrong(`There is no ${FILE} in ${resolve(project, to ?? '.')}, so there is no dashboard to change. Build one first: ${command} build "table/soft, stat/soft" --data data.json`);
+  if (!found) throw new Wrong(`There is no ${FILE} in ${resolve(project, to ?? '.')}, so there is no dashboard to change. Build one first: ${command} build "<the address from the website>".`);
   const { folder, state } = found, next = { ...state, designs: { ...state.designs } };
   for (const name of designs) {
     // The chart on the front page can be a line chart or a bar chart: chart=bar-chart/soft
@@ -713,7 +717,7 @@ export async function change(designs, options = {}) {
 
 /* ---- What was done and what comes next ---- */
 
-function tell({ folder, written: files, kept, entries, own, uses, types, state, first, page: added, more, changed, hand, start: begin = {}, idle = [], tight = [], stay = [] }) {
+function tell({ folder, written: files, kept, entries, own, uses, extra, types, state, first, page: added, more, changed, hand, start: begin = {}, idle = [], tight = [], stay = [] }) {
   const parts = files.filter((path) => path.startsWith('parts/') && !/^parts\/((look|theme|font)\.css|(glide|shape)\.ts)$/.test(path)), rest = files.filter((path) => !parts.includes(path));
   const free = uses.filter(({ design }) => design.free).length;
   const lines = [files.length ? `Written into ${folder}:` : `Nothing to write. The dashboard in ${folder} is as you asked for already.`, ...rest.map((path) => `  ${path}`)];
@@ -723,6 +727,7 @@ function tell({ folder, written: files, kept, entries, own, uses, types, state, 
   if (changed) lines.push(`Now in ${look}${state.single ? '' : ` On the website: ${addressOf(state)}`}`);
   for (const { id, title, name } of stay) lines.push(`The page "${title}" keeps ${name}, because that design was named for it. To change it there too, change pages/${id}.tsx.`);
   for (const { page, key, needs, gets } of tight) lines.push(`${key} on the page ${page} needs about ${needs} px and gets about ${gets} on a screen of 1440 px. Give it a row of its own with a comma, or take another design.`);
+  if (extra.length) lines.push(`Paid, and opened by your key: ${extra.join(', ')}.`);
   for (const { path, lines: change, gone } of kept) {
     if (!change.length) lines.push(`Left as it is, because the project has its own version: ${path}`);
     else lines.push(`Left as it is, because the project has ${gone ? 'taken it away or renamed it' : 'changed it'}: ${path}. This belongs in it:`, ...change.map((line) => `  ${line}`));

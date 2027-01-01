@@ -1,9 +1,11 @@
 # One figure
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-one
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Lap and Snowball.
 
-Three designs for one important figure and how it came about during the day. All take the same props, so you change the design by changing one import.
+Five designs for one important figure and how it came about during the day. All take the same props, so you change the design by changing one import.
 
+- `StatOneLap`: a ring. One full turn is all of yesterday. Today closes the ring and runs on in coral.
+- `StatOneSnowball`: the day grows as it rolls on. The area of each ball is everything up to that time.
 - `StatOneSoft`: a round icon, one large figure, and the day as bars in a soft block.
 - `StatOneSheet`: the figure on a sheet that comes forward, and the day below it.
 - `StatOneTwoTone`: the figure in a block of colour, joined to the day below it.
@@ -15,9 +17,9 @@ A press on a time says how much came in by then, or in that part of the day.
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { StatOneSoft } from './stat-one/soft';
+import { StatOneLap } from './stat-one/lap';
 
-<StatOneSoft
+<StatOneLap
   label="Revenue today"
   format="money"
   history={[2480, 4430, 5930, 5580.5]}
@@ -35,6 +37,8 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
+| Lap | `lap.tsx`, `lap.css`, `ring.ts`, `shared.tsx` |
+| Snowball | `snowball.tsx`, `snowball.css`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |

@@ -1,9 +1,17 @@
 # Map
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/map
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Cells, Reach, Bridge, Towers, Shelf, Lens, Dial and Straight.
 
-Three designs for what happens where: orders, guests or customers on a map, or the round of a van through a town. All of them take the same props, so you change the design by changing one import.
+Eleven designs for what happens where: orders, guests or customers on a map, or the round of a van through a town. All of them take the same props, so you change the design by changing one import.
 
+- `MapCells`: every place is a piece of the land, darker the more it is worth. The piece you pick grows into its card.
+- `MapReach`: three round areas around your warehouse show how long the way is.
+- `MapBridge`: a list and a map. The line you pick runs over to its place.
+- `MapTowers`: the land lies flat, and every place is a tower as high as its value.
+- `MapShelf`: the land stands in upright books. Under each region stands its sum.
+- `MapLens`: a lens shows the town of the place you pick.
+- `MapDial`: a round of a van, once by the clock around the edge and once on the streets inside.
+- `MapStraight`: the same round on the streets, and below it pulled straight.
 - `MapSoft`: a list and a map with pins. The icon says how far an item is.
 - `MapSheet`: list and map on one sheet. The larger the dot, the larger the value.
 - `MapTwoTone`: the value stands on the map, joined to the name of its place.
@@ -13,9 +21,9 @@ Three designs for what happens where: orders, guests or customers on a map, or t
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { MapSoft } from './map/soft';
+import { MapCells } from './map/cells';
 
-<MapSoft
+<MapCells
   title="Orders by place"
   note="Sat 19 Dec"
   labels={{ count: (orders) => (orders === 1 ? '1 order' : `${orders} orders`) }}
@@ -33,6 +41,12 @@ What each design needs beside `theme.css`:
 
 | Design | Files | Narrowest card |
 | --- | --- | --- |
+| Cells, Reach, Towers | `<design>.tsx`, `<design>.css` and the base | 340 px |
+| Bridge | `bridge.tsx`, `bridge.css` and the base | 480 px |
+| Shelf | `shelf.tsx`, `shelf.css` and the base | 720 px |
+| Lens | `lens.tsx`, `lens.css`, `town.tsx` and the base | 340 px |
+| Dial | `dial.tsx`, `dial.css`, `route.tsx`, `route.css`, `town.tsx` and the base | 340 px |
+| Straight | `straight.tsx`, `straight.css`, `route.tsx`, `route.css`, `town.tsx` and the base | 480 px |
 | Soft, Sheet, Two-tone | `<design>.tsx`, `<design>.css`, `everyday.tsx`, `everyday.css`, `everyday-layout.ts`, `data.ts`, `geometry.ts`, `hooks.ts`, `land.ts`, `spots.ts` | 340 px |
 
 The base is `card.tsx`, `card.css`, `data.ts`, `geometry.ts`, `hooks.ts`, `land.ts`, `placing.ts`, `spots.ts` and `use-map.ts`. `icons.tsx` holds the icons of the demo. The files that begin with `demo` or `check` are not needed in your project.
@@ -45,6 +59,8 @@ The base is `card.tsx`, `card.css`, `data.ts`, `geometry.ts`, `hooks.ts`, `land.
 | `items` | `MapItem[]` | required | Everything that has a place, see below. Items of one place are drawn as one: less than 2 miles apart, or less than a hundredth of the land when it is smaller, such as one city. |
 | `note` | `string` | none | Words after the number of items, such as "Sat 19 Dec". |
 | `land` | `Land` | the United States | The country, see below. |
+| `reach` | `Reach` | none | The three areas. Only `MapReach` uses it. |
+| `route` | `Route` | none | The round of the van. Only `MapDial` and `MapStraight` use it. |
 | `selected` | `string \| null` | none | The `place` that is picked, or the `id` of a stop. With it you steer the map from outside. |
 | `defaultSelected` | `string \| null` | the highest value, or the next stop | What is picked at the beginning. `null` for nothing. |
 | `onSelect` | `(selected: string \| null) => void` | none | Is told what was picked, and `null` when it was let go. |

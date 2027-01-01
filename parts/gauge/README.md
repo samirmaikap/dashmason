@@ -1,9 +1,11 @@
 # In the good range
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/gauge
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Slice and Cutaway.
 
-Three designs for one number on a scale of ranges: is it good, fair or bad, and how far is it from the next range? All take the same props, so you change the design by changing one import.
+Five designs for one number on a scale of ranges: is it good, fair or bad, and how far is it from the next range? All take the same props, so you change the design by changing one import.
 
+- `GaugeSlice`: half a round block, cut like a cake at the value now. What the value has reached stands up, the rest lies low.
+- `GaugeCutaway`: a round block with one layer for every range, cut open. The value stands in it as a column.
 - `GaugeSoft`: the scale is a thick arc. A round button lies where the value is.
 - `GaugeSheet`: one sheet with a line round it. The scale runs from edge to edge, and the value comes forward over it.
 - `GaugeTwoTone`: the scale stands up. Every range is as tall as it is long, beside its name.
@@ -13,9 +15,9 @@ Three designs for one number on a scale of ranges: is it good, fair or bad, and 
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { GaugeSoft } from './gauge/soft';
+import { GaugeSlice } from './gauge/slice';
 
-<GaugeSoft
+<GaugeSlice
   title="Time to pack an order"
   value={34}
   usual={42}
@@ -34,6 +36,8 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
+| Slice | `slice.tsx`, `slice.css`, `block.tsx`, `block.css`, `drawing.tsx`, `shared.ts` |
+| Cutaway | `cutaway.tsx`, `cutaway.css`, `block.tsx`, `block.css`, `drawing.tsx`, `shared.ts` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.ts` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.ts` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.ts` |

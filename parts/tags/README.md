@@ -1,13 +1,22 @@
 # Tags
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/tags
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Shelf, Quilt, Pocket, Folders, Waves, Fold, Bend, Sides and Keys.
 
-Four designs for a field with tags: what is on, what can be added, and a place to type. All take the same props, so you change the design by changing one import.
+Thirteen designs for a field with tags: what is on, what can be added, and a place to type. All thirteen take the same props, so you change the design by changing one import.
 
 - `TagsSoft`: the round sign says it, a tick is on and a plus can be added.
 - `TagsSheet`: field and suggestions are one sheet.
 - `TagsTwoTone`: the block in front counts the tags. Every tag is joined to its cross.
+- `TagsShelf`: every tag that is on is a board on the same wall, as long as its name. What you can add fills the room beside it.
+- `TagsQuilt`: patches above and below the field. A patch that is on is sewn to the field and to its neighbours, and stays where it is.
+- `TagsPocket`: a pocket with the field in its opening. What you add drops in, what you could add lies outside.
+- `TagsFolders`: a drawer of folders. Every tag sticks out under the one you type on.
+- `TagsWaves`: three layers, the one you type in, what is on, and what you can add.
 - `TagsNest`: a box in a box in a box.
+- `TagsFold`: a leaflet. Every line of tags is one more leaf.
+- `TagsBend`: one block you read like text. It is deep up to the last tag you added.
+- `TagsSides`: one block with two sides, what is on and what you can add.
+- `TagsKeys`: a row of keys. What is on is pressed down.
 
 ## Use it
 
@@ -34,6 +43,8 @@ What each design needs beside `theme.css`:
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx`, `shared.css` |
+| Shelf, Quilt, Pocket | the two files with the name of the design, such as `shelf.tsx` and `shelf.css`, and `joined.tsx`, `joined.css`, `pieces.tsx`, `pieces.css`, `shared.tsx`, `shared.css` |
+| The seven others | the two files with the name of the design, such as `keys.tsx` and `keys.css`, and `pieces.tsx`, `pieces.css`, `shared.tsx`, `shared.css` |
 
 ## Props
 

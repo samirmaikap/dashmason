@@ -1,12 +1,20 @@
 # Empty screen
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/empty
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Figure, Count, Folders, Waves, Pocket, Stream, Zero and Lead.
 
-Four designs for a list that has nothing to show: nothing archived yet, a filter in the way, a word that is not found, a new shop. They say why it is empty, and what you will see when you press the button. All take the same props, so you change the design by changing one import.
+Twelve designs for a list that has nothing to show: nothing archived yet, a filter in the way, a word that is not found, a new shop. They say why it is empty, and what you will see when you press the button. All twelve take the same props, so you change the design by changing one import.
 
 Nine are built round what the button brings back:
 
+- `EmptySunrise`: Figure. The number of entries you will see, very large, in one shape with the bar that holds the button.
+- `EmptyBowls`: Count. A pale field for where you are, and a deep one with a mark for every entry you will see.
+- `EmptyFolders`: a file drawer. The empty folder stands behind, and the one in front of it has something in it.
+- `EmptyWaves`: no boxes. The empty part is one layer, and the way on is the next.
 - `EmptyNest`: a box in a box. The one you look in is empty, the one round it is not.
+- `EmptyPocket`: an empty pocket. One that could have been in it looks out at the top.
+- `EmptyStream`: the entries flow in from the left. You see at which step the last one is held back.
+- `EmptyRoom`: Zero. A nought as high as the place. Its line runs on into the bar with the number and the button.
+- `EmptyLead`: the button is tied to the thing it changes, so you see what it will do.
 
 Three are for every day:
 
@@ -19,9 +27,9 @@ Three are for every day:
 Copy `theme.css` and this folder into your project, and load `theme.css` once. Put your list inside. It shows as long as it has entries, and the empty screen takes its place when it has none.
 
 ```tsx
-import { EmptySoft } from './empty/soft';
+import { EmptySunrise } from './empty/sunrise';
 
-<EmptySoft
+<EmptySunrise
   title="Orders"
   filters={<YourFilters />}
   steps={[{ label: 'All orders', count: 142 }, { label: 'Tanaka', count: 1 }, { label: 'Unfulfilled', count: orders.length }]}
@@ -32,7 +40,7 @@ import { EmptySoft } from './empty/soft';
   onAction={() => setUnfulfilled(false)}
 >
   <YourList orders={orders} />
-</EmptySoft>;
+</EmptySunrise>;
 ```
 
 `steps` go from everything down to your list. The last one counts your list: 0 means empty. The one before it is what the button brings back, here 1 order. So the button should take away the last step only, and leave the rest of the search as it is.
@@ -43,7 +51,8 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Sunrise, Bowls, Nest, Room | its own `.tsx` and `.css`, `scene.tsx`, `scene.css`, `frame.tsx`, `frame.css`, `shared.ts` |
+| Waves | its own `.tsx` and `.css`, `wave.tsx`, `scene.tsx`, `scene.css`, `frame.tsx`, `frame.css`, `shared.ts` |
+| Sunrise, Bowls, Folders, Nest, Pocket, Stream, Room, Lead | its own `.tsx` and `.css`, `scene.tsx`, `scene.css`, `frame.tsx`, `frame.css`, `shared.ts` |
 | Soft, Sheet, Two-tone | its own `.tsx` and `.css`, `everyday.tsx`, `everyday.css`, `frame.tsx`, `frame.css`, `shared.ts` |
 
 ## Four reasons to be empty

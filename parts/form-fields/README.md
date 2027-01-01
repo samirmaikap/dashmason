@@ -1,8 +1,8 @@
 # Form fields
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/form-fields
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Knob, Stretch, Swell, Window, Corner, Clover, Drum, Hand, Shelf, Folders, Waves, Fuse, Puzzle, Ring and River.
 
-Four designs for a short form. All of them take the same props, so you change the design by changing one import.
+Nineteen designs for a short form. All of them take the same props, so you change the design by changing one import.
 
 ## Use it
 
@@ -30,7 +30,22 @@ Every design needs its own `.tsx` and `.css`, and these four: `shared.tsx`, `sha
 
 | Design | What it is | Files | Needs too | Narrowest card |
 | --- | --- | --- | --- | --- |
+| `FormKnob` | The second answer is a knob to turn, the third a tank to fill, and both can be typed. Exactly 4 questions. | `knob` | `by-hand.tsx`, `by-hand.css`, `outline.ts` | 300 px |
+| `FormStretch` | A sheet as high as the second answer and as wide as the third. Pull its corner, or type. Exactly 4 questions. | `stretch` | `by-hand.tsx`, `by-hand.css` | 300 px |
+| `FormSwell` | A round body of four cells. The one you are in swells, and its neighbours give way. Exactly 4 questions. | `swell` | `by-hand.tsx`, `by-hand.css`, `outline.ts` | 300 px |
+| `FormWindow` | The first answer in large letters over the window, the second in a round in the middle. Every pane that is filled in grows on to it. Exactly 4 questions. | `window` | `pieces.tsx`, `pieces.css`, `outline.ts` | 300 px |
+| `FormCorner` | A square cut in four. The cut moves to give you room, and closes between the answers. Exactly 4 questions. | `corner` | `pieces.tsx`, `pieces.css`, `outline.ts` | 300 px |
+| `FormClover` | Four leaves. An answered one grows on to the round middle, which counts them. Exactly 4 questions. | `clover` | `pieces.tsx`, `pieces.css`, `outline.ts` | 300 px |
+| `FormDrum` | A band for each question. Answered ones close up to one drum, an empty one lies loose. | `drum` | `pieces.tsx`, `pieces.css` | 300 px |
+| `FormHand` | A hand of cards. The question you are on comes to the front. | `hand` | | 480 px |
+| `FormShelf` | Answers stand like book spines. The question you are on opens wide. | `shelf` | | 400 px |
+| `FormFolders` | Each question is a folder. The one you open slides out from the pile. | `folders` | | 480 px |
 | `FormNest` | Each question sits inside the one before it. | `nest` | | 400 px |
+| `FormWaves` | Each question is a layer, and the one you are on swells. | `waves` | | 340 px |
+| `FormFuse` | Answered questions grow into each other. | `fuse` | | 400 px |
+| `FormPuzzle` | An answered question clicks into its neighbours. Exactly 4 questions. | `puzzle` | | 440 px |
+| `FormRing` | One place to type. Four answers close the ring around it. Exactly 4 questions. | `ring` | | 364 px |
+| `FormRiver` | One band fills as far as you have got. | `river` | | 400 px |
 | `FormSoft` | Soft blocks. An answered one turns deep blue and joins the ones beside it. | `soft` | `everyday.tsx`, `everyday.css` | 340 px |
 | `FormSheet` | One clean sheet. The line you are in comes forward. | `sheet` | `everyday.tsx`, `everyday.css` | 340 px |
 | `FormTwoTone` | The name in a block of colour, joined to the answer. | `two-tone` | `everyday.tsx`, `everyday.css` | 340 px |

@@ -9,7 +9,7 @@ import { styles } from './look.mjs';
 import { add, build, change, page } from './whole.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { command } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
+const { command, key } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
 const worn = Object.keys(styles()); // Clean alone is no choice, so nothing speaks of styles then
 const help = `${command} rules                      how a good dashboard is put together, read this first
 ${command} list                       all parts, and what each is for
@@ -44,7 +44,9 @@ ${worn.length > 1 ? `--style ${worn[1].padEnd(9)} a style of the website, clean 
 --force           also replaces files that you have changed
 
 After add, build, page and change it tells our website which of these it was, the designs, the style and its version.
-Nothing of your project goes along. DO_NOT_TRACK=1 switches that off.`;
+Nothing of your project goes along. DO_NOT_TRACK=1 switches that off.
+
+Paid designs need your key in the environment variable ${key}.`;
 
 try {
   const { values, positionals } = parseArgs({

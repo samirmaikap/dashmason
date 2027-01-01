@@ -1,9 +1,11 @@
 # Small charts for a table
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/row-charts
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Seam and Floors.
 
-Three designs for a table in which every row has five small charts: its weeks, its stock, its share of sales, the days to deliver, and up or down. All take the same props, so you change the design by changing one import. The five small charts are also there on their own, for a table of yours.
+Five designs for a table in which every row has five small charts: its weeks, its stock, its share of sales, the days to deliver, and up or down. All five take the same props, so you change the design by changing one import. The five small charts are also there on their own, for a table of yours.
 
+- `RowChartsSeam`: coloured sheets lie on each other, and their edges are the charts. The edge of one sheet is the share, the edge of the last one is up or down.
+- `RowChartsFloors`: five solid bodies stand side by side, and each row is one floor through all of them.
 - `RowChartsSoft`: every row is a soft block. The one you press opens and its charts grow.
 - `RowChartsSheet`: one sheet. The row you press comes forward in light blue, larger.
 - `RowChartsTwoTone`: the name stands in a block of its own, the charts beside it.
@@ -93,6 +95,7 @@ What is left out, or `null`, is not known: a dash stands in its place, and a scr
 
 | Design | Files beside `theme.css` |
 | --- | --- |
+| Seam, Floors | `<design>.tsx`, `<design>.css`, `card.tsx`, `card.css`, `shapes.tsx`, `columns.ts`, `data.ts`, `geometry.ts`, `hooks.ts`, `letters.ts` |
 | Soft, Sheet, Two-tone | `<design>.tsx`, `<design>.css`, `everyday.tsx`, `everyday.css`, `small.tsx`, `small.css`, `data.ts`, `geometry.ts`, `hooks.ts`, `letters.ts` |
 
 ## Good to know

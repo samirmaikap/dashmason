@@ -1,8 +1,8 @@
 # Board
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/board
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Bend, Shelf, Stream, Domes, Wallet, Arc and Index.
 
-Three designs of the same thing: work that moves from stage to stage, such as orders on their way out. People pull a card, press it, or use the keys. All take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
+Ten designs of the same thing: work that moves from stage to stage, such as orders on their way out. People pull a card, press it, or use the keys. All ten take the same props, so you swap the design by changing one import. React 18 or 19, nothing else.
 
 ## Use it
 
@@ -11,9 +11,9 @@ Three designs of the same thing: work that moves from stage to stage, such as or
 3. Write:
 
 ```tsx
-import { BoardSoft } from './board/soft';
+import { BoardBend } from './board/bend';
 
-<BoardSoft
+<BoardBend
   title="Orders"
   stages={[{ value: 'new', label: 'New' }, { value: 'packed', label: 'Packed' }, { value: 'sent', label: 'Sent' }]}
   items={[
@@ -61,6 +61,13 @@ import { BoardSoft } from './board/soft';
 | Soft | `soft.tsx` `everyday.tsx` `shared.ts` `soft.css` `everyday.css` |
 | Sheet | `sheet.tsx` `everyday.tsx` `shared.ts` `sheet.css` `everyday.css` |
 | Two-tone | `two-tone.tsx` `everyday.tsx` `shared.ts` `two-tone.css` `everyday.css` |
+| Bend | `bend.tsx` `board.tsx` `layout.ts` `shared.ts` `board.css` |
+| Shelf | `shelf.tsx` `board.tsx` `layout.ts` `shared.ts` `shelf.css` `board.css` |
+| Stream | `stream.tsx` `board.tsx` `layout.ts` `shared.ts` `stream.css` `board.css` |
+| Domes | `domes.tsx` `board.tsx` `layout.ts` `shared.ts` `board.css` |
+| Wallet | `wallet.tsx` `board.tsx` `layout.ts` `shared.ts` `wallet.css` `board.css` |
+| Arc | `arc.tsx` `board.tsx` `layout.ts` `shared.ts` `arc.css` `board.css` |
+| Index | `index.tsx` `board.tsx` `layout.ts` `shared.ts` `index.css` `board.css` |
 
 `demo*`, `check*` and `ready.json` are not needed in your project.
 
@@ -77,3 +84,10 @@ Index is in `index.tsx`. Write its import out in full, `./board/index`, so that 
 
 | Design | Good to know |
 |---|---|
+| Bend | The band turns, so every second line runs from right to left. The right arrow key still goes to the next stage. |
+| Shelf | Two stages stand open. The names of the others stand on their side. A press on a name opens it. |
+| Stream | From seven cards in a stage on, it stays as thick and says how many more there are. |
+| Domes | The cards sort themselves by amount, so you choose the stage and not the place in it. The whole pile is exact. A small card is drawn taller than its amount, so that it can be read. |
+| Wallet | With seven stages at 720 px a card has room for the first name and the amount. |
+| Arc | First names only, the rest is in the large card in the middle. At 720 px for up to five stages. If an amount is too long for the ring, only the large card shows amounts. |
+| Index | You see the cards of one stage at a time. A press on a name opens it. |

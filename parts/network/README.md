@@ -1,16 +1,16 @@
 # What hangs on what
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/network
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Load, Hollow and Bell.
 
-One part in the middle, what comes into it, what hangs on it, and what hangs on that: orders between the shop and the label printer, bookings, requests to a server. One look says what stands still and who waits for it. Three designs with the same props, so you swap one for another by changing the import.
+One part in the middle, what comes into it, what hangs on it, and what hangs on that: orders between the shop and the label printer, bookings, requests to a server. One look says what stands still and who waits for it. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { NetworkSoft } from './soft';
+import { NetworkLoad } from './load'; // or NetworkHollow, NetworkBell, NetworkSoft, NetworkSheet, NetworkTwoTone
 
-<NetworkSoft
+<NetworkLoad
   title="Where orders run, today"
   parts={[
     { id: 'store', label: 'Online store' },
@@ -32,6 +32,9 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 
 | Design | What it is | Its files |
 | --- | --- | --- |
+| `NetworkLoad` | Every part stands on the one it needs. What waits floats, for nothing holds it up. | `load.*`, `drawing.*` |
+| `NetworkHollow` | Solid rods go through one wall. Behind a part that stands still the tube is empty. | `hollow.*`, `drawing.*` |
+| `NetworkBell` | One body opens to everything that needs it. A part that waits is an empty hole. | `bell.*`, `drawing.*` |
 | `NetworkSoft` | Soft boxes, and wide bands between them. | `soft.*`, `everyday.*` |
 | `NetworkSheet` | Every column is one sheet with thin lines. The part you press comes forward. | `sheet.*`, `everyday.*` |
 | `NetworkTwoTone` | Every name in its own block, joined to its value. | `two-tone.*`, `everyday.*` |

@@ -1,16 +1,16 @@
 # Where people drop out
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/funnel
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Axle, Carve and Hundred.
 
-After which step do most people leave, and how many come to the end? From a visit to an order, from a search to a booking, from a sign-up to a subscription. Three designs with the same props, so you swap one for another by changing the import.
+After which step do most people leave, and how many come to the end? From a visit to an order, from a search to a booking, from a sign-up to a subscription. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { FunnelSoft } from './soft';
+import { FunnelAxle } from './axle'; // or FunnelSoft from './soft', and so on
 
-<FunnelSoft
+<FunnelAxle
   title="From visit to order, today"
   unit="visits"
   items={[
@@ -32,6 +32,9 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 
 | Design | Import | Files | Shows |
 | --- | --- | --- | --- |
+| Axle | `FunnelAxle` | `axle.tsx` | one thick axle goes through a disc at every step and comes out thinner. Coral is the disc that takes the largest share |
+| Carve | `FunnelCarve` | `carve.tsx`, `cut.ts` | the card is everyone who came, and every step cuts off the ones who leave. Coral is who came to the end |
+| Hundred | `FunnelHundred` | `hundred.tsx` | a hundred of them stand on a plate, each one as tall as the step it reached. Coral is who came to the end |
 | Soft | `FunnelSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | a numbered block for each step with its bar, and between two blocks how many leave |
 | Sheet | `FunnelSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | one sheet with a bar for each step, and one step comes forward |
 | Two-tone | `FunnelTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | one part of each bar goes on to the next step, the other one leaves |
@@ -80,6 +83,7 @@ Axle, Carve and Hundred move for 380 ms when you choose another step, and not at
 - Money. It counts people, visits, orders.
 - Several ways beside each other, such as phone and desktop.
 - More than eight steps, or less than three, are not what it was drawn for. One and two still work.
+- Hundred: a step with less than half a percent has no pin, and its number is "<1". Two steps with nearly the same number look the same.
 - Axle and Carve write on the drawing only when every word has room there. In a narrow box, with many steps or with long names the words stand in a row under it.
 - Carve leaves the count out where a field is too small for it. Screen readers still hear it.
 - Loading or error states.

@@ -1,16 +1,16 @@
 # Days without a fault
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/uptime
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Spindle, Crest and Hub.
 
-How long did everything run without a fault, and which service stopped when? A shop's website and payments over ninety days, the lifts of a hotel, the parts of a software product. Three designs with the same props, so you swap one for another by changing the import.
+How long did everything run without a fault, and which service stopped when? A shop's website and payments over ninety days, the lifts of a hotel, the parts of a software product. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { UptimeSoft } from './soft';
+import { UptimeSpindle } from './spindle'; // or UptimeSoft from './soft', and so on
 
-<UptimeSoft
+<UptimeSpindle
   title="Days without a fault"
   now="2026-12-19"
   days={90}
@@ -30,6 +30,9 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 
 | Design | Import | Files | Shows |
 | --- | --- | --- | --- |
+| Spindle | `UptimeSpindle` | `spindle.tsx` | every service is a column of its days, broken where a plate sticks out. The ring of the plate has the area of the minutes |
+| Crest | `UptimeCrest` | `crest.tsx` | every time without a fault grows into a quarter disc, and a fault throws it back to zero. The minutes hang under the ground |
+| Hub | `UptimeHub` | `hub.tsx` | a field for each service around one plate with the good days. A ball lies on its edge where a service stopped |
 | Soft | `UptimeSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | a pale block for each service with a round sign: does it run today? |
 | Sheet | `UptimeSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | all services on one sheet, and the one with the longest fault comes forward |
 | Two-tone | `UptimeTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | name and share in one tone, the days in the other |

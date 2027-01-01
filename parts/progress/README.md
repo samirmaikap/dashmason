@@ -1,14 +1,14 @@
 # Progress
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/progress
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Tally, Drops, Road, Arches, Tank and Ring.
 
-Orders packed, rooms cleaned, accounts moved. Three designs with the same props, so you swap one for another by changing the import.
+Orders packed, rooms cleaned, accounts moved. Nine designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { ProgressSoft } from './soft';
+import { ProgressSoft } from './soft'; // or ProgressTank from './tank', and so on
 
 <ProgressSoft
   title="Today" hint="19 Dec, 14:00"
@@ -31,6 +31,12 @@ Every design needs `shared.tsx`, `shared.css` and `data.ts`, and these:
 | Soft | `ProgressSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | all jobs, the first one large |
 | Sheet | `ProgressSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | all jobs, the first one large |
 | Two-tone | `ProgressTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | all jobs, the first one large |
+| Tally | `ProgressVan` | `van.tsx`, `van.css`, `one-job.tsx`, `one-job.css`, `drawing.ts` | the first job, one piece for every order |
+| Road | `ProgressRoad` | `road.tsx`, `one-job.tsx`, `one-job.css`, `drawing.ts` | the first job, as a way to the pickup |
+| Drops | `ProgressDrops` | `drops.tsx`, `drops.css`, `one-job.tsx`, `one-job.css`, `drawing.ts` | the first job |
+| Tank | `ProgressTank` | `tank.tsx`, `tank.css`, `one-job.tsx`, `one-job.css`, `drawing.ts` | the first job |
+| Ring | `ProgressRing` | `ring.tsx`, `one-job.tsx`, `one-job.css`, `drawing.ts` | the first job |
+| Arches | `ProgressArches` | `arches.tsx`, `arches.css`, `one-job.tsx`, `one-job.css`, `drawing.ts` | the first three jobs |
 
 ## Props
 

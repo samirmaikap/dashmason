@@ -1,16 +1,16 @@
 # What it is made of
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-made-of
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Shell, Sway and Wheel.
 
-One figure and the parts it comes from: revenue by channel, bookings by way, revenue by plan. Three designs with the same props, so you swap one for another by changing the import.
+One figure and the parts it comes from: revenue by channel, bookings by way, revenue by plan. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { MadeOfSoft } from './soft';
+import { MadeOfShell } from './shell'; // or MadeOfSway, MadeOfWheel, MadeOfSoft, MadeOfSheet, MadeOfTwoTone
 
-<MadeOfSoft
+<MadeOfShell
   title="Revenue today" change={6.2}
   format="money" currency="USD" locale="en-US"
   labels={{ up: 'Up {change} on yesterday', down: 'Down {change} on yesterday', same: 'Same as yesterday' }}
@@ -22,6 +22,9 @@ Copy the files of the design you want, and with every design `shared.tsx`, `shar
 
 | Design | What it is | Its files |
 | --- | --- | --- |
+| `MadeOfShell` | Chambers of one shell. The largest part opens it, the smallest closes it. | `shell.*`, `shape.*`, `geometry.ts` |
+| `MadeOfSway` | One slab of bodies that lie on each other, each name along its own curve. | `sway.*`, `shape.*`, `geometry.ts` |
+| `MadeOfWheel` | The whole card is cut up around the figure. The part you press runs into the middle. | `wheel.*`, `shape.*`, `geometry.ts` |
 | `MadeOfSoft` | One bar of soft blocks over the list. | `soft.*`, `everyday.*` |
 | `MadeOfSheet` | Every line is filled as far as its share. | `sheet.*`, `everyday.*` |
 | `MadeOfTwoTone` | Every name in its own colour, joined to a bar as long as its share. | `two-tone.*`, `everyday.*` |

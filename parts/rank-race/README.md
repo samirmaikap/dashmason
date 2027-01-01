@@ -1,14 +1,14 @@
 # Who passed whom
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/rank-race
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Nudge, Hoops and Lock.
 
-Best sellers month by month, rooms by nights sold, plans by revenue: who was first, who passed whom, and who fell behind. Three designs with the same props, so you swap one for another by changing the import.
+Best sellers month by month, rooms by nights sold, plans by revenue: who was first, who passed whom, and who fell behind. Six designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { RankRaceSoft } from './soft';
+import { RankRaceSoft } from './soft'; // or RankRaceHoops from './hoops', and so on
 
 <RankRaceSoft
   title="Best sellers, July to December"
@@ -31,6 +31,9 @@ Every design needs `shared.tsx`, `shared.css` and `data.ts`, and these:
 | Soft | `RankRaceSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | the last amount of each, from 560 px on |
 | Sheet | `RankRaceSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | the same |
 | Two-tone | `RankRaceTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | the same |
+| Nudge | `RankRaceNudge` | `nudge.tsx`, `nudge.css`, `drawn.tsx`, `drawn.css`, `drawing.ts` | the places won or lost since the first time, as far as a disc sticks out, and every amount of the chosen time as the height of a disc |
+| Hoops | `RankRaceHoops` | `hoops.tsx`, `hoops.css`, `drawn.tsx`, `drawn.css`, `drawing.ts` | every amount as the height of a disc, and all of them together as the height of the column |
+| Lock | `RankRaceLock` | `lock.tsx`, `lock.css`, `drawn.tsx`, `drawn.css`, `drawing.ts` | who is just ahead and who is just behind |
 
 ## Props
 

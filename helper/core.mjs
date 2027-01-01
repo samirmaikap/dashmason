@@ -6,8 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { cornersOf, lookCss, shapeOf } from './look.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { address, command: called, parts } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
-export const command = called, shop = address;
+const { address, command: called, key: KEY, parts } = JSON.parse(readFileSync(join(here, 'catalogue.json'), 'utf8'));
+export const command = called, keyName = KEY;
+export const shop = process.env.DASHBOARD_ADDRESS ?? address;
 const ready = parts.map((part) => ({ ...part, designs: part.designs.filter(({ code }) => code) })).filter(({ designs }) => designs.length);
 
 /** A mistake of the caller. Its message says what to do. */
@@ -18,14 +19,18 @@ export const short = (part, design) => `${part.id}/${design.name === 'everyday-t
 
 /* ---- Looking ---- */
 
+// An AI that nobody tells of the key builds with free designs alone: the examples in SKILL.md are free ones. Seen with a fresh one on 31 December 2026.
+// It stands first, because some tools cut a long answer off at the end
+const keyed = process.env[KEY] ? `${KEY} is set: somebody has paid for more, so do not build with free designs alone. Give the part that leads and one or two beside it a paid design whose idea says something about this work. "list <part>" tells the idea of each. The other parts stay in their set. Never show the key. If it opens one dashboard only, ask for the address of that dashboard and build that.\n\n` : '';
+
 /** All parts in one line each, or the designs of the parts that are named. */
 export function list(names = []) {
-  if (names.length) return names.map((name) => designsOf(findPart(name))).join('\n\n');
+  if (names.length) return keyed + names.map((name) => designsOf(findPart(name))).join('\n\n');
   const line = (part) => {
     const names = (free) => part.designs.filter((design) => design.free === free).map((design) => short(part, design).split('/')[1]).join(', ');
     return `${part.id}: ${part.job}\n  free: ${names(true) || 'none'}${names(false) ? ` | paid: ${names(false)}` : ''}`;
   };
-  return ready.map(line).join('\n');
+  return keyed + ready.map(line).join('\n');
 }
 
 /** The title, where nobody would guess it from the name. The guides use it. */
@@ -40,7 +45,7 @@ function designsOf(part) {
 }
 
 /** How a part is used: an example and every prop. All designs of a part take the same props. */
-export const guide = (names) => names.map((name) => readFileSync(join(here, '../parts', findPart(name).id, 'README.md'), 'utf8')).join('\n\n---\n\n');
+export const guide = (names) => keyed + names.map((name) => readFileSync(join(here, '../parts', findPart(name).id, 'README.md'), 'utf8')).join('\n\n---\n\n');
 
 export function findPart(name) {
   const part = ready.find(({ id }) => id === name.trim().toLowerCase());
@@ -89,8 +94,28 @@ export function readMix(mix) {
 
 /* ---- Getting the files ---- */
 
-/** The files of a design. */
-export const filesOf = async ({ part, design }) => design.files.map((file) => ({ path: `${part.id}/${file}`, text: readFileSync(join(here, '../parts', part.id, file), 'utf8') }));
+/** The files of a design. Free ones are in this package, paid ones come from the website and need a key. */
+export async function filesOf({ part, design }) {
+  if (design.free) return design.files.map((file) => ({ path: `${part.id}/${file}`, text: readFileSync(join(here, '../parts', part.id, file), 'utf8') }));
+
+  const name = short(part, design);
+  const key = process.env[KEY];
+  if (!key) throw new Wrong(`${name} is a paid design. Get it at ${shop}, then put your key into the environment variable ${KEY}. Free designs of this part: ${part.designs.filter((one) => one.free && one.code).map((one) => short(part, one)).join(', ')}.`);
+  // Only to our own website, or to a copy of it on this computer. Else whoever sets DASHBOARD_ADDRESS in a project gets the key of the buyer
+  if (shop !== address && !(URL.canParse(shop) && ['localhost', '127.0.0.1'].includes(new URL(shop).hostname))) throw new Wrong(`The key is only sent to ${address}, and DASHBOARD_ADDRESS names ${shop}. Nothing was sent.`);
+
+  const url = `${shop.replace(/\/$/, '')}/api/design?${new URLSearchParams({ part: part.id, design: design.name })}`;
+  const answer = await fetch(url, { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20_000) }).catch(() => {
+    throw new Wrong(`${shop} did not answer, so ${name} could not be fetched. Some tools keep commands off the internet, Codex does: allow it for this command, or add the server from ${shop.replace(/\/$/, '')}/connect. Free designs work without it, but do not take one in place of a paid one without asking.`);
+  });
+  const body = await answer.json().catch(() => ({}));
+  if (!answer.ok) throw new Wrong(`${name}: ${body.error ?? `the website answered with ${answer.status}.`}${body.address ? ` ${body.address}` : ''}`);
+
+  const files = (body.files ?? []).filter(({ path }) => path !== 'theme.css');
+  const odd = files.find(({ path, text }) => !/^[a-z-]+\/[\w-]+\.(tsx?|css)$/.test(path) || typeof text !== 'string');
+  if (odd || !files.length) throw new Wrong(`The website sent something for ${name} that is not a design. Nothing was written.`);
+  return files;
+}
 
 /* ---- Writing into a project ---- */
 
@@ -177,7 +202,7 @@ export async function build(designs, data, { brand, theme = 'light', icons = 'lu
   return report;
 }
 
-/** The file with the colours that were picked. It is read after theme.css. */
+/** The file with the colours that were picked. It is read after theme.css. The paid designs in the project bring their own rules for it. */
 export function lookFile(look, folder, fetched = []) {
   const parts = join(folder, 'parts'), rules = new Map((existsSync(parts) ? readdirSync(parts, { recursive: true }).map((path) => path.replaceAll('\\', '/')) : []).filter(isLook).map((path) => [path, readFileSync(join(parts, path), 'utf8')]));
   for (const { path, text } of fetched) if (isLook(path)) rules.set(path, text);

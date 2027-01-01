@@ -1,14 +1,14 @@
 # Shares
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/area-share
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Dome.
 
-How a whole splits up, and how that split changes: revenue by sales channel, bookings by kind of guest, subscriptions by plan. Three designs with the same props, so you swap one for another by changing the import.
+How a whole splits up, and how that split changes: revenue by sales channel, bookings by kind of guest, subscriptions by plan. Four designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { ShareSoft } from './soft';
+import { ShareSoft } from './soft'; // or ShareDome from './dome', and so on
 
 <ShareSoft
   title="Share of revenue"
@@ -30,6 +30,7 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | Soft | `ShareSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | all parts on each other, up to 100% |
 | Sheet | `ShareSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | a line for each part, all to one scale |
 | Two-tone | `ShareTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | one part against all the others together |
+| Dome | `ShareDome` | `dome.tsx`, `dome.css` | the first moment in the middle, the last one at the rim |
 
 ## Props
 

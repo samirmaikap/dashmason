@@ -1,16 +1,16 @@
 # Two weeks
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/bar-versus
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Halves and Ledge.
 
-This week beside last week, this year beside the year before, day by day or thing by thing. Three designs with the same props, so you swap one for another by changing the import.
+This week beside last week, this year beside the year before, day by day or thing by thing. Five designs with the same props, so you swap one for another by changing the import.
 
 ## Use it
 
 ```tsx
 import '../theme.css';
-import { BarVersusSoft } from './soft';
+import { BarVersusHalves } from './halves'; // or BarVersusSoft from './soft', and so on
 
-<BarVersusSoft
+<BarVersusHalves
   title="Revenue this week"
   format="money" currency="USD" locale="en-US"
   series={{ name: 'This week', points: [{ x: '2026-12-18', y: 17345.1 }, { x: '2026-12-19', y: 18420.5 }] }}
@@ -29,6 +29,8 @@ Every design needs `shared.tsx`, `shared.css`, `data.ts` and `drawing.ts`, and t
 | Soft | `BarVersusSoft` | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css` | height of a bar: the amount |
 | Sheet | `BarVersusSheet` | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css` | height of a bar: the amount |
 | Two-tone | `BarVersusTwoTone` | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css` | height of a bar: the amount |
+| Halves | `BarVersusHalves` | `halves.tsx`, `halves.css`, `pressed.tsx`, `pressed.css` | width of a half: the amount. Its light end is what it has more, its orange end what it has less |
+| Ledge | `BarVersusLedge` | `ledge.tsx`, `ledge.css`, `pressed.tsx`, `pressed.css` | height of a column: only the difference. What is more stands on the ledge, what is less hangs under it |
 
 ## Props
 

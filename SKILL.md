@@ -7,11 +7,11 @@ description: Finished React designs for dashboards and admin pages, with typed p
 
 Do not draw a part yourself that is on the list below. You choose the parts and bring the data, the helper places the files.
 
-`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs no internet. With an MCP server the tools have the same names. It tells our website what was used, `DO_NOT_TRACK=1` stops it.
+`helper` stands for `node <folder of this file>/helper/helper.mjs`, which needs the internet only for paid designs, or for `npx -y --allow-git=root github:samirmaikap/dashmason`. With an MCP server the tools have the same names. It tells our website what was used, `DO_NOT_TRACK=1` stops it.
 
 **Is there no `helper/catalogue.json` beside this file?** The site this copy came from has left files out, and nothing here runs. Say so, get all of it with `npx skills add samirmaikap/dashmason`, and use that copy.
 
-**Is there an address with `?mix=` in it?** Somebody has put this dashboard together on the website. Give the whole address to `helper build "<address>"`: it writes every page as it stands there. Do not swap a design, leave a page out or lay one out anew. If the helper does not have some of its designs, it writes nothing and names them: tell the person which, and ask before you put others in their place. Go on with "After an address" below.
+**Is there an address with `?mix=` in it?** Somebody has put this dashboard together on the website. Give the whole address to `helper build "<address>"`: it writes every page as it stands there. Do not swap a design, leave a page out or lay one out anew. Go on with "After an address" below.
 
 **Is there a `dashboard.json` in the project?** Go on with "Extending a dashboard" below.
 
@@ -49,6 +49,7 @@ Do not draw a part yourself that is on the list below. You choose the parts and 
 - **A swap changes only the drawing.** Title, unit, days and data stay, and one series is not split to get more colours. Would another measure say more, or does the new chart leave out the total? Say so first. On one page alone: `helper add line-chart/nest`, then its name takes the place of the old one there. `helper change` is for all pages.
 - **What the project has changed stays.** Where the helper leaves a file alone, it prints the lines that belong in it: put them in. `--force` throws the changes of the project away, so ask first.
 - **Stay in the set.** No second table design, no other library. If no part fits, draw one: `own/claims` keeps a place for it, see "A part of your own".
+- **A paid design outside of what was bought** is not put in. The helper names it and the free ones of the same part. Let the person choose.
 
 ## How the page is laid out
 
@@ -131,3 +132,7 @@ For forms, windows and pages of their own: `breadcrumbs`, `page-numbers`, `accor
 - **Decoration:** gradients, glowing edges, emoji as icons, capitals for small headings, cards inside cards, an animation when the page opens. What opens or moves glides already (`parts/glide.ts`).
 - **Words for programmers.** People say "Not paid yet", not "Status: pending".
 - **One language.** Set `locale` and `currency` on every part that takes them, and `labels` when the page is not in English.
+
+## Paid designs
+
+They need a key in the variable `DASHBOARD_KEY`. Never write it into a file or show it. If set, `helper guide` says what to do. If not, take free designs. Commands in Codex have no internet: ask for it or use the MCP server.

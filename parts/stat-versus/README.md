@@ -1,9 +1,10 @@
 # This week and last week
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-versus
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Swell.
 
-Three designs for two weeks beside each other. All take the same props, so you change the design by changing one import.
+Four designs for two weeks beside each other. All take the same props, so you change the design by changing one import.
 
+- `StatVersusSwell`: last week is a round disc. Every day that brought more swells out of its edge, and every day that brought less bites into it in coral.
 - `StatVersusSoft`: this week large in a soft block, last week beside it, and the days in pairs below.
 - `StatVersusSheet`: this week comes forward over last week, with the days on the same sheet.
 - `StatVersusTwoTone`: two weeks as two joined blocks, and every day as a pair of the two.
@@ -15,9 +16,9 @@ A press on a day says what it brought, and how much more or less than the same d
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { StatVersusSoft } from './stat-versus/soft';
+import { StatVersusSwell } from './stat-versus/swell';
 
-<StatVersusSoft
+<StatVersusSwell
   label="Revenue this week"
   format="money"
   history={[11204.6, 14210.4, 15902.75, 12640.2, 16118.3, 17345.1, 18420.5]}
@@ -34,6 +35,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
+| Swell | `swell.tsx`, `swell.css`, `wave.ts`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |

@@ -1,9 +1,10 @@
 # Is all well
 
-Free designs: Soft, Sheet and Two-tone. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/stat-well
+Free, and in this project: Soft, Sheet and Two-tone. Paid, from https://dashmason.com: Socket.
 
-Three designs for one question: do I have to do something? All take the same props, so you change the design by changing one import.
+Four designs for one question: do I have to do something? All take the same props, so you change the design by changing one import.
 
+- `StatWellSocket`: all that is well lies flat in one quiet card. What needs you has come up out of its round place, and goes back in when it is done.
 - `StatWellSoft`: what needs you is one large block. All that is fine stands small below it.
 - `StatWellSheet`: what needs you comes forward with its button. The rest lies on the sheet below.
 - `StatWellTwoTone`: a large block for what needs you, joined to one small block for each thing.
@@ -13,9 +14,9 @@ Three designs for one question: do I have to do something? All take the same pro
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { StatWellSoft } from './stat-well/soft';
+import { StatWellSocket } from './stat-well/socket';
 
-<StatWellSoft
+<StatWellSocket
   items={[
     { name: 'Payments', status: 'All going through', isFine: true },
     { name: 'Delivery', status: 'On time', isFine: true },
@@ -33,6 +34,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
+| Socket | `socket.tsx`, `socket.css`, `shared.tsx` |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |

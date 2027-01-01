@@ -1,9 +1,15 @@
 # Filter bar
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/filter-bar
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Dial, Overlap, Stream, Fuse, Views and Shelf.
 
-Four designs for the question over a list: Fulfilment is Unfulfilled, Total is over $50. All take the same props, so you change the design by changing one import.
+Ten designs for the question over a list: Fulfilment is Unfulfilled, Total is over $50. All take the same props, so you change the design by changing one import.
 
+- `FilterBarDial`: rings that people turn until their question stands at the top.
+- `FilterBarOverlap`: fields that lie over each other. What passes every filter lies where they meet.
+- `FilterBarStream`: a stream that gets thinner at every filter. The rows that stop there run out beside it.
+- `FilterBarFuse`: drops in one chain. Each is as large as what it leaves.
+- `FilterBarViews`: people choose in a picture: slices, rounds and bars.
+- `FilterBarShelf`: everything people can filter on is a book. The one they take out opens.
 - `FilterBarNest`: boxes in boxes. A row that does not fit stays one box further out.
 - `FilterBarSoft`: soft tiles, one for each filter.
 - `FilterBarSheet`: the filters are cells of one sheet.
@@ -41,7 +47,7 @@ What each design needs beside `theme.css`:
 
 | Design | Files |
 | --- | --- |
-| Nest | its own `.tsx` and `.css`, and the shared files |
+| Dial, Overlap, Stream, Fuse, Views, Shelf, Nest | its own `.tsx` and `.css`, and the shared files |
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |

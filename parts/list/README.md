@@ -1,22 +1,29 @@
 # List
 
-Free designs: Soft, Sheet, Two-tone and Nest. A design with another name that this guide speaks of is not among them. To look at: https://dashmason.com/list
+Free, and in this project: Soft, Sheet, Two-tone and Nest. Paid, from https://dashmason.com: Mosaic, Desk, Shelf, Folders, Waves, Zip and Point.
 
-Four designs for a list of things that need somebody: orders, requests, tickets. A press on an entry opens it, and what it needs is a button. All take the same props, so you change the design by changing one import.
+Eleven designs for a list of things that need somebody: orders, requests, tickets. A press on an entry opens it, and what it needs is a button. All take the same props, so you change the design by changing one import.
 
 - `ListSoft`: soft rows. The open one is white with an edge, and its amount is large.
 - `ListSheet`: one sheet with thin lines. The open one lies on top of it.
 - `ListTwoTone`: the money in a block of colour. When it opens, the block grows with every item.
+- `ListMosaic`: every entry is a tile. The open one grows over the full width and says what is in it.
+- `ListDesk`: all entries stay on the left. The open one is one shape with its panel beside them.
+- `ListShelf`: the entries stand side by side under one panel, and the open one grows into it. What is done becomes part of the shelf.
+- `ListFolders`: a pile of folders with the amount on the tab. What is done has no tab.
+- `ListWaves`: the edge swells where an entry needs you and draws in where it is done.
 - `ListNest`: what needs you lies in one case, and what is done becomes part of the case.
+- `ListZip`: what needs you comes from the left, and what is done from the right.
+- `ListPoint`: what needs you points on to the next step, and what is done is cut off straight.
 
 ## Use it
 
 Copy `theme.css` and this folder into your project, and load `theme.css` once.
 
 ```tsx
-import { ListSoft } from './list/soft';
+import { ListFolders } from './list/folders';
 
-<ListSoft
+<ListFolders
   title="New orders"
   items={[
     { id: '#4829', name: 'Lena Fischer', amount: 86, time: '4 min ago', action: 'Pack 2 items', result: 'Packed' },
@@ -38,7 +45,14 @@ What each design needs beside `theme.css`:
 | Soft | `soft.tsx`, `soft.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Sheet | `sheet.tsx`, `sheet.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
 | Two-tone | `two-tone.tsx`, `two-tone.css`, `everyday.tsx`, `everyday.css`, `shared.tsx` |
+| Mosaic | `mosaic.tsx`, `mosaic.css`, `rich.css`, and the drawn files |
+| Desk | `desk.tsx`, `desk.css`, `rich.css`, and the drawn files |
+| Shelf | `shelf.tsx`, `shelf.css`, `rich.css`, and the drawn files |
+| Folders | `folders.tsx`, `folders.css`, and the drawn files |
+| Waves | `waves.tsx`, `waves.css`, and the drawn files |
 | Nest | `nest.tsx`, `nest.css`, and the drawn files |
+| Zip | `zip.tsx`, `zip.css`, and the drawn files |
+| Point | `point.tsx`, `point.css`, and the drawn files |
 
 The drawn files are `drawn.tsx`, `drawn.css`, `shapes.ts` and `shared.tsx`. The files that begin with `demo` or `check` are not needed in your project.
 

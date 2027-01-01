@@ -75,7 +75,7 @@ Add a page for housekeeping.
 
 Each time only what you name changes.
 
-**Rather pick by eye?** Put a dashboard together at [dashmason.com](https://dashmason.com), press "Give it to your AI" and paste the sentence into your AI tool. It works as it is when all designs in it are free.
+**Rather pick by eye?** Put a dashboard together at [dashmason.com](https://dashmason.com), press "Give it to your AI" and paste the sentence into your AI tool. Free designs work as they are, paid ones need your key.
 
 **Did it save you from four more white cards?** Leave a star, so the next tired person finds it.
 
@@ -263,7 +263,7 @@ import { StatSoft } from './parts/stat/soft';
 - It needs a browser from the second half of 2024 or later: Chrome 123, Safari 17.5, Firefox 128.
 - With TypeScript it needs `"lib": ["ES2023", "DOM", "DOM.Iterable"]` or newer in `tsconfig.json`. New projects of Vite and Next.js have that.
 - It is made for the web. Most parts work from 340 px wide. These need 720 px: who may do what, board, time plan, calendar, bill lines, file viewer and comments and chat. `list <part>` also names the designs that are not for a phone. All of them write from left to right only.
-- The 244 designs here are complete. They need no key and no account, and they work without internet. [dashmason.com](https://dashmason.com) also shows 387 paid designs. They cannot be bought yet, and this page will say when they can.
+- The 244 designs here are complete. They need no key and no account, and they work without internet. [dashmason.com](https://dashmason.com) has 387 paid designs too, see [prices](https://dashmason.com/pricing). Put your key into the environment variable `DASHBOARD_KEY`, and your AI builds with those as well. The key goes to dashmason.com and nowhere else, and it is never written into your project. The paid designs come with [a licence of their own](https://dashmason.com/licence).
 - **It counts its use.** Each time the skill adds, builds or changes something, it tells dashmason.com which of these it did, the names of the designs, the style and its version. We want to know which designs people like. Your data, your texts, your file names and the name of your project are never in it, see [privacy](https://dashmason.com/privacy). `DO_NOT_TRACK=1` switches it off.
 
 Missing a part or a chart? [Tell us](https://github.com/samirmaikap/dashmason/issues) what your business does.
